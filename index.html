@@ -44,10 +44,10 @@
     "Mo-Fr 08:00-20:00",
     "Sa 10:00-18:00"
   ],
-  "founder": {"@type": "Person", "name": "Juan José Sánchez Cosín", "alternateName": "Juanjo Sánchez", "url": "https://ideark.es/sobre-mi"},
+  "founder": {"@type": "Person", "name": "Juan José Sánchez Cosín", "alternateName": "Juanjo Sánchez", "jobTitle": "Desarrollador web y de aplicaciones (Técnico Superior en DAW y DAM)", "url": "https://ideark.es/sobre-mi"},
   "image": "https://ideark.es/logo.png",
   "logo": "https://ideark.es/logo.png",
-  "priceRange": "€€",
+  "priceRange": "199 € - 499 € + IVA",
   "areaServed": [
     {"@type": "City", "name": "Faura"},
     {"@type": "City", "name": "Sagunto"},
@@ -77,9 +77,9 @@
     "addressCountry": "ES"
   },
   "makesOffer": [
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Diseño web profesional"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "SEO local"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Automatización para negocios locales"}}
+    {"@type": "Offer", "name": "Web básica", "price": "199", "priceCurrency": "EUR", "url": "https://ideark.es/plan-web", "description": "Web de 5 páginas con hosting, dominio y cambios pequeños. Lista en 14 días. Sin permanencia."},
+    {"@type": "Offer", "name": "Web a medida con SEO local", "price": "499", "priceCurrency": "EUR", "url": "https://ideark.es/plan-pro", "description": "Diseño propio, páginas de oficio y pueblo y SEO local incluido."},
+    {"@type": "Offer", "name": "Chatbot y automatización", "description": "Asistente 24 h, agenda de citas y avisos al WhatsApp. Presupuesto aparte.", "url": "https://ideark.es/plan-premium"}
   ],
   "sameAs": [
     "https://www.facebook.com/ideark.dev/"
@@ -99,7 +99,7 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "¿Cuánto cuesta una web con Ideark?", "acceptedAnswer": { "@type": "Answer", "text": "Web básica: 199 € de alta + 49 €/mes, 5 páginas con hosting, dominio y cambios pequeños. Web a medida con SEO local: presupuesto por escrito en 24 h. Chatbot y automatizaciones: aparte." } },
+        { "@type": "Question", "name": "¿Cuánto cuesta una web con Ideark?", "acceptedAnswer": { "@type": "Answer", "text": "Web básica: 199 € de alta + 49 €/mes + IVA, 5 páginas con hosting, dominio y cambios pequeños. Web a medida con SEO local: desde 499 € + 49 €/mes + IVA. Chatbot y automatizaciones: aparte." } },
         { "@type": "Question", "name": "¿Cuánto se tarda en tener la web lista?", "acceptedAnswer": { "@type": "Answer", "text": "En 14 días tu web está publicada y online, lista para recibir llamadas y mensajes. Solo necesitamos una primera charla de 20 minutos y tu visto bueno al diseño." } },
         { "@type": "Question", "name": "¿Qué es el SEO local y por qué lo necesito?", "acceptedAnswer": { "@type": "Answer", "text": "El SEO local es lo que hace que tu negocio aparezca en Google cuando alguien busca tu servicio en tu ciudad o pueblo. Para un negocio local es lo más importante: tus clientes están cerca y es ahí donde tienes que aparecer." } },
         { "@type": "Question", "name": "¿Tengo que saber de informática o mantener la web yo?", "acceptedAnswer": { "@type": "Answer", "text": "No. Nos encargamos de todo: el dominio, el alojamiento, los textos, las fotos y el mantenimiento. Tú solo te ocupas de tu negocio." } },
@@ -274,7 +274,7 @@
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
         .hero h1 {
             font-family: 'Syne', sans-serif;
-            font-size: clamp(2rem, 3.5vw, 3.4rem);
+            font-size: clamp(2.55rem, 5vw, 4.35rem);
             font-weight: 800;
             line-height: 1.15;
             letter-spacing: -1px;
@@ -290,9 +290,9 @@
             background-clip: text;
         }
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.28rem;
             color: var(--text2);
-            max-width: 560px;
+            max-width: 680px;
             line-height: 1.75;
             margin-bottom: 40px;
             font-weight: 300;
@@ -305,13 +305,13 @@
             flex-wrap: wrap;
             background: rgba(0,229,255,0.08);
             border: 1px solid rgba(0,229,255,0.25);
-            padding: 10px 16px;
+            padding: 14px 20px;
             border-radius: 10px;
             margin-bottom: 28px;
-            font-size: .95rem;
+            font-size: 1.12rem;
             color: var(--text2);
         }
-        .hero-price strong { font-family: 'Syne', sans-serif; font-size: 1.35rem; color: var(--accent); font-weight: 800; }
+        .hero-price strong { font-family: 'Syne', sans-serif; font-size: 1.85rem; color: var(--accent); font-weight: 800; }
         .hero-btns {
             display: flex;
             gap: 14px;
@@ -324,10 +324,10 @@
             gap: 8px;
             background: var(--accent);
             color: #080c14;
-            padding: 14px 28px;
+            padding: 16px 32px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: .95rem;
+            font-size: 1.05rem;
             text-decoration: none;
             transition: all 0.25s;
             box-shadow: 0 0 30px rgba(0,229,255,0.3);
@@ -384,7 +384,10 @@
         }
         .section-title {
             font-family: 'Syne', sans-serif;
-            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-size: clamp(2.05rem, 4vw, 3.15rem);
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: break-word;
             font-weight: 800;
             letter-spacing: -0.5px;
             line-height: 1.15;
@@ -392,8 +395,8 @@
         }
         .section-sub {
             color: var(--text2);
-            font-size: 1.05rem;
-            max-width: 560px;
+            font-size: 1.16rem;
+            max-width: 740px;
             line-height: 1.75;
             font-weight: 300;
         }
@@ -539,7 +542,7 @@
         .paso p { font-size: .85rem; color: var(--text2); line-height: 1.7; }
 
         /* ── PRECIOS ── */
-        .precios { padding: 120px 0; background: var(--bg2); }
+        .precios { padding: 88px 0; background: var(--bg2); }
         .precios-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -586,7 +589,7 @@
         .precio-desde { font-size: .8rem; color: var(--text2); margin-bottom: 4px; }
         .precio-num {
             font-family: 'Syne', sans-serif;
-            font-size: 3rem;
+            font-size: 3.8rem;
             font-weight: 800;
             color: white;
             line-height: 1;
@@ -600,7 +603,7 @@
             color: var(--text2);
         }
         .precio-mes {
-            font-size: .82rem;
+            font-size: 1.05rem;
             color: var(--text2);
             margin-bottom: 28px;
             padding-bottom: 28px;
@@ -730,10 +733,10 @@
         }
 
         /* ── PROYECTOS REALES ── */
-        .casos { padding: 120px 0; background: var(--bg2); }
+        .casos { padding: 88px 0; background: var(--bg2); }
         .casos-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
             gap: 20px;
             margin-top: 64px;
         }
@@ -976,6 +979,8 @@
             .nav-links { display: none; }
             .hamburger { display: block; }
             .hero { min-height: auto; overflow: visible; padding: 108px 20px 28px; }
+            .section-title { font-size: 1.75rem; }
+            .section-title br { display: none; }
             .hero-scope { padding-right: 76px; }
             .nav-links.open {
                 display: flex;
@@ -1034,7 +1039,9 @@
         .garantias { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
         .garantia { display: flex; align-items: center; gap: 10px; font-size: .83rem; color: var(--text2); }
         .garantia i { color: var(--accent); }
-        .casos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+        .casos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 22px; }
+        .caso-cta { grid-column: span 2; }
+        @media(max-width:900px){.caso-cta{grid-column:auto}}
         @media(max-width: 900px) {
             .home-contacto .contacto-grid { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
@@ -1084,6 +1091,8 @@
           <li><a href="/cloud-y-saas.html">Cloud y SaaS</a></li>
         </ul>
       </li>
+      <li><a href="#ejemplos">Ejemplos</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="/plan-web">Precios</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contacto">Contacto</a></li>
@@ -1105,7 +1114,7 @@
         Para autónomos y negocios locales de Sagunto y alrededores que quieren más llamadas y WhatsApps. Ideark es la empresa que hace el trabajo: desarrollo propio, herramientas de IA y colaboradores externos. Presupuesto por escrito en 24 h.
         </p>
         <p class="hero-scope"><a href="#divisiones">Seis divisiones</a> para webs y tiendas, automatización, IA privada, aplicaciones, crecimiento y software propio. La sede sigue en Faura, junto a Sagunto.</p>
-        <div class="hero-price"><strong>199€</strong> + 49€/mes + IVA · <strong>Web a medida</strong> si quieres oficio + pueblo en Google</div>
+        <div class="hero-price"><strong>199€</strong> + 49€/mes + IVA · <strong>Web a medida</strong> desde 499€ si quieres oficio + pueblo en Google</div>
         <div class="hero-btns">
             <a href="https://wa.me/34611661557?text=Hola,%20quiero%20una%20web%20para%20mi%20negocio.%20Ciudad:" class="btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp ahora</a>
             <a href="#contacto" class="btn-secondary">Pedir presupuesto</a>
@@ -1272,12 +1281,13 @@
             <div class="precio-card">
                 <div class="precio-nombre">Web a medida</div>
                 <div class="precio-desde">Para que te encuentren</div>
-                <div class="precio-num" style="font-size:2.2rem">A medida</div>
-                <div class="precio-mes">Presupuesto por escrito en 24 h</div>
+                <div class="precio-num"><span style="font-size:1rem;vertical-align:middle;margin-right:4px">desde</span>499<span>€</span></div>
+                <div class="precio-mes">+ <strong>49€/mes</strong> de mantenimiento · sin permanencia</div>
                 <ul class="precio-features">
                     <li><i class="fas fa-check"></i> Diseño propio y las páginas que necesites</li>
                     <li><i class="fas fa-check"></i> Páginas de oficio y de pueblo</li>
-                    <li><i class="fas fa-check"></i> SEO local y ficha de Google mes a mes</li>
+                    <li><i class="fas fa-check"></i> SEO local y ficha de Google desde el primer día</li>
+                    <li><i class="fas fa-check"></i> Mismo mantenimiento: hosting, dominio y cambios</li>
                     <li><i class="fas fa-check"></i> Catálogo, reservas o varias sedes</li>
                     <li><i class="fas fa-check"></i> Google Ads, si lo quieres, aparte</li>
                 </ul>
@@ -1298,7 +1308,7 @@
                 <a href="/plan-premium" class="btn-precio btn-precio-outline">Qué incluye</a>
             </div>
         </div>
-        <p class="precios-nota">La Web básica son 199 € de alta y 49 €/mes con hosting, dominio y cambios pequeños. Todos los precios son + IVA. La web a medida y el chatbot se presupuestan aparte. Sin permanencia: si lo dejas, la web es tuya.</p>
+        <p class="precios-nota">La Web básica son 199 € de alta y 49 €/mes con hosting, dominio y cambios pequeños. Todos los precios son + IVA. La Web a medida es desde 499 € de alta y 49 €/mes de mantenimiento. El chatbot se presupuesta aparte. Sin permanencia: si lo dejas, la web es tuya.</p>
     </div>
 </section>
 
@@ -1355,42 +1365,109 @@
 </section>
 
 <!-- PROYECTOS REALES -->
+<section class="casos" id="ejemplos" style="background:var(--bg2)">
+    <div class="container">
+        <span class="section-tag">Ejemplos por sector</span>
+        <h2 class="section-title">Así podría quedar<br>la web de tu negocio</h2>
+        <p class="section-sub">Demos de negocios ficticios para que veas el estilo y lo que incluye cada sector. Ábrelas en el móvil: los botones y las reservas funcionan como en una web real.</p>
+        <div class="casos-grid">
+            <a href="/demos/peluqueria/" class="caso-card" target="_blank" rel="noopener">
+                <img src="/img/proyectos/demo-peluqueria.webp" alt="Demo de web para peluquería" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Peluquería</span>
+                <h3>Estudio Nácar</h3>
+                <p>Precios por servicio y cita online con hora. La clienta reserva sin llamar.</p>
+                <div class="caso-keywords">Cita online · Precios · WhatsApp</div>
+                <span class="caso-link">Ver demo <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="/demos/taller/" class="caso-card" target="_blank" rel="noopener">
+                <img src="/img/proyectos/demo-taller.webp" alt="Demo de web para taller mecánico" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Taller mecánico</span>
+                <h3>Taller Llevant</h3>
+                <p>Presupuesto por matrícula y explicación de cómo trabaja el taller, sin sustos en la factura.</p>
+                <div class="caso-keywords">Presupuesto · Pre-ITV · Llamada</div>
+                <span class="caso-link">Ver demo <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="/demos/abogados/" class="caso-card" target="_blank" rel="noopener">
+                <img src="/img/proyectos/demo-abogados.webp" alt="Demo de web para abogados" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Abogados</span>
+                <h3>Moreda Abogados</h3>
+                <p>Áreas de práctica, primera consulta con precio y preguntas antes de llamar.</p>
+                <div class="caso-keywords">Consulta · Áreas · Confianza</div>
+                <span class="caso-link">Ver demo <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="/demos/clinica-dental/" class="caso-card" target="_blank" rel="noopener">
+                <img src="/img/proyectos/demo-clinica-dental.webp" alt="Demo de web para clínica dental" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Clínica dental</span>
+                <h3>Dental Mar Blau</h3>
+                <p>Tratamientos con precio orientativo, calculadora de financiación y primera visita.</p>
+                <div class="caso-keywords">Financiación · Cita · Tratamientos</div>
+                <span class="caso-link">Ver demo <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="/demos/guarderia/" class="caso-card" target="_blank" rel="noopener">
+                <img src="/img/proyectos/demo-guarderia.webp" alt="Demo de web para escuela infantil" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Escuela infantil</span>
+                <h3>Escoleta Els Pinets</h3>
+                <p>Aulas por edad, un día en la escoleta, menú semanal y visita para familias.</p>
+                <div class="caso-keywords">Familias · Matrícula · Menú</div>
+                <span class="caso-link">Ver demo <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="/demos/restaurante/" class="caso-card" target="_blank" rel="noopener">
+                <img src="/img/proyectos/demo-restaurante.webp" alt="Demo de web para restaurante" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Restaurante</span>
+                <h3>Casa Llum</h3>
+                <p>Carta por secciones, menú del día que se cambia cada mañana y reserva de mesa con paella por encargo.</p>
+                <div class="caso-keywords">Carta · Menú del día · Reservas</div>
+                <span class="caso-link">Ver demo <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+        </div>
+    </div>
+</section>
+
 <section class="casos" id="proyectos">
     <div class="container">
         <span class="section-tag">Proyectos propios</span>
-                <h2 class="section-title">Webs que he creado<br>y gestiono yo</h2>
-        <p class="section-sub">Aún no enseño clientes: estos son proyectos propios y de familia en Sagunto y Camp de Morvedre, publicados y en marcha. Ábrelos y mira cómo funcionan en el móvil.</p>
-        
+                <h2 class="section-title">12 webs que he creado,<br>posiciono y gestiono yo</h2>
+        <p class="section-sub">Antes de venderte una web, la he probado con mis propios negocios. Esta es mi red en Sagunto y comarca: webs publicadas, en Google y recibiendo avisos de clientes. Ábrelas en el móvil y mira cómo funcionan.</p>
+        <h3 style="font-size:1.25rem;margin:40px 0 6px">Servicios de mantenimiento y oficios en Sagunto y comarca</h3>
+        <p style="color:var(--text2);margin:0 0 18px">Una web por oficio, con páginas por pueblo, que reparte los avisos entre profesionales de la zona.</p>
         <div class="casos-grid">
             <a href="https://multiserviciossagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
                 <img src="/img/proyectos/multiserviciossagunto.webp" alt="Captura de la web multiserviciossagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Hub local</span>
                 <h3>multiserviciossagunto.es</h3>
-                <p>Web hub + SEO local para multiservicios en Sagunto: oficio × pueblo, contacto rápido y captación en Camp de Morvedre.</p>
+                <p>La web central de la red: todos los oficios por pueblo, contacto rápido y captación de avisos en todo el Camp de Morvedre.</p>
                 <div class="caso-keywords">SEO local · Multiservicios · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
-            <a href="https://pintorsagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
-                <img src="/img/proyectos/pintorsagunto.webp" alt="Captura de la web pintorsagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
-                <span class="caso-tag">Pintor</span>
-                <h3>pintorsagunto.es</h3>
-                <p>Landing de oficio con SEO local, landings por zona y captación pensada para llamadas y presupuestos de pintura.</p>
-                <div class="caso-keywords">Diseño web · Pintura · Sagunto</div>
+            <a href="https://fontanero-sagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
+                <img src="/img/proyectos/fontanero-sagunto.webp" alt="Captura de la web fontanero-sagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Fontanero</span>
+                <h3>fontanero-sagunto.es</h3>
+                <p>Averías, urgencias y presupuestos de fontanería: el aviso llega por teléfono o WhatsApp al profesional de cada municipio.</p>
+                <div class="caso-keywords">Fontanería · Urgencias · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
             <a href="https://electricistasagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
                 <img src="/img/proyectos/electricistasagunto.webp" alt="Captura de la web electricistasagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Electricista</span>
                 <h3>electricistasagunto.es</h3>
-                <p>Presencia online para electricista local: servicios claros, urgencias y posicionamiento en búsquedas de zona.</p>
+                <p>Servicios claros, urgencias y páginas por zona para salir cuando alguien busca electricista cerca.</p>
                 <div class="caso-keywords">SEO local · Electricidad · Sagunto</div>
+                <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://pintorsagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
+                <img src="/img/proyectos/pintorsagunto.webp" alt="Captura de la web pintorsagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Pintor</span>
+                <h3>pintorsagunto.es</h3>
+                <p>Páginas por pueblo y simulador de color con IA para que el cliente vea su pared antes de pedir presupuesto.</p>
+                <div class="caso-keywords">Pintura · Simulador IA · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
             <a href="https://albanilsagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
                 <img src="/img/proyectos/albanilsagunto.webp" alt="Captura de la web albanilsagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Albañilería</span>
                 <h3>albanilsagunto.es</h3>
-                <p>Web de albañilería y pladur con estructura por servicios y foco en presupuesto y confianza local.</p>
+                <p>Albañilería y pladur organizados por servicio, con foco en presupuesto rápido y confianza local.</p>
                 <div class="caso-keywords">Reformas · Albañil · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
@@ -1398,7 +1475,7 @@
                 <img src="/img/proyectos/reformacocinasagunto.webp" alt="Captura de la web reformacocinasagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Reformas</span>
                 <h3>reformacocinasagunto.es</h3>
-                <p>Sitio especializado en reforma de cocinas: mensaje de conversión, SEO local y contacto directo.</p>
+                <p>Reforma de cocinas con mensaje pensado para convertir visitas en peticiones de presupuesto.</p>
                 <div class="caso-keywords">Cocinas · Reformas · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
@@ -1406,24 +1483,58 @@
                 <img src="/img/proyectos/reformabanosagunto.webp" alt="Captura de la web reformabanosagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Reformas</span>
                 <h3>reformabanosagunto.es</h3>
-                <p>Web enfocada en reforma de baños: captura de leads locales y presencia profesional en Google.</p>
+                <p>Reforma de baños con captación de clientes locales y presencia profesional en Google.</p>
                 <div class="caso-keywords">Baños · Reformas · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
+            <a href="https://jardinerosagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
+                <img src="/img/proyectos/jardinerosagunto.webp" alt="Captura de la web jardinerosagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Jardinería</span>
+                <h3>jardinerosagunto.es</h3>
+                <p>Mantenimiento de jardines, podas y piscinas en Sagunto y Puerto, con guías que traen visitas desde Google.</p>
+                <div class="caso-keywords">Jardinería · Mantenimiento · Sagunto</div>
+                <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://limpiezasagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
+                <img src="/img/proyectos/limpiezasagunto.webp" alt="Captura de la web limpiezasagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Limpieza</span>
+                <h3>limpiezasagunto.es</h3>
+                <p>Limpieza de casas, fin de obra, comunidades y locales: el cliente cuenta qué necesita y recibe presupuesto.</p>
+                <div class="caso-keywords">Limpieza · Comunidades · Sagunto</div>
+                <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://mudanzassagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
+                <img src="/img/proyectos/mudanzassagunto.webp" alt="Captura de la web mudanzassagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+                <span class="caso-tag">Mudanzas</span>
+                <h3>mudanzassagunto.es</h3>
+                <p>Mudanzas y portes con presupuesto según origen, destino y edificio, sin repartir el teléfono entre empresas.</p>
+                <div class="caso-keywords">Mudanzas · Portes · Sagunto</div>
+                <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="/contacto" class="caso-card caso-cta" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(124,58,237,.12))">
+                <span class="caso-tag">Tu negocio</span>
+                <h3 style="font-size:1.5rem">¿Quieres una web así para tu negocio?</h3>
+                <p>La misma fórmula que uso en mis webs: tu oficio y tus pueblos en Google, WhatsApp a un toque y avisos de clientes. Web básica desde 199 € o a medida desde 499 €, con el mismo mantenimiento de 49 €/mes + IVA.</p>
+                <span class="caso-link">Pedir presupuesto en 24 h <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+        <h3 style="font-size:1.25rem;margin:40px 0 6px">Gestión de propiedades y alquiler vacacional en Sagunto y comarca</h3>
+        <p style="color:var(--text2);margin:0 0 18px">Dos webs que trabajan juntas: una capta propietarios y la otra consigue reservas de huéspedes.</p>
+        <div class="casos-grid">
             <a href="https://gestionvacacionalsagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
                 <img src="/img/proyectos/gestionvacacionalsagunto.webp" alt="Captura de la web gestionvacacionalsagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Propietarios</span>
                 <h3>gestionvacacionalsagunto.es</h3>
-                <p>Captación de propietarios para gestión vacacional Viviaro: formulario, FAQ y SEO de intención comercial.</p>
-                <div class="caso-keywords">Gestión vacacional · Viviaro · Sagunto</div>
+                <p>Captación de propietarios para gestión vacacional: calculadora de ingresos, formulario y SEO de intención comercial.</p>
+                <div class="caso-keywords">Gestión de propiedades · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
             <a href="https://vacacionessagunto.es" class="caso-card" target="_blank" rel="noopener noreferrer">
                 <img src="/img/proyectos/vacacionessagunto.webp" alt="Captura de la web vacacionessagunto.es" width="640" height="400" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
                 <span class="caso-tag">Huéspedes</span>
                 <h3>vacacionessagunto.es</h3>
-                <p>Catálogo de alquiler vacacional con reservas, fichas y presencia turística en Sagunto y costa.</p>
-                <div class="caso-keywords">Alquiler vacacional · SEO · Sagunto</div>
+                <p>Catálogo de alquiler vacacional con reservas, fichas de cada casa y presencia turística en Sagunto y la costa.</p>
+                <div class="caso-keywords">Alquiler vacacional · Reservas · Sagunto</div>
                 <span class="caso-link">Abrir web <i class="fas fa-arrow-up-right-from-square"></i></span>
             </a>
         </div>
@@ -1550,7 +1661,7 @@
             <h2 class="section-title">Preguntas frecuentes sobre diseño web<br>y SEO local</h2>        <div class="faqh-list">
             <details class="faqh-item">
                 <summary>¿Cuánto cuesta una web con Ideark?</summary>
-                <p>Web básica: 199 € de alta + 49 €/mes, 5 páginas con hosting, dominio y cambios pequeños. Web a medida con SEO local: presupuesto por escrito en 24 h. Chatbot y automatizaciones: aparte. El detalle está en <a href="/plan-web">Web básica</a>, <a href="/plan-pro">Web a medida</a> y <a href="/plan-premium">Chatbot y automatización</a>.</p>
+                <p>Web básica: 199 € de alta + 49 €/mes + IVA, 5 páginas con hosting, dominio y cambios pequeños. Web a medida con SEO local: desde 499 € + 49 €/mes + IVA. Chatbot y automatizaciones: aparte. El detalle está en <a href="/plan-web">Web básica</a>, <a href="/plan-pro">Web a medida</a> y <a href="/plan-premium">Chatbot y automatización</a>.</p>
             </details>
             <details class="faqh-item">
                 <summary>¿Cuánto se tarda en tener la web lista?</summary>
@@ -1576,6 +1687,7 @@
                 <summary>¿Qué pasa después de que hablemos?</summary>
                 <p>En 24 h te llega a WhatsApp un presupuesto cerrado. Reserva de 50 € en la Web básica. Hasta que no confirmes, no hay compromiso. Si no te encaja, basta un “ahora no”.</p>
             </details>
+        <p style="margin-top:24px;text-align:center"><a href="/preguntas-frecuentes" style="color:var(--accent);font-weight:700">Ver todas las preguntas frecuentes →</a></p>
         </div>
     </div>
 </section>
@@ -1736,6 +1848,7 @@
                     <li><a href="/plan-web">Web básica 199€ + 49€/mes</a></li>
                     <li><a href="/plan-pro">Web a medida</a></li>
                     <li><a href="/plan-premium">Chatbot y automatización</a></li>
+                    <li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li>
                 </ul>
             </div>
             <div class="footer-col">

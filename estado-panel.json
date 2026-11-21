@@ -6,6 +6,20 @@
     {
       "fecha": "2026-11-21",
       "hecho": [
+        "Recuperó en la portada las 6 demos y las 12 webs propias que estaban en main.",
+        "Volvió a mostrar el precio de la web a medida: desde 499 € + 49 €/mes + IVA.",
+        "Subió el tamaño de títulos, precios, trabajos y botones sin cambiar la identidad."
+      ],
+      "pendiente": [
+        "Revisar visualmente la portada en local antes de publicar.",
+        "Aprobar las condiciones de los tres meses antes de publicar la promoción.",
+        "Adaptar blog, sobre mí y el resto de páginas."
+      ],
+      "nota": "Sin push. No se han inventado proyectos ni precios. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
         "Adaptó las 14 ciudades y los 13 sectores a la carcasa nueva.",
         "Conservó title, H1, canonical y los enlaces del contenido.",
         "Dejó sin publicar la propuesta de tres meses de mantenimiento para 20 contratos."

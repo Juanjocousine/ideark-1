@@ -75,8 +75,8 @@
 .i2-menu a {
   text-decoration: none;
   color: var(--muted);
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .i2-menu a[aria-current="page"], .i2-menu a:hover { color: var(--text); }
 .i2-cta,
@@ -88,8 +88,8 @@
   color: #061018 !important;
   font-weight: 700;
   border-radius: 999px;
-  padding: 10px 16px;
-  font-size: 0.86rem;
+  padding: 12px 18px;
+  font-size: 1rem;
 }
 .i2-logo { color: #fff; }
 .i2-drop { position: relative; }
@@ -98,8 +98,8 @@
   border: 0;
   color: var(--muted, #8b97a8);
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
   padding: 0;
 }
@@ -372,18 +372,18 @@
   background: #121a2b;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
-  padding: 22px;
-  min-height: 180px;
+  padding: 28px;
+  min-height: 220px;
 }
 .i2-div:hover { border-color: rgba(0, 229, 255, 0.45); }
 .i2-div strong {
   display: block;
   font-family: Syne, sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   letter-spacing: -0.03em;
   margin: 8px 0;
 }
-.i2-div span { color: #8b97a8; font-size: 0.95rem; }
+.i2-div span { color: #8b97a8; font-size: 1.05rem; line-height: 1.45; }
 .i2-div em {
   display: block;
   margin-top: 16px;
@@ -394,7 +394,7 @@
 }
 .i2-band-more { margin: 18px 0 0; }
 .i2-band-more a { color: #00e5ff; font-weight: 700; text-decoration: none; }
-.i2-home .hero { padding-top: 28px; }
+.i2-home .hero { padding-top: 112px; padding-bottom: 72px; }
 body.i2-shell .page-hero { padding-top: 36px; }
 body.i2-shell { overflow-x: clip; }
 body.i2-shell .i2-nav { z-index: 60; }
@@ -428,7 +428,7 @@ body.i2-shell a:focus-visible {
     padding: 8px 12px 16px;
   }
   .i2-menu.is-open { display: flex; }
-  .i2-menu a, .i2-menu .i2-cta, .i2-menu .i2-drop-btn { padding: 12px; text-align: left; }
+  .i2-menu a, .i2-menu .i2-cta, .i2-menu .i2-drop-btn { padding: 14px 12px; text-align: left; font-size: 1.05rem; }
   .i2-sub { position: static; min-width: 0; border: 0; background: transparent; padding: 0 0 0 8px; }
   .i2-drop.is-open > .i2-sub { display: flex; flex-direction: column; }
 }
