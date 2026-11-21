@@ -1067,24 +1067,30 @@
 </head>
 <body class="i2-home" style="--cbo-color:#7c3aed">
 <a class="i2-skip" href="#contenido">Saltar al contenido</a>
-
-<!-- NAV -->
-<nav id="navbar" aria-label="Principal">
-    <div class="nav-inner">
-        <a href="/" class="logo" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="40" height="40"><span class="logo-word">Ideark</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="/soluciones.html">Soluciones</a></li>
-            <li><a href="#precios">Precios</a></li>
-            <li><a href="/#proyectos">Proyectos</a></li>
-            <li><a href="/sobre-mi">Sobre mí</a></li>
-            <li><a href="#ciudades">Ciudades</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="https://wa.me/34611661557?text=Hola,%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li><a href="#contacto" class="nav-cta">Pedir presupuesto</a></li>
+  <header class="i2-nav">
+    <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
+    <button class="i2-burger" id="i2-burger" type="button" aria-expanded="false" aria-controls="i2-menu" aria-label="Abrir menú">☰</button>
+    <nav aria-label="Secciones">
+    <ul class="i2-menu" id="i2-menu">
+      <li class="i2-drop">
+        <button type="button" class="i2-drop-btn" aria-expanded="false" aria-controls="i2-soluciones">Soluciones</button>
+        <ul class="i2-sub" id="i2-soluciones">
+          <li><a href="/soluciones.html">Todas las divisiones</a></li>
+          <li><a href="/web-y-ecommerce.html">Web y ecommerce</a></li>
+          <li><a href="/automatizacion.html">Automatización</a></li>
+          <li><a href="/inteligencia-artificial.html">Inteligencia artificial</a></li>
+          <li><a href="/apps-y-software.html">Apps y software</a></li>
+          <li><a href="/crecimiento.html">Crecimiento</a></li>
+          <li><a href="/cloud-y-saas.html">Cloud y SaaS</a></li>
         </ul>
-        <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú"><i class="fas fa-bars" aria-hidden="true"></i></button>
-    </div>
-</nav>
+      </li>
+      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+      <li><a class="i2-cta" href="#contacto">Pedir presupuesto</a></li>
+    </ul>
+    </nav>
+  </header>
 
 <main id="contenido">
 <!-- HERO -->
@@ -1760,7 +1766,7 @@
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 Ideark · Diseño web y SEO local · Faura (Sagunto)</p>
-            <p><a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <a href="#proyectos">Proyectos</a></p>
+            <p><a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <a href="/sobre-mi">Sobre mí</a> · <a href="#ciudades">Ciudades</a> · <a href="#proyectos">Proyectos</a></p>
         </div>
     </div>
 </footer>
@@ -1768,51 +1774,6 @@
 <a href="https://wa.me/34611661557?text=Hola,%20quiero%20m%C3%A1s%20clientes%20para%20mi%20negocio%20local" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
 <script>
-// Nav scroll
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
-
-// Hamburger
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-function setMenu(open) {
-    navLinks.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    hamburger.innerHTML = open
-        ? '<i class="fas fa-times" aria-hidden="true"></i>'
-        : '<i class="fas fa-bars" aria-hidden="true"></i>';
-    if (open) {
-        const first = navLinks.querySelector('a');
-        if (first) first.focus();
-    }
-}
-hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
-navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => setMenu(false));
-});
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        setMenu(false);
-        hamburger.focus();
-    }
-});
-navLinks.addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab' || !navLinks.classList.contains('open')) return;
-    const links = navLinks.querySelectorAll('a');
-    const first = links[0];
-    const last = links[links.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-    }
-});
-
 // Fade in on scroll
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -1846,6 +1807,7 @@ document.querySelectorAll('.srv-card, .paso, .precio-card, .porque-item, .caso-c
   if (m) setPlan(decodeURIComponent(m[1]));
 })();
 </script>
+    <script src="/js/ideark2.js" defer></script>
     <script src="/js/config.js"></script>
     <script src="/js/consent.js" defer></script>
     <script src="/js/tracking.js" defer></script>

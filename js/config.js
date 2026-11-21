@@ -9,5 +9,6 @@ window.IDEARK_CONFIG = {
   googleAdsId: "",
   googleAdsLead: "",
   googleAdsWhatsapp: "",
-  gscVerification: ""
+  gscVerification: "",
+  calendarUrl: ""
 };

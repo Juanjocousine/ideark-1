@@ -5,7 +5,7 @@
 ## Divisiones
 
 - [Soluciones](https://ideark.es/soluciones): Las seis divisiones, con enlace a cada una. La tarifa de lanzamiento no se repite aquí.
-- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Promoción de lanzamiento, 199 € de puesta en marcha y 49 €/mes, sin IVA, para 20 contrataciones. Tiendas y desarrollos a medida, con presupuesto.
+- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 49 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
 - [Automatización](https://ideark.es/automatizacion): WhatsApp, correo, presupuestos y procesos. Sin tarifa publicada.
 - [Inteligencia artificial](https://ideark.es/inteligencia-artificial): Asistentes, agentes y buscadores. Sin producto cerrado ni precio publicado.
 - [Apps y software](https://ideark.es/apps-y-software): Móvil, paneles y software a medida. Sin app de pago publicada.

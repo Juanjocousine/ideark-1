@@ -41,7 +41,7 @@
         .form-legal{font-size:.78rem;color:var(--text2);line-height:1.5;margin:0 0 16px}
         .form-legal label{display:flex;align-items:flex-start;gap:8px;text-transform:none;letter-spacing:0;font-weight:400;margin:0;cursor:pointer}
         .form-legal a{color:var(--accent)}
-        button{width:100%;background:var(--accent);color:#080c14;border:none;padding:15px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
+        form button{width:100%;background:var(--accent);color:#080c14;border:none;padding:15px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
         .prices{display:grid;gap:14px;margin-top:20px}
         .price{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
         .price strong{display:block;font-family:'Syne',sans-serif;font-size:1.35rem}
@@ -55,19 +55,41 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ideark.es/og-image.png">
+    <link rel="stylesheet" href="/css/ideark2.css">
     <link rel="stylesheet" href="/css/chatbot-oficio.css">
 </head>
-<body style="--cbo-color:#7c3aed">
-<nav>
-    <a href="/" class="logo" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="44" height="44"><span class="logo-word">ide<span>ark</span></span></a>
-    <a class="nav-wa" href="https://wa.me/34611661557?text=Hola,%20vengo%20del%20anuncio%20y%20quiero%20una%20web" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-</nav>
-<div class="wrap">
+<body class="i2-shell" style="--cbo-color:#7c3aed">
+  <a class="i2-skip" href="#contenido">Saltar al contenido</a>
+  <header class="i2-nav">
+    <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
+    <button class="i2-burger" id="i2-burger" type="button" aria-expanded="false" aria-controls="i2-menu" aria-label="Abrir menú">☰</button>
+    <nav aria-label="Secciones">
+    <ul class="i2-menu" id="i2-menu">
+      <li class="i2-drop">
+        <button type="button" class="i2-drop-btn" aria-expanded="false" aria-controls="i2-soluciones">Soluciones</button>
+        <ul class="i2-sub" id="i2-soluciones">
+          <li><a href="/soluciones.html">Todas las divisiones</a></li>
+          <li><a href="/web-y-ecommerce.html">Web y ecommerce</a></li>
+          <li><a href="/automatizacion.html">Automatización</a></li>
+          <li><a href="/inteligencia-artificial.html">Inteligencia artificial</a></li>
+          <li><a href="/apps-y-software.html">Apps y software</a></li>
+          <li><a href="/crecimiento.html">Crecimiento</a></li>
+          <li><a href="/cloud-y-saas.html">Cloud y SaaS</a></li>
+        </ul>
+      </li>
+      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+      <li><a class="i2-cta" href="#solicitud">Pedir presupuesto</a></li>
+    </ul>
+    </nav>
+  </header>
+<div class="wrap" id="contenido">
     <div class="grid">
         <div>
             <p style="color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Diseño web + SEO local · Sagunto y Valencia</p>
             <h1>Tu web lista en 14 días. Más llamadas y WhatsApps.</h1>
-            <p class="lead">Para autónomos y negocios locales. Precio cerrado. 199 € + 49 €/mes si quieres estar online. A medida si quieres que te encuentren. Habla con quien hace el trabajo.</p>
+            <p class="lead">Para autónomos y negocios locales. Precio cerrado, más IVA. 199 € + 49 €/mes si quieres estar online. A medida si quieres que te encuentren. Habla con quien hace el trabajo.</p>
             <div class="pills">
                 <span>Desde 199€</span>
                 <span>Hosting incluido</span>
@@ -75,18 +97,18 @@
                 <span>Sin permanencia</span>
             </div>
             <div class="prices">
-                <div class="price"><strong>199€ + 49€/mes</strong> Web básica. 5 páginas con hosting, dominio y cambios pequeños. <a href="/plan-web" style="color:var(--accent)">Qué incluye</a></div>
+                <div class="price"><strong>199€ + 49€/mes + IVA</strong> Web básica. 5 páginas con hosting, dominio y cambios pequeños. <a href="/plan-web" style="color:var(--accent)">Qué incluye</a></div>
                 <div class="price"><strong>A medida</strong> Web a medida. Más páginas y SEO local. Presupuesto en 24 h. <a href="/plan-pro" style="color:var(--accent)">Qué incluye</a></div>
                 <div class="price"><strong>Aparte</strong> Chatbot, agenda de citas y automatizaciones. <a href="/plan-premium" style="color:var(--accent)">Qué incluye</a></div>
             </div>
             <p class="fine">Faura, junto a Sagunto · trabajo online. También por WhatsApp: 611 661 557.</p>
         </div>
-        <form name="contacto-ideark" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias">
+        <form name="contacto-ideark" id="solicitud" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias">
             <input type="hidden" name="form-name" value="contacto-ideark">
             <p style="display:none"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <input type="hidden" name="origen" value="/empezar">
             <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:8px">Pide presupuesto gratis</p>
-            <p style="color:var(--text2);font-size:.88rem;margin-bottom:20px">Tres datos. Te llamamos o te escribimos en menos de 24 horas.</p>
+            <p style="color:var(--text2);font-size:.88rem;margin-bottom:20px">Tres datos. Te llamamos o te escribimos en menos de 24 horas. <span id="i2-calendar">Si hace falta una reunión, te enviamos el enlace de un calendario externo.</span></p>
             <label for="nombre">Nombre</label>
             <input id="nombre" name="nombre" required placeholder="Tu nombre">
             <label for="telefono">Teléfono</label>
@@ -98,7 +120,7 @@
             <label for="plan">Plan</label>
             <select id="plan" name="plan">
                 <option value="">Aún no lo sé</option>
-                <option value="Web básica">Web básica — 199€ + 49€/mes</option>
+                <option value="Web básica">Web básica — 199€ + 49€/mes + IVA</option>
                 <option value="Web a medida">Web a medida (presupuesto)</option>
                 <option value="Chatbot y automatizaciones">Chatbot y automatizaciones</option>
             </select>
@@ -107,6 +129,7 @@
         </form>
     </div>
 </div>
+<script src="/js/ideark2.js" defer></script>
 <script src="/js/config.js"></script>
 <script src="/js/consent.js" defer></script>
 <script src="/js/tracking.js" defer></script>
