@@ -396,6 +396,13 @@
 .i2-band-more a { color: #00e5ff; font-weight: 700; text-decoration: none; }
 .i2-home .hero { padding-top: 28px; }
 body.i2-shell .page-hero { padding-top: 36px; }
+body.i2-shell { overflow-x: clip; }
+body.i2-shell .i2-nav { z-index: 60; }
+body.i2-shell .i2-nav > nav { position: static; top: auto; padding: 0; background: transparent; border: 0; }
+body.i2-shell main > .hero { padding-top: 64px; }
+body.i2-shell .wa-float { z-index: 35; }
+body.i2-shell footer { position: relative; z-index: 1; }
+body.i2-shell footer a:focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }
 body.i2-shell input:focus-visible,
 body.i2-shell textarea:focus-visible,
 body.i2-shell select:focus-visible,

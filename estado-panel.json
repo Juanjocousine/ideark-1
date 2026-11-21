@@ -6,6 +6,24 @@
     {
       "fecha": "2026-11-21",
       "hecho": [
+        "Adaptó las 14 ciudades y los 13 sectores a la carcasa nueva.",
+        "Conservó title, H1, canonical y los enlaces del contenido.",
+        "Dejó sin publicar la propuesta de tres meses de mantenimiento para 20 contratos."
+      ],
+      "pendiente": [
+        "Aprobar las condiciones de los tres meses antes de publicar la promoción.",
+        "Adaptar blog, sobre mí y el resto de páginas.",
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. La promoción no está activa. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
         "Unificó el menú: las seis divisiones quedan dentro de Soluciones.",
         "Adaptó plan-web, contacto, empezar y gracias sin cambiar sus H1.",
         "Dejó la promoción pendiente de definición, con el mismo precio + IVA."
