@@ -6,6 +6,18 @@
     {
       "fecha": "2026-11-21",
       "hecho": [
+        "Separó el hero en dos columnas para que el panel no tape el título.",
+        "Dejó a la derecha los datos ya existentes: 14 días, 199 € y 24 h.",
+        "En móvil el precio y los botones quedan debajo del título, en una sola columna."
+      ],
+      "pendiente": [
+        "Revisar el hero en local antes de tocar el resto de la portada."
+      ],
+      "nota": "Sin push. No se han cambiado el H1, los precios ni otras páginas."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
         "Evolucionó solo la portada: hero más grande, secciones claras y capturas grandes.",
         "Mantuvo las 6 demos, las 12 webs y los precios de 199 € y desde 499 €.",
         "Comprobó escritorio, tablet y móvil sin desbordamiento."
