@@ -16,6 +16,19 @@
 }
 .i2 *, .i2 *::before, .i2 *::after { box-sizing: border-box; }
 .i2 a { color: inherit; }
+.i2-skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 80;
+  background: var(--cyan, #00e5ff);
+  color: #061018;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+}
+.i2-skip:focus { top: 12px; }
 .i2 img { max-width: 100%; display: block; }
 
 .i2-nav {
@@ -31,6 +44,12 @@
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
 }
+.i2 a:focus-visible, .i2 button:focus-visible, .i2-burger:focus-visible {
+  outline: 2px solid var(--cyan, #00e5ff);
+  outline-offset: 3px;
+}
+.i2-nav > nav { display: contents; }
+#contenido, #contacto, #condiciones, #divisiones { scroll-margin-top: 84px; }
 .i2-logo {
   display: inline-flex;
   align-items: center;
@@ -91,14 +110,14 @@
   text-transform: uppercase;
 }
 .i2-ai .i2-kicker { color: #c4b5fd; }
-.i2-hero { padding: 72px 0 36px; }
+.i2-hero { padding: 56px 0 28px; }
 .i2-hero h1 {
   font-family: Syne, sans-serif;
   font-weight: 800;
   letter-spacing: -0.045em;
-  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
   line-height: 1.02;
-  margin: 14px 0 18px;
+  margin: 14px 0 16px;
   max-width: 16ch;
 }
 .i2-lead { max-width: 62ch; color: var(--muted); font-size: 1.08rem; margin: 0 0 22px; }
@@ -177,28 +196,59 @@
   font-size: 0.92rem;
 }
 .i2-promo {
-  margin-top: 28px;
-  max-width: 680px;
-  background: #10192c;
-  border: 1px solid rgba(0, 229, 255, 0.4);
-  border-radius: 20px;
-  padding: 22px 24px;
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(200px, 0.72fr) 1.15fr;
+  gap: 8px 36px;
+  align-items: end;
+  max-width: 860px;
+  background:
+    linear-gradient(180deg, rgba(0, 229, 255, 0.07), transparent 46%),
+    #0e1626;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 28px 32px 26px;
 }
 .i2-promo-price {
   font-family: Syne, sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  letter-spacing: -0.04em;
-  line-height: 1.15;
+  font-size: clamp(2.6rem, 5vw, 3.4rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
   color: #fff;
-  margin: 8px 0 6px;
+  margin: 12px 0 0;
 }
-.i2-promo-plus {
+.i2-promo-unit, .i2-promo-limit {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.i2-promo-month {
   font-family: Syne, sans-serif;
   font-size: 1.35rem;
-  color: var(--cyan, #00e5ff);
-  margin: 0 0 12px;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin: 8px 0 0;
 }
-.i2-promo p { color: var(--muted); margin: 0 0 8px; }
+.i2-promo-copy { color: var(--muted); }
+.i2-promo-copy p { margin: 0 0 10px; }
+.i2-promo-copy a { color: var(--cyan, #00e5ff); font-weight: 700; }
+.i2-terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.i2-terms div {
+  background: var(--bg3);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+}
+.i2-terms dt {
+  font-family: Syne, sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.i2-terms dd { margin: 0; color: var(--muted); }
 .i2-form input:focus, .i2-form textarea:focus, .i2-form select:focus {
   outline: 2px solid var(--cyan, #00e5ff);
   outline-offset: 1px;
@@ -308,15 +358,17 @@
   font-size: 0.82rem;
   font-weight: 700;
 }
+.i2-band-more { margin: 18px 0 0; }
+.i2-band-more a { color: #00e5ff; font-weight: 700; text-decoration: none; }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .i2-burger { display: inline-flex; align-items: center; justify-content: center; }
   .i2-menu {
     display: none;
     position: absolute;
     left: 0;
     right: 0;
-    top: 64px;
+    top: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -326,13 +378,21 @@
   }
   .i2-menu.is-open { display: flex; }
   .i2-menu a, .i2-menu .i2-cta { padding: 12px; }
+}
+@media (max-width: 980px) {
   .i2-form { grid-template-columns: 1fr; }
   .i2-hero { padding-top: 36px; }
   .i2-wa { bottom: 22px; right: 16px; }
+  .i2-promo, .i2-terms { grid-template-columns: 1fr; }
 }
 @media (max-width: 980px) and (min-width: 701px) {
   .i2-grid, .i2-method, .i2-divs { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
   .i2-grid, .i2-method, .i2-divs { grid-template-columns: 1fr; }
+  .i2-hero .i2-wrap { display: flex; flex-direction: column; }
+  .i2-hero h1 { margin-bottom: 12px; font-size: 1.9rem; }
+  .i2-lead { order: 4; margin-bottom: 14px; }
+  .i2-actions { order: 5; }
+  .i2-promo { order: 3; margin-top: 8px; padding: 22px 18px; }
 }

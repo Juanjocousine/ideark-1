@@ -119,6 +119,12 @@
   force = true
 
 [[redirects]]
+  from = "/soluciones.html"
+  to = "/soluciones"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/web-y-ecommerce.html"
   to = "/web-y-ecommerce"
   status = 301

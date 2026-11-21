@@ -73,19 +73,42 @@
 
   loadTags();
 
+  var style = document.createElement("style");
+  style.textContent = "#id-cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:300;background:rgba(8,12,20,.97);border-top:1px solid rgba(255,255,255,.08);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-family:DM Sans,sans-serif;font-size:.84rem;color:#e8edf5}#id-cookie-banner p{margin:0;flex:1;min-width:180px;line-height:1.45;color:#8a96a8}#id-cookie-banner a{color:#00e5ff}#id-cookie-banner .id-cookie-actions{display:flex;gap:8px;flex-shrink:0}#id-cookie-banner button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:9px 16px}#id-consent-reject{background:transparent;border:1px solid rgba(255,255,255,.2);color:#e8edf5}#id-consent-accept{background:#00e5ff;border:0;color:#080c14}#id-cookie-banner button:focus-visible,#id-cookie-banner a:focus-visible{outline:2px solid #00e5ff;outline-offset:3px}html.id-cookie-pad{scroll-padding-bottom:var(--id-cookie-h,88px)}body.id-cookie-pad{padding-bottom:var(--id-cookie-h,88px)}body.id-cookie-pad .wa-float,body.id-cookie-pad .i2-wa{bottom:calc(var(--id-cookie-h, 88px) + 14px)}body.id-cookie-pad .cbo-button{bottom:calc(var(--id-cookie-h, 88px) + 78px) !important}@media (max-width:700px){#id-cookie-banner{flex-direction:column;align-items:stretch;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}#id-cookie-banner .id-cookie-actions{width:100%}#id-cookie-banner .id-cookie-actions button{flex:1}}";
+  document.head.appendChild(style);
+
   var b = document.createElement("div");
   b.id = "id-cookie-banner";
   b.setAttribute("role", "dialog");
-  b.style.cssText = "position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(8,12,20,.96);border-top:1px solid rgba(255,255,255,.08);padding:16px 88px 16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-family:DM Sans,sans-serif;font-size:.84rem;color:#e8edf5";
-  b.innerHTML = '<span style="flex:1;min-width:220px;line-height:1.55;color:#8a96a8">Usamos cookies para medir visitas. <a href="/cookies" style="color:#00e5ff">Política de cookies</a></span><div style="display:flex;gap:8px;flex-shrink:0"><button type="button" id="id-consent-reject" style="background:transparent;border:1px solid rgba(255,255,255,.2);color:#e8edf5;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer">Rechazar</button><button type="button" id="id-consent-accept" style="background:#00e5ff;border:none;color:#080c14;padding:9px 18px;border-radius:8px;font-weight:700;cursor:pointer">Aceptar</button></div>';
+  b.setAttribute("aria-label", "Cookies");
+  b.innerHTML = '<p>Usamos cookies para medir visitas. <a href="/cookies">Política de cookies</a></p><div class="id-cookie-actions"><button type="button" id="id-consent-reject">Rechazar</button><button type="button" id="id-consent-accept">Aceptar</button></div>';
+
+  function syncCookieSpace() {
+    if (!b.isConnected) return;
+    var h = Math.ceil(b.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--id-cookie-h", h + "px");
+    document.documentElement.classList.add("id-cookie-pad");
+    document.body.classList.add("id-cookie-pad");
+  }
+
+  function closeBanner() {
+    b.remove();
+    document.documentElement.classList.remove("id-cookie-pad");
+    document.body.classList.remove("id-cookie-pad");
+    document.documentElement.style.removeProperty("--id-cookie-h");
+  }
+
   function mount() {
     if (!document.body) return document.addEventListener("DOMContentLoaded", mount);
     document.body.appendChild(b);
+    syncCookieSpace();
+    if (window.ResizeObserver) new ResizeObserver(syncCookieSpace).observe(b);
+    window.addEventListener("resize", syncCookieSpace);
     document.getElementById("id-consent-accept").onclick = function () {
-      localStorage.setItem(KEY, "1"); apply(true); b.remove();
+      localStorage.setItem(KEY, "1"); apply(true); closeBanner();
     };
     document.getElementById("id-consent-reject").onclick = function () {
-      localStorage.setItem(KEY, "0"); apply(false); b.remove();
+      localStorage.setItem(KEY, "0"); apply(false); closeBanner();
     };
   }
   mount();

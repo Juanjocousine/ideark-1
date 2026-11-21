@@ -32,21 +32,24 @@
   </script>
 </head>
 <body class="i2 " style="--cbo-color:#7c3aed">
+  <a class="i2-skip" href="#contenido">Saltar al contenido</a>
   <header class="i2-nav">
-    <a class="i2-logo" href="/" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="36" height="36">Ideark</a>
+    <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
     <button class="i2-burger" id="i2-burger" type="button" aria-expanded="false" aria-controls="i2-menu" aria-label="Abrir menú">☰</button>
+    <nav aria-label="Secciones">
     <ul class="i2-menu" id="i2-menu">
-      <li><a href="/">Inicio</a></li>
-<li><a href="/web-y-ecommerce.html" aria-current="page">Web</a></li>
-<li><a href="/automatizacion.html">Automation</a></li>
-<li><a href="/inteligencia-artificial.html">AI</a></li>
-<li><a href="/apps-y-software.html">Apps</a></li>
-<li><a href="/crecimiento.html">Growth</a></li>
-<li><a href="/cloud-y-saas.html">Cloud</a></li>
-<li><a class="i2-cta" href="#contacto">Pedir presupuesto</a></li>
+      <li><a href="/soluciones.html">Soluciones</a></li>
+      <li><a href="/web-y-ecommerce.html" aria-current="page">Web</a></li>
+      <li><a href="/automatizacion.html">Automatización</a></li>
+      <li><a href="/inteligencia-artificial.html">IA</a></li>
+      <li><a href="/apps-y-software.html">Apps</a></li>
+      <li><a href="/crecimiento.html">Crecimiento</a></li>
+      <li><a href="/cloud-y-saas.html">Cloud</a></li>
+      <li><a class="i2-cta" href="#contacto">Pedir presupuesto</a></li>
     </ul>
+    </nav>
   </header>
-  <main>
+  <main id="contenido">
     <section class="i2-hero">
       <div class="i2-wrap">
         <p class="i2-kicker">Ideark Web & Ecommerce</p>
@@ -56,12 +59,18 @@
           <a class="i2-btn i2-btn-primary" href="#contacto">Pedir presupuesto</a>
           <a class="i2-btn i2-btn-ghost" href="https://wa.me/34611661557?text=Hola%2C%20quiero%20presupuesto%20de%20web%20o%20tienda" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
-        <aside class="i2-promo">
-          <p class="i2-kicker">Promoción de lanzamiento</p>
-          <p class="i2-promo-price">199 € de puesta en marcha</p>
-          <p class="i2-promo-plus">+ 49 €/mes · sin IVA</p>
-          <p>Para los primeros 20 clientes de Web &amp; Ecommerce. La promoción cubre 20 contrataciones reales.</p>
-          <p>Tiendas, reservas y desarrollos a medida se presupuestan por escrito y no entran en esta tarifa.</p>
+        <aside class="i2-promo" aria-labelledby="promo-title">
+          <div>
+            <p class="i2-kicker" id="promo-title">Lanzamiento · Web y Ecommerce</p>
+            <p class="i2-promo-price">199 €</p>
+            <p class="i2-promo-unit">puesta en marcha</p>
+            <p class="i2-promo-month">49 €/mes · sin IVA</p>
+          </div>
+          <div class="i2-promo-copy">
+            <p>Para las primeras 20 contrataciones de esta división. No publicamos plazas restantes.</p>
+            <p>Tiendas, reservas y desarrollos a medida se presupuestan por escrito y quedan fuera de esta tarifa.</p>
+            <p><a href="#condiciones">Condiciones de la promoción</a></p>
+          </div>
         </aside>
       </div>
     </section>
@@ -114,11 +123,36 @@
       <div class="i2-wrap">
         <p class="i2-kicker">También en Ideark</p>
         <h2 class="i2-title">Páginas relacionadas</h2>
-        <div class="i2-links"><a href="/plan-web">Ficha de la Web básica</a>
+        <div class="i2-links"><a href="/soluciones.html">Las seis divisiones</a>
+<a href="/plan-web">Ficha de la Web básica</a>
 <a href="/plan-pro">Web a medida</a>
 <a href="/diseno-web-sagunto">Diseño web en Sagunto</a>
 <a href="/diseno-web-valencia">Diseño web en Valencia</a>
 <a href="/web-para-restaurantes">Web para restaurantes</a></div>
+      </div>
+    </section>
+    <section class="i2-section" id="condiciones">
+      <div class="i2-wrap">
+        <p class="i2-kicker">Promoción de lanzamiento</p>
+        <h2 class="i2-title">Condiciones publicadas</h2>
+        <dl class="i2-terms">
+          <div>
+            <dt>Precio</dt>
+            <dd>199 € de puesta en marcha y 49 € al mes. Los importes son sin IVA.</dd>
+          </div>
+          <div>
+            <dt>Alcance de la oferta</dt>
+            <dd>Solo la división Web y Ecommerce, y solo 20 contrataciones reales. No hay un contador de plazas en esta página.</dd>
+          </div>
+          <div>
+            <dt>Fuera de esta tarifa</dt>
+            <dd>Tiendas, reservas y desarrollos a medida se presupuestan por escrito.</dd>
+          </div>
+          <div>
+            <dt>Pendiente de presupuesto</dt>
+            <dd>Lo incluido, la permanencia y el resto de condiciones económicas no están publicados. Se confirman por escrito en cada encargo.</dd>
+          </div>
+        </dl>
       </div>
     </section>
     <section class="i2-section" id="contacto">

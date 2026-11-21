@@ -201,7 +201,20 @@
             transition: all 0.2s !important;
         }
         .nav-cta:hover { background: #00c4db !important; color: #080c14 !important; transform: translateY(-1px); }
-        .hamburger { display: none; background: none; border: none; color: white; font-size: 1.4rem; cursor: pointer; }
+        .hamburger { display: none; background: none; border: none; color: white; font-size: 1.4rem; cursor: pointer; position: relative; z-index: 102; }
+        .logo { position: relative; z-index: 102; }
+        a:focus-visible, button:focus-visible, .hamburger:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+        .hero-scope { margin: 16px 0 0; color: var(--text2); font-size: .98rem; max-width: 62ch; }
+        .hero-scope a { color: var(--accent); font-weight: 700; text-decoration: none; }
+        .i2-skip {
+            position: absolute; left: 12px; top: -48px; z-index: 200;
+            background: var(--accent); color: #080c14; font-weight: 700;
+            text-decoration: none; border-radius: 999px; padding: 10px 14px;
+        }
+        .i2-skip:focus { top: 12px; }
 
         /* ── HERO ── */
         .hero {
@@ -962,6 +975,8 @@
         @media(max-width: 768px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
+            .hero { min-height: auto; overflow: visible; padding: 108px 20px 28px; }
+            .hero-scope { padding-right: 76px; }
             .nav-links.open {
                 display: flex;
                 flex-direction: column;
@@ -990,9 +1005,9 @@
         .form-group label { display: block; font-size: .78rem; font-weight: 600; color: var(--text2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-            padding: 14px 16px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: .95rem; outline: none; transition: border-color .2s;
+            padding: 14px 16px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: .95rem; transition: border-color .2s;
         }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
         .form-group select option { background: var(--bg3); }
         .form-group textarea { resize: vertical; min-height: 110px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -1051,13 +1066,14 @@
     <link rel="stylesheet" href="/css/ideark2.css">
 </head>
 <body class="i2-home" style="--cbo-color:#7c3aed">
+<a class="i2-skip" href="#contenido">Saltar al contenido</a>
 
 <!-- NAV -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Principal">
     <div class="nav-inner">
-        <a href="/" class="logo" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="40" height="40"><span class="logo-word">ide<span>ark</span></span></a>
+        <a href="/" class="logo" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="40" height="40"><span class="logo-word">Ideark</span></a>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#divisiones">Divisiones</a></li>
+            <li><a href="/soluciones.html">Soluciones</a></li>
             <li><a href="#precios">Precios</a></li>
             <li><a href="/#proyectos">Proyectos</a></li>
             <li><a href="/sobre-mi">Sobre mí</a></li>
@@ -1066,11 +1082,11 @@
             <li><a href="https://wa.me/34611661557?text=Hola,%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><a href="#contacto" class="nav-cta">Pedir presupuesto</a></li>
         </ul>
-        <button class="hamburger" id="hamburger" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
+        <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú"><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
 </nav>
 
-<main>
+<main id="contenido">
 <!-- HERO -->
 <section class="hero">
     <div class="hero-bg"></div>
@@ -1082,6 +1098,7 @@
         <p>
         Para autónomos y negocios locales de Sagunto y alrededores que quieren más llamadas y WhatsApps. Ideark es la empresa que hace el trabajo: desarrollo propio, herramientas de IA y colaboradores externos. Presupuesto por escrito en 24 h.
         </p>
+        <p class="hero-scope"><a href="#divisiones">Seis divisiones</a> para webs y tiendas, automatización, IA privada, aplicaciones, crecimiento y software propio. La sede sigue en Faura, junto a Sagunto.</p>
         <div class="hero-price"><strong>199€</strong> + 49€/mes + IVA · <strong>Web a medida</strong> si quieres oficio + pueblo en Google</div>
         <div class="hero-btns">
             <a href="https://wa.me/34611661557?text=Hola,%20quiero%20una%20web%20para%20mi%20negocio.%20Ciudad:" class="btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp ahora</a>
@@ -1134,13 +1151,14 @@
             </ul>
         </div>
         <div class="i2-divs">
-            <a class="i2-div" href="/web-y-ecommerce.html"><span class="i2-num">01</span><strong>Web &amp; Ecommerce</strong><span>Webs corporativas, tiendas, landings y reservas.</span><em>Ver división</em></a>
-            <a class="i2-div" href="/automatizacion.html"><span class="i2-num">02</span><strong>Automation</strong><span>WhatsApp, correo, presupuestos y procesos.</span><em>Ver división</em></a>
-            <a class="i2-div" href="/inteligencia-artificial.html"><span class="i2-num">03</span><strong>AI</strong><span>Asistentes, agentes y buscadores documentales.</span><em>Ver división</em></a>
-            <a class="i2-div" href="/apps-y-software.html"><span class="i2-num">04</span><strong>Apps &amp; Software</strong><span>Móvil, PWA, paneles y software a medida.</span><em>Ver división</em></a>
-            <a class="i2-div" href="/crecimiento.html"><span class="i2-num">05</span><strong>Growth</strong><span>SEO, ficha de Google, analítica y captación.</span><em>Ver división</em></a>
-            <a class="i2-div" href="/cloud-y-saas.html"><span class="i2-num">06</span><strong>Cloud &amp; SaaS</strong><span>Plataformas, reservas y suscripción a medida.</span><em>Ver división</em></a>
+            <a class="i2-div" href="/web-y-ecommerce.html"><span class="i2-num">01</span><strong>Web y ecommerce</strong><span>Webs corporativas, tiendas, landings y reservas.</span><em>Ver división</em></a>
+            <a class="i2-div" href="/automatizacion.html"><span class="i2-num">02</span><strong>Automatización</strong><span>WhatsApp, correo, presupuestos y procesos.</span><em>Ver división</em></a>
+            <a class="i2-div" href="/inteligencia-artificial.html"><span class="i2-num">03</span><strong>Inteligencia artificial</strong><span>Asistentes, agentes y buscadores documentales.</span><em>Ver división</em></a>
+            <a class="i2-div" href="/apps-y-software.html"><span class="i2-num">04</span><strong>Apps y software</strong><span>Móvil, PWA, paneles y software a medida.</span><em>Ver división</em></a>
+            <a class="i2-div" href="/crecimiento.html"><span class="i2-num">05</span><strong>Crecimiento</strong><span>SEO, ficha de Google, analítica y captación.</span><em>Ver división</em></a>
+            <a class="i2-div" href="/cloud-y-saas.html"><span class="i2-num">06</span><strong>Cloud y SaaS</strong><span>Plataformas, reservas y suscripción a medida.</span><em>Ver división</em></a>
         </div>
+        <p class="i2-band-more"><a href="/soluciones.html">Ver las seis divisiones</a></p>
     </div>
 </section>
 
@@ -1700,7 +1718,7 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a href="/" class="logo" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="40" height="40"><span class="logo-word">ide<span>ark</span></span></a>
+                <a href="/" class="logo" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="40" height="40"><span class="logo-word">Ideark</span></a>
                 <p>Web profesional, SEO local y automatización útil para negocios de servicios en la Comunitat Valenciana. Más llamadas, más WhatsApps, más clientes.</p>
             </div>
             <div class="footer-col">
@@ -1759,17 +1777,40 @@ window.addEventListener('scroll', () => {
 // Hamburger
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    hamburger.innerHTML = navLinks.classList.contains('open')
-        ? '<i class="fas fa-times"></i>'
-        : '<i class="fas fa-bars"></i>';
-});
+function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    hamburger.innerHTML = open
+        ? '<i class="fas fa-times" aria-hidden="true"></i>'
+        : '<i class="fas fa-bars" aria-hidden="true"></i>';
+    if (open) {
+        const first = navLinks.querySelector('a');
+        if (first) first.focus();
+    }
+}
+hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
 navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-    });
+    a.addEventListener('click', () => setMenu(false));
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        hamburger.focus();
+    }
+});
+navLinks.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !navLinks.classList.contains('open')) return;
+    const links = navLinks.querySelectorAll('a');
+    const first = links[0];
+    const last = links[links.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
 });
 
 // Fade in on scroll

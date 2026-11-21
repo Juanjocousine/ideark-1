@@ -6,6 +6,23 @@
     {
       "fecha": "2026-11-21",
       "hecho": [
+        "La barra de cookies reserva su altura y deja libre el precio de la promoción.",
+        "Condiciones publicadas solo con lo aprobado: 199 € + 49 €/mes, sin IVA, 20 contrataciones.",
+        "Preparó /soluciones en local, con enlace a las seis divisiones."
+      ],
+      "pendiente": [
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Aprobar /soluciones y el resto de páginas antes de publicar.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. No hay permanencia ni servicios incluidos inventados."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
         "Añadió la promoción de lanzamiento solo en Web y Ecommerce: 199 € + 49 €/mes, sin IVA, 20 contrataciones.",
         "Revisó home y seis divisiones en escritorio, tablet y móvil."
       ],
