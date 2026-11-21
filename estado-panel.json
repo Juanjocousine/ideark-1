@@ -1,8 +1,24 @@
 {
   "dominio": "ideark.es",
   "estado": "Activa",
-  "actualizado": "2026-11-05",
+  "actualizado": "2026-11-21",
   "historial": [
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Abrió la rama ideark-2-redesign con la home local y las seis divisiones.",
+        "Añadió las tres redirecciones .html que faltaban, sin bucle."
+      ],
+      "pendiente": [
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Aprobar la vista local antes de seguir con /soluciones y el resto de páginas.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. main y apps/continental no se han tocado."
+    },
     {
       "fecha": "2026-11-05",
       "hecho": [
