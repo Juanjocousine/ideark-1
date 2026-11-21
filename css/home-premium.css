@@ -1,0 +1,439 @@
+/* Portada. No afecta al resto de páginas. */
+
+body.i2-home {
+  background: #07101c;
+}
+
+body.i2-home .container {
+  max-width: 1240px;
+}
+
+body.i2-home .i2-nav {
+  background: rgba(7, 16, 28, 0.88);
+  border-bottom-color: rgba(0, 229, 255, 0.16);
+}
+
+body.i2-home .hero {
+  min-height: 0;
+  align-items: center;
+  padding: 56px 28px 36px;
+  background:
+    radial-gradient(ellipse 55% 70% at 88% 42%, rgba(0, 229, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse 40% 50% at 12% 90%, rgba(56, 92, 180, 0.28), transparent 60%),
+    #07101c;
+}
+
+body.i2-home .hero-bg {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(0, 229, 255, 0.2), transparent 62%),
+    radial-gradient(ellipse 35% 40% at 92% 30%, rgba(0, 229, 255, 0.16), transparent 55%);
+}
+
+body.i2-home .hero-grid {
+  opacity: 0.55;
+  background-size: 48px 48px;
+}
+
+body.i2-home .hero-inner {
+  position: relative;
+}
+
+body.i2-home .hero h1,
+body.i2-home .hero p,
+body.i2-home .hero-scope,
+body.i2-home .hero-price,
+body.i2-home .hero-btns {
+  max-width: 680px;
+}
+
+body.i2-home .hero-stats {
+  margin-top: 28px;
+  padding-top: 22px;
+}
+
+body.i2-home .hero-inner::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 8px;
+  width: min(420px, 36%);
+  height: 78%;
+  border-radius: 32px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 28%),
+    radial-gradient(circle at 28% 22%, rgba(0, 229, 255, 0.55), transparent 36%),
+    radial-gradient(circle at 74% 78%, rgba(47, 86, 180, 0.7), transparent 42%),
+    linear-gradient(165deg, #16304a 0%, #0b1828 55%, #10243a 100%);
+  box-shadow: 0 30px 80px rgba(0, 229, 255, 0.12);
+  pointer-events: none;
+}
+
+body.i2-home .hero h1 {
+  font-size: clamp(2.8rem, 5.4vw, 5.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  max-width: 14ch;
+  margin-bottom: 18px;
+}
+
+body.i2-home .hero p {
+  font-size: 1.2rem;
+  max-width: 62ch;
+  margin-bottom: 18px;
+  color: #c5d0de;
+}
+
+body.i2-home .hero-price {
+  font-size: 1.05rem;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+body.i2-home .hero-price strong {
+  font-size: 1.7rem;
+}
+
+body.i2-home .btn-primary,
+body.i2-home .btn-secondary {
+  padding: 16px 26px;
+  font-size: 1.05rem;
+  border-radius: 999px;
+}
+
+body.i2-home .stat-num {
+  font-size: 2.4rem;
+}
+
+body.i2-home .trust-strip {
+  padding: 22px 0;
+  background: #0c1828;
+}
+
+body.i2-home .trust-items span {
+  font-size: 1rem;
+  padding: 10px 16px;
+}
+
+body.i2-home .i2-band {
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(ellipse 40% 80% at 0% 0%, rgba(0, 229, 255, 0.08), transparent 60%),
+    #0a1422;
+}
+
+body.i2-home .i2-band h2 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  color: #f4f7fb;
+}
+
+body.i2-home .i2-divs {
+  gap: 16px;
+}
+
+body.i2-home .i2-div {
+  min-height: 210px;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #152536, #101c2c);
+}
+
+body.i2-home .i2-div strong {
+  font-size: 1.45rem;
+}
+
+body.i2-home .i2-div span {
+  font-size: 1.05rem;
+}
+
+@media (min-width: 980px) {
+  body.i2-home .i2-divs {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  body.i2-home .i2-div:first-child {
+    grid-row: span 2;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.2), transparent 42%),
+      linear-gradient(180deg, #173044, #101c2c);
+  }
+}
+
+body.i2-home .servicios,
+body.i2-home .precios,
+body.i2-home #ejemplos,
+body.i2-home #proyectos,
+body.i2-home #faq {
+  background: #f3f6fb !important;
+  color: #152033;
+  padding: 72px 0 !important;
+}
+
+body.i2-home #proyectos {
+  background: #e7eef6 !important;
+}
+
+body.i2-home .servicios .section-title,
+body.i2-home .precios .section-title,
+body.i2-home #ejemplos .section-title,
+body.i2-home #proyectos .section-title,
+body.i2-home #faq .section-title,
+body.i2-home .servicios h3,
+body.i2-home .precios .precio-nombre,
+body.i2-home #ejemplos h3,
+body.i2-home #proyectos h3,
+body.i2-home #faq summary {
+  color: #101828;
+}
+
+body.i2-home .servicios .section-sub,
+body.i2-home .precios .section-sub,
+body.i2-home #ejemplos .section-sub,
+body.i2-home #proyectos .section-sub,
+body.i2-home .servicios .srv-card p,
+body.i2-home .servicios .srv-card li,
+body.i2-home .precios .precio-mes,
+body.i2-home .precios .precio-features li,
+body.i2-home #ejemplos .caso-card p,
+body.i2-home #proyectos .caso-card p,
+body.i2-home #faq .faqh-item p {
+  color: #3c4b60;
+}
+
+body.i2-home .servicios .section-tag,
+body.i2-home .precios .section-tag,
+body.i2-home #ejemplos .section-tag,
+body.i2-home #proyectos .section-tag,
+body.i2-home #faq .section-tag,
+body.i2-home #ejemplos .caso-tag,
+body.i2-home #proyectos .caso-tag,
+body.i2-home #ejemplos .caso-link,
+body.i2-home #proyectos .caso-link,
+body.i2-home #ejemplos .caso-keywords,
+body.i2-home #proyectos .caso-keywords {
+  color: #0b6e80;
+}
+
+body.i2-home .servicios-header,
+body.i2-home .casos-grid {
+  margin-top: 28px;
+}
+
+body.i2-home .servicios-header {
+  margin-bottom: 28px;
+}
+
+body.i2-home .srv-card,
+body.i2-home .precio-card,
+body.i2-home .caso-card {
+  background: #fff;
+  border: 1px solid #d7e0ec;
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(16, 32, 51, 0.06);
+}
+
+body.i2-home .servicios-grid {
+  gap: 16px;
+}
+
+body.i2-home .srv-card {
+  padding: 32px 28px;
+}
+
+body.i2-home .srv-card h3 {
+  font-size: 1.45rem;
+}
+
+body.i2-home .srv-card p,
+body.i2-home .caso-card p,
+body.i2-home .precio-features li {
+  font-size: 1.02rem;
+}
+
+body.i2-home .precio-card.featured {
+  background: #07101c;
+  border-color: #00e5ff;
+  color: #f4f7fb;
+}
+
+body.i2-home .precio-card.featured .precio-nombre,
+body.i2-home .precio-card.featured .precio-num,
+body.i2-home .precio-card.featured .precio-mes,
+body.i2-home .precio-card.featured .precio-features li {
+  color: #f4f7fb;
+}
+
+body.i2-home .precios-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+body.i2-home .precio-card {
+  min-width: 0;
+}
+
+body.i2-home .precio-num {
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  color: #101828;
+  max-width: 100%;
+}
+
+body.i2-home .precio-card.featured .precio-num {
+  color: #fff;
+}
+
+body.i2-home .precios-nota {
+  color: #3c4b60;
+  font-size: 1rem;
+}
+
+body.i2-home .caso-card {
+  padding: 0 0 22px;
+  overflow: hidden;
+  gap: 10px;
+}
+
+body.i2-home .caso-card img {
+  width: 100% !important;
+  height: 250px;
+  object-fit: cover;
+  object-position: top center;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.i2-home .caso-tag,
+body.i2-home .caso-card h3,
+body.i2-home .caso-card p,
+body.i2-home .caso-keywords,
+body.i2-home .caso-link {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+body.i2-home .caso-card h3 {
+  font-size: 1.35rem;
+}
+
+body.i2-home #proyectos .casos-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.i2-home #proyectos .caso-card img {
+  height: 320px;
+}
+
+body.i2-home .caso-cta {
+  padding: 36px !important;
+  color: #071018;
+  justify-content: center;
+}
+
+body.i2-home .caso-cta h3,
+body.i2-home .caso-cta p,
+body.i2-home .caso-cta .caso-link {
+  margin-left: 0;
+  margin-right: 0;
+  color: #071018;
+}
+
+body.i2-home .proceso,
+body.i2-home .porque,
+body.i2-home .sectores,
+body.i2-home .seo-links,
+body.i2-home .home-contacto {
+  padding: 72px 0 !important;
+}
+
+body.i2-home #faq .faqh-item {
+  background: #fff;
+  border-color: #d7e0ec;
+  color: #152033;
+}
+
+body.i2-home .home-contacto .contacto-grid > div:first-child {
+  background: #fff;
+  color: #152033;
+  border-radius: 28px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+body.i2-home .home-contacto .form-title,
+body.i2-home .home-contacto .form-group label {
+  color: #101828;
+}
+
+body.i2-home .home-contacto .form-sub,
+body.i2-home .home-contacto .form-legal {
+  color: #3c4b60;
+}
+
+body.i2-home .home-contacto input,
+body.i2-home .home-contacto select,
+body.i2-home .home-contacto textarea {
+  background: #f4f7fb;
+  color: #101828;
+  border-color: #c9d4e3;
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.i2-home .i2-div,
+  body.i2-home .srv-card,
+  body.i2-home .precio-card,
+  body.i2-home .caso-card,
+  body.i2-home .btn-primary,
+  body.i2-home .btn-secondary {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  body.i2-home .i2-div:hover,
+  body.i2-home .srv-card:hover,
+  body.i2-home .precio-card:hover,
+  body.i2-home .caso-card:hover {
+    transform: translateY(-6px);
+  }
+  body.i2-home .hero-inner::after {
+    animation: i2-glow 7s ease-in-out infinite;
+  }
+}
+
+@keyframes i2-glow {
+  0%, 100% { box-shadow: 0 30px 80px rgba(0, 229, 255, 0.12); }
+  50% { box-shadow: 0 30px 90px rgba(0, 229, 255, 0.28); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.i2-home *,
+  body.i2-home *::before,
+  body.i2-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  body.i2-home .hero h1,
+  body.i2-home .hero p,
+  body.i2-home .hero-scope,
+  body.i2-home .hero-price,
+  body.i2-home .hero-btns {
+    max-width: none;
+  }
+  body.i2-home .hero-inner::after {
+    display: none;
+  }
+  body.i2-home #proyectos .casos-grid,
+  body.i2-home #ejemplos .casos-grid {
+    grid-template-columns: 1fr;
+  }
+  body.i2-home .hero h1 {
+    font-size: 2.5rem;
+    max-width: none;
+  }
+  body.i2-home #proyectos .caso-card img,
+  body.i2-home #ejemplos .caso-card img {
+    height: 210px;
+  }
+}

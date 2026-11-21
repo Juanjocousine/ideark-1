@@ -6,6 +6,19 @@
     {
       "fecha": "2026-11-21",
       "hecho": [
+        "Evolucionó solo la portada: hero más grande, secciones claras y capturas grandes.",
+        "Mantuvo las 6 demos, las 12 webs y los precios de 199 € y desde 499 €.",
+        "Comprobó escritorio, tablet y móvil sin desbordamiento."
+      ],
+      "pendiente": [
+        "Revisar la portada en local antes de tocar el resto de páginas.",
+        "Aprobar las condiciones de los tres meses antes de publicar la promoción."
+      ],
+      "nota": "Sin push. No se han cambiado precios ni otras páginas. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
         "Recuperó en la portada las 6 demos y las 12 webs propias que estaban en main.",
         "Volvió a mostrar el precio de la web a medida: desde 499 € + 49 €/mes + IVA.",
         "Subió el tamaño de títulos, precios, trabajos y botones sin cambiar la identidad."
