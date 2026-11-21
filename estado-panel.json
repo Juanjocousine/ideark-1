@@ -6,6 +6,22 @@
     {
       "fecha": "2026-11-21",
       "hecho": [
+        "Añadió la promoción de lanzamiento solo en Web y Ecommerce: 199 € + 49 €/mes, sin IVA, 20 contrataciones.",
+        "Revisó home y seis divisiones en escritorio, tablet y móvil."
+      ],
+      "pendiente": [
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Aprobar la vista local antes de seguir con /soluciones y el resto de páginas.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. No hay contador de plazas ni precios nuevos en las otras divisiones."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
         "Abrió la rama ideark-2-redesign con la home local y las seis divisiones.",
         "Añadió las tres redirecciones .html que faltaban, sin bucle."
       ],

@@ -119,6 +119,42 @@
   force = true
 
 [[redirects]]
+  from = "/web-y-ecommerce.html"
+  to = "/web-y-ecommerce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatizacion.html"
+  to = "/automatizacion"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/inteligencia-artificial.html"
+  to = "/inteligencia-artificial"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apps-y-software.html"
+  to = "/apps-y-software"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/crecimiento.html"
+  to = "/crecimiento"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cloud-y-saas.html"
+  to = "/cloud-y-saas"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/aviso-legal.html"
   to = "/aviso-legal"
   status = 301

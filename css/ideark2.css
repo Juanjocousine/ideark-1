@@ -44,7 +44,7 @@
   flex: 0 0 auto;
 }
 .i2-logo img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
-.i2-logo span { color: var(--cyan); }
+.i2-logo span { color: #fff; }
 .i2-menu {
   display: flex;
   align-items: center;
@@ -161,6 +161,48 @@
   color: var(--muted);
   margin: 18px 0 0;
 }
+.i2-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.i2-caps li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.i2-promo {
+  margin-top: 28px;
+  max-width: 680px;
+  background: #10192c;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 20px;
+  padding: 22px 24px;
+}
+.i2-promo-price {
+  font-family: Syne, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: #fff;
+  margin: 8px 0 6px;
+}
+.i2-promo-plus {
+  font-family: Syne, sans-serif;
+  font-size: 1.35rem;
+  color: var(--cyan, #00e5ff);
+  margin: 0 0 12px;
+}
+.i2-promo p { color: var(--muted); margin: 0 0 8px; }
+.i2-form input:focus, .i2-form textarea:focus, .i2-form select:focus {
+  outline: 2px solid var(--cyan, #00e5ff);
+  outline-offset: 1px;
+}
 
 .i2-form {
   display: grid;
@@ -228,7 +270,8 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 72px 0;
 }
-.i2-band-head { max-width: 720px; margin-bottom: 28px; }
+.i2-band-head { max-width: 760px; margin-bottom: 28px; }
+.i2-band .i2-caps { margin-top: 18px; }
 .i2-band h2 {
   font-family: Syne, sans-serif;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
@@ -283,7 +326,13 @@
   }
   .i2-menu.is-open { display: flex; }
   .i2-menu a, .i2-menu .i2-cta { padding: 12px; }
-  .i2-grid, .i2-method, .i2-form, .i2-divs { grid-template-columns: 1fr; }
+  .i2-form { grid-template-columns: 1fr; }
   .i2-hero { padding-top: 36px; }
   .i2-wa { bottom: 22px; right: 16px; }
+}
+@media (max-width: 980px) and (min-width: 701px) {
+  .i2-grid, .i2-method, .i2-divs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .i2-grid, .i2-method, .i2-divs { grid-template-columns: 1fr; }
 }
