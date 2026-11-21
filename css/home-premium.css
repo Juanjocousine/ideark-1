@@ -125,14 +125,59 @@ body.i2-home .hero p {
 }
 
 body.i2-home .hero-price {
-  font-size: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
   padding: 14px 18px;
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(0, 229, 255, 0.4);
 }
 
+body.i2-home .hero-price .hero-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+body.i2-home .hero-offer-name {
+  flex: 0 0 8.2rem;
+  color: #d7e2ef;
+  font-weight: 500;
+}
+
 body.i2-home .hero-price strong {
-  font-size: 1.7rem;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  font-stretch: normal;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+body.i2-home .hero-offer-mes {
+  color: #c5d0de;
+}
+
+body.i2-home .hero-stats .stat-item:nth-child(2) .stat-num {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: 0;
+}
+
+body.i2-home .hero-stats .stat-num span {
+  font-size: 1em;
+  font-weight: 700;
 }
 
 body.i2-home .btn-primary,
@@ -331,24 +376,27 @@ body.i2-home .precio-card .btn-precio-outline {
 }
 
 body.i2-home .precio-num {
-  font-size: clamp(2rem, 2.5vw, 2.85rem);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-stretch: normal;
+  font-size: clamp(2rem, 2.2vw, 2.5rem);
   color: #101828;
   max-width: 100%;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
-body.i2-home .precio-num span {
-  font-size: 0.48em;
-}
-
-body.i2-home .precios-grid .precio-card:nth-child(2) .precio-num {
-  font-size: clamp(1.75rem, 2.1vw, 2.45rem);
+body.i2-home .precio-prefijo {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  font-size: 0.46em;
+  letter-spacing: 0;
+  margin-right: 0.35em;
 }
 
 body.i2-home .precios-grid .precio-card:nth-child(3) .precio-num {
-  font-size: clamp(1.85rem, 2.2vw, 2.4rem) !important;
+  font-size: clamp(1.7rem, 1.8vw, 2rem);
 }
 
 body.i2-home .precio-mes {
@@ -559,8 +607,11 @@ body.i2-home .home-contacto textarea {
     margin-bottom: 12px;
     font-size: 1.02rem;
   }
+  body.i2-home .hero-offer-name {
+    flex-basis: 100%;
+  }
   body.i2-home .hero-price strong {
-    font-size: 1.35rem;
+    font-size: 1.28rem;
   }
   body.i2-home #proyectos .casos-grid,
   body.i2-home #ejemplos .casos-grid {
