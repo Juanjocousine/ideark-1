@@ -9,8 +9,27 @@ body.i2-home .container {
 }
 
 body.i2-home .i2-nav {
-  background: rgba(7, 16, 28, 0.88);
+  background: rgba(7, 16, 28, 0.92);
   border-bottom-color: rgba(0, 229, 255, 0.16);
+}
+
+html:has(body.i2-home) {
+  scroll-padding-top: 96px;
+}
+
+body.i2-home section[id] {
+  scroll-margin-top: 96px;
+}
+
+body.i2-home .wa-float {
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+}
+
+body.i2-home .cbo-button {
+  right: 20px;
+  bottom: 88px;
 }
 
 body.i2-home .hero {
@@ -269,7 +288,8 @@ body.i2-home .srv-card h3 {
 body.i2-home .srv-card p,
 body.i2-home .caso-card p,
 body.i2-home .precio-features li {
-  font-size: 1.02rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 body.i2-home .precio-card.featured {
@@ -286,17 +306,67 @@ body.i2-home .precio-card.featured .precio-features li {
 }
 
 body.i2-home .precios-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 16px;
 }
 
 body.i2-home .precio-card {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+}
+
+body.i2-home .precio-card .btn-precio {
+  margin-top: auto;
+}
+
+body.i2-home .precio-card .btn-precio-outline {
+  color: #101828;
+  border: 1.5px solid #101828;
+  background: #fff;
 }
 
 body.i2-home .precio-num {
-  font-size: clamp(3rem, 6vw, 4.4rem);
+  font-size: clamp(2rem, 2.5vw, 2.85rem);
   color: #101828;
   max-width: 100%;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+body.i2-home .precio-num span {
+  font-size: 0.48em;
+}
+
+body.i2-home .precios-grid .precio-card:nth-child(2) .precio-num {
+  font-size: clamp(1.75rem, 2.1vw, 2.45rem);
+}
+
+body.i2-home .precios-grid .precio-card:nth-child(3) .precio-num {
+  font-size: clamp(1.85rem, 2.2vw, 2.4rem) !important;
+}
+
+body.i2-home .precio-mes {
+  color: #243044;
+  font-size: 1rem;
+}
+
+body.i2-home .precio-mes strong {
+  color: #101828;
+  font-weight: 700;
+}
+
+body.i2-home .precio-card.featured .precio-mes {
+  color: #d7e2ef;
+}
+
+body.i2-home .precio-card.featured .precio-mes strong {
+  color: #ffffff;
 }
 
 body.i2-home .precio-card.featured .precio-num {
@@ -316,7 +386,8 @@ body.i2-home .caso-card {
 
 body.i2-home .caso-card img {
   width: 100% !important;
-  height: 250px;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top center;
   border: 0 !important;
@@ -333,15 +404,45 @@ body.i2-home .caso-link {
 }
 
 body.i2-home .caso-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+body.i2-home #ejemplos,
+body.i2-home #proyectos {
+  padding: 48px 0 40px !important;
+}
+
+body.i2-home #ejemplos .section-sub,
+body.i2-home #proyectos .section-sub {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+body.i2-home #ejemplos .container > h3,
+body.i2-home #proyectos .container > h3 {
+  margin: 16px 0 4px !important;
+  font-size: 1.12rem !important;
+  line-height: 1.3;
+}
+
+body.i2-home #ejemplos .container > h3 + p,
+body.i2-home #proyectos .container > h3 + p {
+  margin: 0 0 8px !important;
+  font-size: 0.95rem !important;
+  line-height: 1.45;
+  color: #3c4b60;
+}
+
+body.i2-home #ejemplos .casos-grid,
+body.i2-home #proyectos .casos-grid {
+  margin-top: 12px;
+  gap: 16px;
 }
 
 body.i2-home #proyectos .casos-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-body.i2-home #proyectos .caso-card img {
-  height: 320px;
 }
 
 body.i2-home .caso-cta {
@@ -465,8 +566,10 @@ body.i2-home .home-contacto textarea {
   body.i2-home #ejemplos .casos-grid {
     grid-template-columns: 1fr;
   }
-  body.i2-home #proyectos .caso-card img,
-  body.i2-home #ejemplos .caso-card img {
-    height: 210px;
+}
+
+@media (min-width: 1100px) {
+  body.i2-home .precios-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

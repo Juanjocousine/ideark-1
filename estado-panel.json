@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
   "estado": "Activa",
-  "actualizado": "2026-11-21",
+  "actualizado": "2026-11-22",
   "historial": [
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Ajustó los precios para que 199 €, desde 499 € y Aparte quepan en la tarjeta.",
+        "Subió el contraste de 49 €/mes y de los botones Qué incluye.",
+        "Pasó las capturas del portfolio a 16:9 y redujo el alto de esas tarjetas."
+      ],
+      "pendiente": [
+        "Revisar la portada en local antes de publicar.",
+        "No tocar todavía las páginas interiores."
+      ],
+      "nota": "Sin push. Mismos precios y textos. El hero no se ha rehecho."
+    },
     {
       "fecha": "2026-11-21",
       "hecho": [
