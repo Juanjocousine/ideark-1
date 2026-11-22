@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="/css/ideark2.css">
+  <link rel="stylesheet" href="/css/divisiones.css">
   <link rel="stylesheet" href="/css/chatbot-oficio.css">
   <script type="application/ld+json">
   {
@@ -31,7 +32,7 @@
   }
   </script>
 </head>
-<body class="i2 " style="--cbo-color:#7c3aed">
+<body class="i2 i2-divpage i2-auto" style="--cbo-color:#7c3aed">
   <a class="i2-skip" href="#contenido">Saltar al contenido</a>
   <header class="i2-nav">
     <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
@@ -59,7 +60,7 @@
   </header>
   <main id="contenido">
     <section class="i2-hero">
-      <div class="i2-wrap">
+      <div class="i2-wrap dv-hero-grid">
         <p class="i2-kicker">Ideark Automation</p>
         <h1>Procesos que responden solos y avisos que no se pierden.</h1>
         <p class="i2-lead">Automatizamos el tramo repetido del trabajo: el primer mensaje de WhatsApp, el correo de un formulario, el aviso de un presupuesto, la reserva y el paso de datos a la herramienta que ya usáis. El alcance se cierra por escrito.</p>
@@ -67,62 +68,112 @@
           <a class="i2-btn i2-btn-primary" href="#contacto">Pedir presupuesto</a>
           <a class="i2-btn i2-btn-ghost" href="https://wa.me/34611661557?text=Hola%2C%20quiero%20automatizar%20un%20proceso%20de%20mi%20empresa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
-        <p class="i2-note">No hay una tarifa pública para esta división. El chatbot y las automatizaciones se presupuestan según lo que haya que conectar.</p>
+        <aside class="dv-panel">
+          <p class="i2-kicker">Sin tarifa pública</p>
+          <p class="dv-price">A presupuesto</p>
+          <p class="dv-offer-mes">Según lo que haya que conectar: WhatsApp, correo, calendario o el programa que ya uséis.</p>
+          <p class="dv-panel-note">El precio de un mensaje lo confirma una persona antes de enviarlo. El número de Ideark sigue siendo 611 661 557. La reunión, si hace falta, se agenda en un calendario externo.</p>
+        </aside>
       </div>
     </section>
-    <section class="i2-section">
+
+    <section class="dv-light" id="problemas">
       <div class="i2-wrap">
-        <p class="i2-kicker">Capacidad de Ideark</p>
-        <h2 class="i2-title">Webs, automatización, IA privada, aplicaciones y software propio</h2>
-        <ul class="i2-caps">
-          <li>Webs y tiendas</li>
-          <li>Automatización</li>
-          <li>IA privada</li>
-          <li>Aplicaciones</li>
-          <li>Software propio</li>
-        </ul>
-      </div>
-    </section>
-    <section class="i2-section">
-      <div class="i2-wrap">
-        <p class="i2-kicker">Servicios</p>
-        <h2 class="i2-title">Qué se puede automatizar</h2>
-        <div class="i2-grid"><article class="i2-card"><span class="i2-num">01</span><h2>WhatsApp</h2><p>Respuesta inicial, clasificación del motivo y aviso a la persona que tiene que contestar. El número de Ideark en esta web sigue siendo 611 661 557.</p></article>
-<article class="i2-card"><span class="i2-num">02</span><h2>Correo</h2><p>Cuando entra un formulario, el aviso llega a info@ideark.es o al buzón que indiquéis. No hace falta copiar el mensaje a mano.</p></article>
-<article class="i2-card"><span class="i2-num">03</span><h2>Presupuestos</h2><p>Preguntas guiadas para preparar un borrador. El precio final lo confirma una persona antes de enviarlo.</p></article>
-<article class="i2-card"><span class="i2-num">04</span><h2>Reservas</h2><p>La petición de hora queda registrada y puede avisar al calendario que ya uséis. La reunión con Ideark, de momento, se agenda en un calendario externo.</p></article>
-<article class="i2-card"><span class="i2-num">05</span><h2>Procesos internos</h2><p>Un encargo que cambia de estado, un parte que se archiva o un recordatorio. Lo dibujamos con vosotros antes de construirlo.</p></article></div>
-      </div>
-    </section>
-    <section class="i2-section">
-      <div class="i2-wrap">
-        <p class="i2-kicker">Cómo trabaja Ideark</p>
-        <h2 class="i2-title">Desarrollo propio, IA y colaboradores</h2>
-        <div class="i2-method">
-          <article><h2>Equipo propio</h2><p>El encargo lo dirige Ideark desde Faura. Definimos alcance, diseño y entrega, y seguimos siendo el interlocutor.</p></article>
-          <article><h2>Herramientas de IA</h2><p>Usamos IA para acelerar borradores, clasificación y asistencia. Lo que ve el cliente pasa una revisión humana antes de publicarse.</p></article>
-          <article><h2>Colaboradores externos</h2><p>Si el proyecto pide una especialidad que no cubrimos dentro, entra un colaborador. El contrato y la relación siguen siendo con Ideark.</p></article>
+        <p class="i2-kicker">El problema</p>
+        <h2 class="i2-title">El aviso llega, y nadie lo ve a tiempo.</h2>
+        <div class="dv-problems">
+          <article class="dv-card"><span class="dv-index">01</span><h3>WhatsApp a mediodía</h3><p>Suena el teléfono y el mensaje se queda sin respuesta. El cliente escribe a otro.</p></article>
+          <article class="dv-card"><span class="dv-index">02</span><h3>El mismo presupuesto, a mano</h3><p>Las preguntas de siempre se copian en cada correo. El importe, aun así, lo tiene que mirar una persona.</p></article>
+          <article class="dv-card"><span class="dv-index">03</span><h3>El formulario no llega a la ficha</h3><p>Ciudad, servicio y teléfono están en el correo. Alguien los vuelve a escribir en la hoja.</p></article>
         </div>
       </div>
     </section>
-    <section class="i2-section">
+
+    <section class="dv-light" id="flujo">
       <div class="i2-wrap">
-        <p class="i2-kicker">Casos de uso</p>
+        <p class="i2-kicker">Cómo circula un aviso</p>
+        <h2 class="i2-title">De la entrada al mostrador, sin perder el dato</h2>
+        <ol class="dv-flow">
+          <li><span class="dv-index">1</span><strong>Entra</strong><p>WhatsApp, formulario de la web o correo.</p></li>
+          <li><span class="dv-index">2</span><strong>Se clasifica</strong><p>Motivo, ciudad y si es urgente. Lo que no está claro pasa a una persona.</p></li>
+          <li><span class="dv-index">3</span><strong>Avisa</strong><p>Llega a quien tiene que contestar, no a un buzón que nadie abre.</p></li>
+          <li><span class="dv-index">4</span><strong>Queda registrado</strong><p>Teléfono, servicio y estado. El precio, si lo hay, no sale solo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="dv-light" id="soluciones">
+      <div class="i2-wrap">
+        <p class="i2-kicker">Qué se puede conectar</p>
+        <h2 class="i2-title">Qué se puede automatizar</h2>
+        <div class="dv-solutions">
+          <article class="dv-card"><span class="dv-index">01</span><h3>WhatsApp</h3><p>Respuesta inicial, clasificación del motivo y aviso a la persona que tiene que contestar. El número de Ideark en esta web sigue siendo 611 661 557.</p></article>
+          <article class="dv-card"><span class="dv-index">02</span><h3>Correo</h3><p>Cuando entra un formulario, el aviso llega a info@ideark.es o al buzón que indiquéis. No hace falta copiar el mensaje a mano.</p></article>
+          <article class="dv-card"><span class="dv-index">03</span><h3>Presupuestos</h3><p>Preguntas guiadas para preparar un borrador. El precio final lo confirma una persona antes de enviarlo.</p></article>
+          <article class="dv-card"><span class="dv-index">04</span><h3>Reservas</h3><p>La petición de hora queda registrada y puede avisar al calendario que ya uséis. La reunión con Ideark, de momento, se agenda en un calendario externo.</p></article>
+          <article class="dv-card"><span class="dv-index">05</span><h3>Procesos internos</h3><p>Un encargo que cambia de estado, un parte que se archiva o un recordatorio. Lo dibujamos con vosotros antes de construirlo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dv-light" id="ejemplo">
+      <div class="i2-wrap dv-split">
+        <div>
+          <p class="i2-kicker">Ejemplo ilustrado</p>
+          <h2 class="i2-title">Un taller a mediodía</h2>
+          <p>No es un cliente ni un resultado. Es el tipo de aviso que deja de perderse: matrícula, síntoma y teléfono, y una persona en el mostrador.</p>
+        </div>
+        <figure class="dv-thread">
+          <figcaption class="dv-thread-body" style="padding:0">
+            <header><i></i><em>Ejemplo · no es un cliente</em></header>
+            <div class="dv-thread-body">
+              <p class="dv-msg in">Se me ha parado el coche. Matrícula 0000 XXX. ¿Podéis mirarlo hoy?</p>
+              <p class="dv-msg out">Recibido. Lo paso al mostrador con tu teléfono y la matrícula.</p>
+              <p class="dv-msg note">Aviso interno. El presupuesto no se envía solo.</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="dv-light" id="proceso">
+      <div class="i2-wrap">
+        <p class="i2-kicker">Contratación</p>
+        <h2 class="i2-title">Cómo se encarga</h2>
+        <ol class="dv-steps">
+          <li class="dv-step"><span class="dv-index">1</span><h3>Dibujamos el proceso</h3><p>Qué entra, quién responde y qué no puede salir sin revisión.</p></li>
+          <li class="dv-step"><span class="dv-index">2</span><h3>Vemos lo que ya usáis</h3><p>WhatsApp, correo, calendario u otra herramienta. No añadimos un programa de más si no hace falta.</p></li>
+          <li class="dv-step"><span class="dv-index">3</span><h3>Presupuesto por escrito</h3><p>El importe depende de las conexiones. No hay una tarifa pública en esta división.</p></li>
+          <li class="dv-step"><span class="dv-index">4</span><h3>Prueba con un caso</h3><p>Un aviso de ejemplo recorre el circuito antes de dejarlo en marcha.</p></li>
+          <li class="dv-step"><span class="dv-index">5</span><h3>Puesta en marcha</h3><p>Ideark sigue siendo el interlocutor, desde Faura. Si entra un colaborador, el contrato sigue con nosotros.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="dv-light" id="encargos">
+      <div class="i2-wrap">
+        <p class="i2-kicker">Para quién</p>
         <h2 class="i2-title">Encargos para los que encaja</h2>
-        <div class="i2-grid"><article class="i2-case"><h2>Un taller que pierde llamadas a mediodía</h2><p>El primer mensaje recoge matrícula, síntoma y teléfono, y avisa a quien está en el mostrador.</p></article>
-<article class="i2-case"><h2>Una empresa que manda el mismo presupuesto</h2><p>Las preguntas base salen solas. Una persona revisa el importe antes de que salga.</p></article>
-<article class="i2-case"><h2>Un equipo que vive en el correo</h2><p>El formulario de la web abre una ficha con ciudad, servicio y teléfono, sin reescribirlo.</p></article></div>
+        <div class="dv-cases">
+          <article class="dv-case"><h3>Un taller que pierde llamadas a mediodía</h3><p>El primer mensaje recoge matrícula, síntoma y teléfono, y avisa a quien está en el mostrador.</p></article>
+          <article class="dv-case"><h3>Una empresa que manda el mismo presupuesto</h3><p>Las preguntas base salen solas. Una persona revisa el importe antes de que salga.</p></article>
+          <article class="dv-case"><h3>Un equipo que vive en el correo</h3><p>El formulario de la web abre una ficha con ciudad, servicio y teléfono, sin reescribirlo.</p></article>
+        </div>
         <p class="i2-note">Son ejemplos de tipo de encargo, no resultados de clientes. En la home solo publicamos proyectos propios que ya están en marcha.</p>
       </div>
     </section>
-    <section class="i2-section">
+
+    <section class="dv-light dv-end">
       <div class="i2-wrap">
         <p class="i2-kicker">También en Ideark</p>
         <h2 class="i2-title">Páginas relacionadas</h2>
-        <div class="i2-links"><a href="/soluciones.html">Las seis divisiones</a>
-<a href="/plan-premium">Chatbot y automatización</a>
-<a href="/blog/chatbot-ia-para-negocios-locales">Artículo: chatbot para negocios locales</a>
-<a href="/contacto">Contacto</a></div>
+        <div class="i2-links">
+          <a href="/soluciones.html">Las seis divisiones</a>
+          <a href="/plan-premium">Chatbot y automatización</a>
+          <a href="/blog/chatbot-ia-para-negocios-locales">Artículo: chatbot para negocios locales</a>
+          <a href="/web-y-ecommerce.html">Web y ecommerce</a>
+          <a href="/contacto">Contacto</a>
+        </div>
       </div>
     </section>
     <section class="i2-section" id="contacto">
