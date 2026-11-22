@@ -1,8 +1,252 @@
 {
   "dominio": "ideark.es",
   "estado": "Activa",
-  "actualizado": "2026-11-05",
+  "actualizado": "2026-11-22",
   "historial": [
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Integró el rediseño en la rama ideark-2-integracion, partiendo de origin/main.",
+        "Resolvió a mano portada, llms.txt, plan-web y plan-pro.",
+        "Conservó precios 199 y desde 499, proyectos, demos y Sobre mí."
+      ],
+      "pendiente": [
+        "Publicar solo cuando se confirme esta rama.",
+        "No hacer push ni deploy hasta entonces."
+      ],
+      "nota": "Sin push ni deploy. main y ideark-2-redesign siguen como estaban."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Intentó publicar ideark-2-redesign y se detuvo antes del push.",
+        "origin/main tiene 7 commits que la rama no incluye.",
+        "La fusión choca en index.html, llms.txt, plan-pro.html y plan-web.html."
+      ],
+      "pendiente": [
+        "Decidir cómo integrar esos commits de producción antes de publicar.",
+        "No hacer push ni deploy hasta entonces."
+      ],
+      "nota": "Sin push ni deploy. Producción sigue en 9780ef2."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Revisó las seis divisiones: enlaces, precios, SEO, formularios y desbordamiento.",
+        "No encontró fallos objetivos que corregir.",
+        "Confirmó que la rama ideark-2-redesign no está en GitHub."
+      ],
+      "pendiente": [
+        "Publicar solo cuando se autorice el push.",
+        "No tocar la portada ni las divisiones ya aprobadas."
+      ],
+      "nota": "Sin push ni deploy. Último commit de páginas: 51a1cc0."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Rehízo Crecimiento y Cloud y SaaS con el mismo esquema comercial.",
+        "En Crecimiento no se promete puesto ni clientes. El diagnóstico es ilustrativo.",
+        "En Cloud no hay producto, centro de datos ni garantía de disponibilidad."
+      ],
+      "pendiente": [
+        "Revisar estas dos páginas antes de seguir.",
+        "No tocar la portada ni las cuatro divisiones ya aprobadas."
+      ],
+      "nota": "Sin push. Las seis divisiones ya tienen página comercial en la rama."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Rehízo Inteligencia artificial y Apps y software con el mismo esquema comercial.",
+        "En las dos, el precio queda a presupuesto. No hay producto ni cliente inventado.",
+        "Marqué los esquemas como demostración, no como programa a la venta."
+      ],
+      "pendiente": [
+        "Revisar estas dos páginas antes de hacer Crecimiento y Cloud.",
+        "No tocar la portada ni Web ni Automatización."
+      ],
+      "nota": "Sin push. Crecimiento y Cloud y SaaS siguen igual."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Rehízo las páginas de Web y ecommerce y de Automatización.",
+        "Dejó en Web los precios de 199 € y desde 499 €, sin promoción nueva.",
+        "En Automatización no hay tarifa: se presupuesta según lo que se conecte."
+      ],
+      "pendiente": [
+        "Revisar estas dos páginas antes de hacer las otras cuatro divisiones.",
+        "No tocar la portada ya aprobada."
+      ],
+      "nota": "Sin push. Inteligencia artificial, Apps, Crecimiento y Cloud siguen igual."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Pasó las cifras de precio a DM Sans, sin estirar números ni el símbolo €.",
+        "Separó en el hero la web básica (199 €) y la web a medida (desde 499 €).",
+        "Unificó la presentación de esos precios con las tres tarjetas."
+      ],
+      "pendiente": [
+        "Revisar la portada en local antes de publicar.",
+        "No tocar todavía las páginas interiores."
+      ],
+      "nota": "Sin push. Mismos precios. El portfolio no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
+        "Ajustó los precios para que 199 €, desde 499 € y Aparte quepan en la tarjeta.",
+        "Subió el contraste de 49 €/mes y de los botones Qué incluye.",
+        "Pasó las capturas del portfolio a 16:9 y redujo el alto de esas tarjetas."
+      ],
+      "pendiente": [
+        "Revisar la portada en local antes de publicar.",
+        "No tocar todavía las páginas interiores."
+      ],
+      "nota": "Sin push. Mismos precios y textos. El hero no se ha rehecho."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Separó el hero en dos columnas para que el panel no tape el título.",
+        "Dejó a la derecha los datos ya existentes: 14 días, 199 € y 24 h.",
+        "En móvil el precio y los botones quedan debajo del título, en una sola columna."
+      ],
+      "pendiente": [
+        "Revisar el hero en local antes de tocar el resto de la portada."
+      ],
+      "nota": "Sin push. No se han cambiado el H1, los precios ni otras páginas."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Evolucionó solo la portada: hero más grande, secciones claras y capturas grandes.",
+        "Mantuvo las 6 demos, las 12 webs y los precios de 199 € y desde 499 €.",
+        "Comprobó escritorio, tablet y móvil sin desbordamiento."
+      ],
+      "pendiente": [
+        "Revisar la portada en local antes de tocar el resto de páginas.",
+        "Aprobar las condiciones de los tres meses antes de publicar la promoción."
+      ],
+      "nota": "Sin push. No se han cambiado precios ni otras páginas. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Recuperó en la portada las 6 demos y las 12 webs propias que estaban en main.",
+        "Volvió a mostrar el precio de la web a medida: desde 499 € + 49 €/mes + IVA.",
+        "Subió el tamaño de títulos, precios, trabajos y botones sin cambiar la identidad."
+      ],
+      "pendiente": [
+        "Revisar visualmente la portada en local antes de publicar.",
+        "Aprobar las condiciones de los tres meses antes de publicar la promoción.",
+        "Adaptar blog, sobre mí y el resto de páginas."
+      ],
+      "nota": "Sin push. No se han inventado proyectos ni precios. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Adaptó las 14 ciudades y los 13 sectores a la carcasa nueva.",
+        "Conservó title, H1, canonical y los enlaces del contenido.",
+        "Dejó sin publicar la propuesta de tres meses de mantenimiento para 20 contratos."
+      ],
+      "pendiente": [
+        "Aprobar las condiciones de los tres meses antes de publicar la promoción.",
+        "Adaptar blog, sobre mí y el resto de páginas.",
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. La promoción no está activa. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Unificó el menú: las seis divisiones quedan dentro de Soluciones.",
+        "Adaptó plan-web, contacto, empezar y gracias sin cambiar sus H1.",
+        "Dejó la promoción pendiente de definición, con el mismo precio + IVA."
+      ],
+      "pendiente": [
+        "Aprobar la propuesta de ventaja real antes de publicar la promoción.",
+        "Adaptar ciudades, sectores, blog, sobre mí y el resto de páginas.",
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. Primer bloque solo. apps/continental no se ha tocado."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Inventarió las páginas para la fase 2 y las clasificó.",
+        "Dejó el plan de integración sin modificar las páginas antiguas."
+      ],
+      "pendiente": [
+        "Aprobar el inventario antes de adaptar ciudades, sectores, blog, planes y legales.",
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. e20159c sigue como referencia. apps/continental no se toca."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "La barra de cookies reserva su altura y deja libre el precio de la promoción.",
+        "Condiciones publicadas solo con lo aprobado: 199 € + 49 €/mes, sin IVA, 20 contrataciones.",
+        "Preparó /soluciones en local, con enlace a las seis divisiones."
+      ],
+      "pendiente": [
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Aprobar /soluciones y el resto de páginas antes de publicar.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. No hay permanencia ni servicios incluidos inventados."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Añadió la promoción de lanzamiento solo en Web y Ecommerce: 199 € + 49 €/mes, sin IVA, 20 contrataciones.",
+        "Revisó home y seis divisiones en escritorio, tablet y móvil."
+      ],
+      "pendiente": [
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Aprobar la vista local antes de seguir con /soluciones y el resto de páginas.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. No hay contador de plazas ni precios nuevos en las otras divisiones."
+    },
+    {
+      "fecha": "2026-11-21",
+      "hecho": [
+        "Abrió la rama ideark-2-redesign con la home local y las seis divisiones.",
+        "Añadió las tres redirecciones .html que faltaban, sin bucle."
+      ],
+      "pendiente": [
+        "Añadir las webs de prueba como ejemplos cuando se localicen.",
+        "Medir conversiones antes de hacer anuncios.",
+        "Añadir foto real.",
+        "Actualizar ficha de Google y Facebook.",
+        "Aprobar la vista local antes de seguir con /soluciones y el resto de páginas.",
+        "Pasar la URL del calendario externo para la reserva de reuniones."
+      ],
+      "nota": "Sin push. main y apps/continental no se han tocado."
+    },
     {
       "fecha": "2026-11-05",
       "hecho": [

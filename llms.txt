@@ -2,6 +2,16 @@
 
 > Ideark es el estudio de diseño web y SEO local de Juanjo Sánchez (Juan José Sánchez Cosín), con sede en Sagunto (Valencia). Hace webs para autónomos y negocios locales que quieren más llamadas y WhatsApps, sobre todo en Sagunto, Puerto de Sagunto y el Camp de Morvedre.
 
+## Divisiones
+
+- [Soluciones](https://ideark.es/soluciones): Las seis divisiones, con enlace a cada una. La tarifa de lanzamiento no se repite aquí.
+- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 49 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
+- [Automatización](https://ideark.es/automatizacion): WhatsApp, correo, presupuestos y procesos. Sin tarifa publicada.
+- [Inteligencia artificial](https://ideark.es/inteligencia-artificial): Asistentes, agentes y buscadores. Sin producto cerrado ni precio publicado.
+- [Apps y software](https://ideark.es/apps-y-software): Móvil, paneles y software a medida. Sin app de pago publicada.
+- [Crecimiento](https://ideark.es/crecimiento): SEO, ficha de Google, analítica y captación. Sin prometer una posición.
+- [Cloud y SaaS](https://ideark.es/cloud-y-saas): Plataformas y suscripción a medida. Sin un SaaS público a la venta.
+
 ## Datos clave
 
 - Quién: Juanjo Sánchez, de Sagunto, Técnico Superior en Desarrollo de Aplicaciones Web (DAW) y Multiplataforma (DAM). Hace las webs y atiende a los clientes en persona, sin comerciales. También desarrolla apps y juegos para móvil y automatizaciones (chatbots, citas, avisos por WhatsApp).

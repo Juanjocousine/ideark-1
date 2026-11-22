@@ -101,6 +101,66 @@
   force = true
 
 [[redirects]]
+  from = "/blog/cuanto-cuesta-web-sagunto.html"
+  to = "/blog/cuanto-cuesta-web-sagunto"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/aparecer-google-camp-de-morvedre.html"
+  to = "/blog/aparecer-google-camp-de-morvedre"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sobre-mi.html"
+  to = "/sobre-mi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/soluciones.html"
+  to = "/soluciones"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/web-y-ecommerce.html"
+  to = "/web-y-ecommerce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatizacion.html"
+  to = "/automatizacion"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/inteligencia-artificial.html"
+  to = "/inteligencia-artificial"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apps-y-software.html"
+  to = "/apps-y-software"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/crecimiento.html"
+  to = "/crecimiento"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cloud-y-saas.html"
+  to = "/cloud-y-saas"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/aviso-legal.html"
   to = "/aviso-legal"
   status = 301

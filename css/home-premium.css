@@ -1,0 +1,628 @@
+/* Portada. No afecta al resto de páginas. */
+
+body.i2-home {
+  background: #07101c;
+}
+
+body.i2-home .container {
+  max-width: 1240px;
+}
+
+body.i2-home .i2-nav {
+  background: rgba(7, 16, 28, 0.92);
+  border-bottom-color: rgba(0, 229, 255, 0.16);
+}
+
+html:has(body.i2-home) {
+  scroll-padding-top: 96px;
+}
+
+body.i2-home section[id] {
+  scroll-margin-top: 96px;
+}
+
+body.i2-home .wa-float {
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+}
+
+body.i2-home .cbo-button {
+  right: 20px;
+  bottom: 88px;
+}
+
+body.i2-home .hero {
+  min-height: 0;
+  align-items: center;
+  padding: 56px 28px 36px;
+  background:
+    radial-gradient(ellipse 55% 70% at 88% 42%, rgba(0, 229, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse 40% 50% at 12% 90%, rgba(56, 92, 180, 0.28), transparent 60%),
+    #07101c;
+}
+
+body.i2-home .hero-bg {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(0, 229, 255, 0.2), transparent 62%),
+    radial-gradient(ellipse 35% 40% at 92% 30%, rgba(0, 229, 255, 0.16), transparent 55%);
+}
+
+body.i2-home .hero-grid {
+  opacity: 0.55;
+  background-size: 48px 48px;
+}
+
+body.i2-home .hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: 36px 48px;
+  align-items: start;
+}
+
+body.i2-home .hero-copy {
+  min-width: 0;
+}
+
+body.i2-home .hero-copy,
+body.i2-home .hero-stats,
+body.i2-home .hero h1,
+body.i2-home .hero p,
+body.i2-home .hero-badge,
+body.i2-home .hero-price,
+body.i2-home .hero-btns {
+  animation: none;
+}
+
+body.i2-home .hero h1,
+body.i2-home .hero p,
+body.i2-home .hero-scope,
+body.i2-home .hero-price,
+body.i2-home .hero-btns {
+  max-width: none;
+}
+
+body.i2-home .hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 8px 0;
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(0, 229, 255, 0.16), transparent 46%),
+    #163049;
+}
+
+body.i2-home .hero-stats .stat-item {
+  padding: 22px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.i2-home .hero-stats .stat-item:last-child {
+  border-bottom: 0;
+}
+
+body.i2-home .hero-inner::after {
+  content: none;
+}
+
+body.i2-home .hero h1 {
+  font-size: clamp(2.15rem, 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: none;
+  margin-bottom: 18px;
+}
+
+body.i2-home .hero p {
+  font-size: 1.2rem;
+  max-width: 62ch;
+  margin-bottom: 18px;
+  color: #c5d0de;
+}
+
+body.i2-home .hero-price {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+body.i2-home .hero-price .hero-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+body.i2-home .hero-offer-name {
+  flex: 0 0 8.2rem;
+  color: #d7e2ef;
+  font-weight: 500;
+}
+
+body.i2-home .hero-price strong {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  font-stretch: normal;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+body.i2-home .hero-offer-mes {
+  color: #c5d0de;
+}
+
+body.i2-home .hero-stats .stat-item:nth-child(2) .stat-num {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: 0;
+}
+
+body.i2-home .hero-stats .stat-num span {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+body.i2-home .btn-primary,
+body.i2-home .btn-secondary {
+  padding: 16px 26px;
+  font-size: 1.05rem;
+  border-radius: 999px;
+}
+
+body.i2-home .stat-num {
+  font-size: 2.4rem;
+}
+
+body.i2-home .trust-strip {
+  padding: 22px 0;
+  background: #0c1828;
+}
+
+body.i2-home .trust-items span {
+  font-size: 1rem;
+  padding: 10px 16px;
+}
+
+body.i2-home .i2-band {
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(ellipse 40% 80% at 0% 0%, rgba(0, 229, 255, 0.08), transparent 60%),
+    #0a1422;
+}
+
+body.i2-home .i2-band h2 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  color: #f4f7fb;
+}
+
+body.i2-home .i2-divs {
+  gap: 16px;
+}
+
+body.i2-home .i2-div {
+  min-height: 210px;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #152536, #101c2c);
+}
+
+body.i2-home .i2-div strong {
+  font-size: 1.45rem;
+}
+
+body.i2-home .i2-div span {
+  font-size: 1.05rem;
+}
+
+@media (min-width: 980px) {
+  body.i2-home .i2-divs {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  body.i2-home .i2-div:first-child {
+    grid-row: span 2;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.2), transparent 42%),
+      linear-gradient(180deg, #173044, #101c2c);
+  }
+}
+
+body.i2-home .servicios,
+body.i2-home .precios,
+body.i2-home #ejemplos,
+body.i2-home #proyectos,
+body.i2-home #faq {
+  background: #f3f6fb !important;
+  color: #152033;
+  padding: 72px 0 !important;
+}
+
+body.i2-home #proyectos {
+  background: #e7eef6 !important;
+}
+
+body.i2-home .servicios .section-title,
+body.i2-home .precios .section-title,
+body.i2-home #ejemplos .section-title,
+body.i2-home #proyectos .section-title,
+body.i2-home #faq .section-title,
+body.i2-home .servicios h3,
+body.i2-home .precios .precio-nombre,
+body.i2-home #ejemplos h3,
+body.i2-home #proyectos h3,
+body.i2-home #faq summary {
+  color: #101828;
+}
+
+body.i2-home .servicios .section-sub,
+body.i2-home .precios .section-sub,
+body.i2-home #ejemplos .section-sub,
+body.i2-home #proyectos .section-sub,
+body.i2-home .servicios .srv-card p,
+body.i2-home .servicios .srv-card li,
+body.i2-home .precios .precio-mes,
+body.i2-home .precios .precio-features li,
+body.i2-home #ejemplos .caso-card p,
+body.i2-home #proyectos .caso-card p,
+body.i2-home #faq .faqh-item p {
+  color: #3c4b60;
+}
+
+body.i2-home .servicios .section-tag,
+body.i2-home .precios .section-tag,
+body.i2-home #ejemplos .section-tag,
+body.i2-home #proyectos .section-tag,
+body.i2-home #faq .section-tag,
+body.i2-home #ejemplos .caso-tag,
+body.i2-home #proyectos .caso-tag,
+body.i2-home #ejemplos .caso-link,
+body.i2-home #proyectos .caso-link,
+body.i2-home #ejemplos .caso-keywords,
+body.i2-home #proyectos .caso-keywords {
+  color: #0b6e80;
+}
+
+body.i2-home .servicios-header,
+body.i2-home .casos-grid {
+  margin-top: 28px;
+}
+
+body.i2-home .servicios-header {
+  margin-bottom: 28px;
+}
+
+body.i2-home .srv-card,
+body.i2-home .precio-card,
+body.i2-home .caso-card {
+  background: #fff;
+  border: 1px solid #d7e0ec;
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(16, 32, 51, 0.06);
+}
+
+body.i2-home .servicios-grid {
+  gap: 16px;
+}
+
+body.i2-home .srv-card {
+  padding: 32px 28px;
+}
+
+body.i2-home .srv-card h3 {
+  font-size: 1.45rem;
+}
+
+body.i2-home .srv-card p,
+body.i2-home .caso-card p,
+body.i2-home .precio-features li {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+body.i2-home .precio-card.featured {
+  background: #07101c;
+  border-color: #00e5ff;
+  color: #f4f7fb;
+}
+
+body.i2-home .precio-card.featured .precio-nombre,
+body.i2-home .precio-card.featured .precio-num,
+body.i2-home .precio-card.featured .precio-mes,
+body.i2-home .precio-card.featured .precio-features li {
+  color: #f4f7fb;
+}
+
+body.i2-home .precios-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 16px;
+}
+
+body.i2-home .precio-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+}
+
+body.i2-home .precio-card .btn-precio {
+  margin-top: auto;
+}
+
+body.i2-home .precio-card .btn-precio-outline {
+  color: #101828;
+  border: 1.5px solid #101828;
+  background: #fff;
+}
+
+body.i2-home .precio-num {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-stretch: normal;
+  font-size: clamp(2rem, 2.2vw, 2.5rem);
+  color: #101828;
+  max-width: 100%;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+body.i2-home .precio-prefijo {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  font-size: 0.46em;
+  letter-spacing: 0;
+  margin-right: 0.35em;
+}
+
+body.i2-home .precios-grid .precio-card:nth-child(3) .precio-num {
+  font-size: clamp(1.7rem, 1.8vw, 2rem);
+}
+
+body.i2-home .precio-mes {
+  color: #243044;
+  font-size: 1rem;
+}
+
+body.i2-home .precio-mes strong {
+  color: #101828;
+  font-weight: 700;
+}
+
+body.i2-home .precio-card.featured .precio-mes {
+  color: #d7e2ef;
+}
+
+body.i2-home .precio-card.featured .precio-mes strong {
+  color: #ffffff;
+}
+
+body.i2-home .precio-card.featured .precio-num {
+  color: #fff;
+}
+
+body.i2-home .precios-nota {
+  color: #3c4b60;
+  font-size: 1rem;
+}
+
+body.i2-home .caso-card {
+  padding: 0 0 22px;
+  overflow: hidden;
+  gap: 10px;
+}
+
+body.i2-home .caso-card img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.i2-home .caso-tag,
+body.i2-home .caso-card h3,
+body.i2-home .caso-card p,
+body.i2-home .caso-keywords,
+body.i2-home .caso-link {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+body.i2-home .caso-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+body.i2-home #ejemplos,
+body.i2-home #proyectos {
+  padding: 48px 0 40px !important;
+}
+
+body.i2-home #ejemplos .section-sub,
+body.i2-home #proyectos .section-sub {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+body.i2-home #ejemplos .container > h3,
+body.i2-home #proyectos .container > h3 {
+  margin: 16px 0 4px !important;
+  font-size: 1.12rem !important;
+  line-height: 1.3;
+}
+
+body.i2-home #ejemplos .container > h3 + p,
+body.i2-home #proyectos .container > h3 + p {
+  margin: 0 0 8px !important;
+  font-size: 0.95rem !important;
+  line-height: 1.45;
+  color: #3c4b60;
+}
+
+body.i2-home #ejemplos .casos-grid,
+body.i2-home #proyectos .casos-grid {
+  margin-top: 12px;
+  gap: 16px;
+}
+
+body.i2-home #proyectos .casos-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.i2-home .caso-cta {
+  padding: 36px !important;
+  color: #071018;
+  justify-content: center;
+}
+
+body.i2-home .caso-cta h3,
+body.i2-home .caso-cta p,
+body.i2-home .caso-cta .caso-link {
+  margin-left: 0;
+  margin-right: 0;
+  color: #071018;
+}
+
+body.i2-home .proceso,
+body.i2-home .porque,
+body.i2-home .sectores,
+body.i2-home .seo-links,
+body.i2-home .home-contacto {
+  padding: 72px 0 !important;
+}
+
+body.i2-home #faq .faqh-item {
+  background: #fff;
+  border-color: #d7e0ec;
+  color: #152033;
+}
+
+body.i2-home .home-contacto .contacto-grid > div:first-child {
+  background: #fff;
+  color: #152033;
+  border-radius: 28px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+body.i2-home .home-contacto .form-title,
+body.i2-home .home-contacto .form-group label {
+  color: #101828;
+}
+
+body.i2-home .home-contacto .form-sub,
+body.i2-home .home-contacto .form-legal {
+  color: #3c4b60;
+}
+
+body.i2-home .home-contacto input,
+body.i2-home .home-contacto select,
+body.i2-home .home-contacto textarea {
+  background: #f4f7fb;
+  color: #101828;
+  border-color: #c9d4e3;
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.i2-home .i2-div,
+  body.i2-home .srv-card,
+  body.i2-home .precio-card,
+  body.i2-home .caso-card,
+  body.i2-home .btn-primary,
+  body.i2-home .btn-secondary {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  body.i2-home .i2-div:hover,
+  body.i2-home .srv-card:hover,
+  body.i2-home .precio-card:hover,
+  body.i2-home .caso-card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.i2-home *,
+  body.i2-home *::before,
+  body.i2-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  body.i2-home .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  body.i2-home .hero-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  body.i2-home .hero-stats .stat-item {
+    flex: 1 1 150px;
+    border-bottom: 0;
+  }
+  body.i2-home .hero {
+    padding: 28px 18px 32px;
+  }
+  body.i2-home .hero-copy {
+    display: flex;
+    flex-direction: column;
+  }
+  body.i2-home .hero-badge { order: 1; }
+  body.i2-home .hero h1 { order: 2; }
+  body.i2-home .hero-price { order: 3; }
+  body.i2-home .hero-btns { order: 4; }
+  body.i2-home .hero-copy > p { order: 5; }
+  body.i2-home .hero h1 {
+    font-size: 1.9rem;
+    line-height: 1.12;
+  }
+  body.i2-home .hero p {
+    margin-bottom: 12px;
+    font-size: 1.02rem;
+  }
+  body.i2-home .hero-offer-name {
+    flex-basis: 100%;
+  }
+  body.i2-home .hero-price strong {
+    font-size: 1.28rem;
+  }
+  body.i2-home #proyectos .casos-grid,
+  body.i2-home #ejemplos .casos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  body.i2-home .precios-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

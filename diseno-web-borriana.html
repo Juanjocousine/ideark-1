@@ -292,28 +292,40 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ideark.es/og-image.png">
+    <link rel="stylesheet" href="/css/ideark2.css">
     <link rel="stylesheet" href="/css/chatbot-oficio.css">
     <link rel="stylesheet" href="/css/movil.css">
 </head>
-<body style="--cbo-color:#7c3aed">
+<body class="i2-shell" style="--cbo-color:#7c3aed">
 
-<nav id="navbar">
-    <div class="nav-inner">
-        <a href="/" class="logo" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="40" height="40"><span class="logo-word">ide<span>ark</span></span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="/#servicios">Servicios</a></li>
-            <li><a href="/#proceso">Cómo trabajamos</a></li>
-            <li><a href="/#proyectos">Proyectos</a></li>
-            <li><a href="/sobre-mi">Sobre mí</a></li>
-            <li><a href="/#ciudades">Ciudades</a></li>
-            <li><a href="#precios">Precios</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/contacto?ciudad=Borriana" class="nav-cta">Pedir presupuesto</a></li>
+  <a class="i2-skip" href="#contenido">Saltar al contenido</a>
+  <header class="i2-nav">
+    <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
+    <button class="i2-burger" id="i2-burger" type="button" aria-expanded="false" aria-controls="i2-menu" aria-label="Abrir menú">☰</button>
+    <nav aria-label="Secciones">
+    <ul class="i2-menu" id="i2-menu">
+      <li class="i2-drop">
+        <button type="button" class="i2-drop-btn" aria-expanded="false" aria-controls="i2-soluciones">Soluciones</button>
+        <ul class="i2-sub" id="i2-soluciones">
+          <li><a href="/soluciones.html">Todas las divisiones</a></li>
+          <li><a href="/web-y-ecommerce.html">Web y ecommerce</a></li>
+          <li><a href="/automatizacion.html">Automatización</a></li>
+          <li><a href="/inteligencia-artificial.html">Inteligencia artificial</a></li>
+          <li><a href="/apps-y-software.html">Apps y software</a></li>
+          <li><a href="/crecimiento.html">Crecimiento</a></li>
+          <li><a href="/cloud-y-saas.html">Cloud y SaaS</a></li>
         </ul>
-        <button class="hamburger" id="hamburger" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
-    </div>
-</nav>
+      </li>
+      <li><a href="/sobre-mi">Sobre mí</a></li>
+      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+      <li><a class="i2-cta" href="/contacto?ciudad=Borriana">Pedir presupuesto</a></li>
+    </ul>
+    </nav>
+  </header>
 
+<main id="contenido">
 <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-grid"></div>
@@ -483,6 +495,7 @@ Webs para otros negocios de servicios
         </div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <div class="footer-grid">
@@ -530,28 +543,8 @@ Webs para otros negocios de servicios
 
 <a href="https://wa.me/34611661557?text=Hola%2C%20quiero%20una%20web%20y%20SEO%20local%20para%20mi%20negocio%20en%20Borriana" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-<script>
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    hamburger.innerHTML = navLinks.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-});
-navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => { navLinks.classList.remove('open'); hamburger.innerHTML = '<i class="fas fa-bars"></i>'; });
-});
-const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.srv-card, .precio-card, .faq-item').forEach(el => {
-    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    fadeObserver.observe(el);
-});
-</script>
 
+    <script src="/js/ideark2.js" defer></script>
     <script src="/js/config.js"></script>
     <script src="/js/consent.js" defer></script>
     <script src="/js/tracking.js" defer></script>
