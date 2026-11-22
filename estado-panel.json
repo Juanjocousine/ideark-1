@@ -6,6 +6,19 @@
     {
       "fecha": "2026-11-22",
       "hecho": [
+        "Revisó las seis divisiones: enlaces, precios, SEO, formularios y desbordamiento.",
+        "No encontró fallos objetivos que corregir.",
+        "Confirmó que la rama ideark-2-redesign no está en GitHub."
+      ],
+      "pendiente": [
+        "Publicar solo cuando se autorice el push.",
+        "No tocar la portada ni las divisiones ya aprobadas."
+      ],
+      "nota": "Sin push ni deploy. Último commit de páginas: 51a1cc0."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
         "Rehízo Crecimiento y Cloud y SaaS con el mismo esquema comercial.",
         "En Crecimiento no se promete puesto ni clientes. El diagnóstico es ilustrativo.",
         "En Cloud no hay producto, centro de datos ni garantía de disponibilidad."
