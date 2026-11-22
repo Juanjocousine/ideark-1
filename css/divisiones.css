@@ -37,6 +37,8 @@
   padding: 22px 22px 18px;
 }
 .i2-auto .dv-panel { border-color: rgba(167, 139, 250, 0.45); }
+.i2-divpage.i2-ai .dv-panel { border-color: rgba(196, 181, 253, 0.55); }
+.i2-apps .dv-panel { border-color: rgba(96, 165, 250, 0.55); }
 .dv-panel p { margin: 0; }
 .dv-offer + .dv-offer {
   margin-top: 14px;
@@ -83,6 +85,8 @@
 .i2-divpage .dv-light + .dv-light { padding-top: 8px; }
 .i2-divpage .dv-light .i2-kicker { color: #0b6e80; }
 .i2-auto .dv-light .i2-kicker { color: #5b4db8; }
+.i2-divpage.i2-ai .dv-light .i2-kicker { color: #5b4db8; }
+.i2-apps .dv-light .i2-kicker { color: #1d4ed8; }
 .i2-divpage .dv-light .i2-title,
 .i2-divpage .dv-light h3 { color: #101828; }
 .i2-divpage .dv-light p,
@@ -122,6 +126,46 @@
   color: #0b6e80;
 }
 .i2-auto .dv-index { color: #5b4db8; }
+.i2-divpage.i2-ai .dv-index { color: #5b4db8; }
+.i2-apps .dv-index { color: #1d4ed8; }
+
+.dv-board {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #d7e0ec;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(16, 32, 51, 0.06);
+}
+.dv-board header, .dv-board > p {
+  margin: 0;
+  padding: 10px 14px;
+  background: #101828;
+  color: #9aabbe;
+  font-size: 0.78rem;
+}
+.dv-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+.dv-cols div {
+  background: #f3f6fb;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+.dv-cols strong { display: block; color: #101828; margin-bottom: 8px; }
+.dv-cols span {
+  display: block;
+  background: #fff;
+  border: 1px solid #d7e0ec;
+  border-radius: 10px;
+  padding: 8px;
+  color: #3c4b60;
+  font-size: 0.88rem;
+}
 
 .dv-split {
   display: grid;
@@ -268,7 +312,7 @@
 .i2-divpage .i2-links a:focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }
 
 @media (max-width: 980px) {
-  .dv-split, .dv-problems, .dv-cases, .dv-offers, .dv-flow, .dv-steps {
+  .dv-split, .dv-problems, .dv-cases, .dv-offers, .dv-flow, .dv-steps, .dv-cols {
     grid-template-columns: 1fr;
   }
   .i2-divpage .i2-hero .dv-hero-grid {
@@ -290,4 +334,6 @@
 
 @media (max-width: 700px) {
   .i2-divpage .dv-light { padding: 40px 0; }
+  .i2-ai .i2-actions,
+  .i2-apps .i2-actions { padding-right: 72px; }
 }
