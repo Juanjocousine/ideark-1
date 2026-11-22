@@ -6,6 +6,19 @@
     {
       "fecha": "2026-11-22",
       "hecho": [
+        "Intentó publicar ideark-2-redesign y se detuvo antes del push.",
+        "origin/main tiene 7 commits que la rama no incluye.",
+        "La fusión choca en index.html, llms.txt, plan-pro.html y plan-web.html."
+      ],
+      "pendiente": [
+        "Decidir cómo integrar esos commits de producción antes de publicar.",
+        "No hacer push ni deploy hasta entonces."
+      ],
+      "nota": "Sin push ni deploy. Producción sigue en 9780ef2."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
         "Revisó las seis divisiones: enlaces, precios, SEO, formularios y desbordamiento.",
         "No encontró fallos objetivos que corregir.",
         "Confirmó que la rama ideark-2-redesign no está en GitHub."
