@@ -6,6 +6,19 @@
     {
       "fecha": "2026-11-22",
       "hecho": [
+        "Rehízo Crecimiento y Cloud y SaaS con el mismo esquema comercial.",
+        "En Crecimiento no se promete puesto ni clientes. El diagnóstico es ilustrativo.",
+        "En Cloud no hay producto, centro de datos ni garantía de disponibilidad."
+      ],
+      "pendiente": [
+        "Revisar estas dos páginas antes de seguir.",
+        "No tocar la portada ni las cuatro divisiones ya aprobadas."
+      ],
+      "nota": "Sin push. Las seis divisiones ya tienen página comercial en la rama."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
         "Rehízo Inteligencia artificial y Apps y software con el mismo esquema comercial.",
         "En las dos, el precio queda a presupuesto. No hay producto ni cliente inventado.",
         "Marqué los esquemas como demostración, no como programa a la venta."

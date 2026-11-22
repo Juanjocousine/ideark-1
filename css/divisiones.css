@@ -39,6 +39,8 @@
 .i2-auto .dv-panel { border-color: rgba(167, 139, 250, 0.45); }
 .i2-divpage.i2-ai .dv-panel { border-color: rgba(196, 181, 253, 0.55); }
 .i2-apps .dv-panel { border-color: rgba(96, 165, 250, 0.55); }
+.i2-grow .dv-panel { border-color: rgba(45, 212, 191, 0.45); }
+.i2-cloud .dv-panel { border-color: rgba(148, 163, 184, 0.55); }
 .dv-panel p { margin: 0; }
 .dv-offer + .dv-offer {
   margin-top: 14px;
@@ -87,6 +89,8 @@
 .i2-auto .dv-light .i2-kicker { color: #5b4db8; }
 .i2-divpage.i2-ai .dv-light .i2-kicker { color: #5b4db8; }
 .i2-apps .dv-light .i2-kicker { color: #1d4ed8; }
+.i2-grow .dv-light .i2-kicker { color: #0f766e; }
+.i2-cloud .dv-light .i2-kicker { color: #334155; }
 .i2-divpage .dv-light .i2-title,
 .i2-divpage .dv-light h3 { color: #101828; }
 .i2-divpage .dv-light p,
@@ -128,6 +132,33 @@
 .i2-auto .dv-index { color: #5b4db8; }
 .i2-divpage.i2-ai .dv-index { color: #5b4db8; }
 .i2-apps .dv-index { color: #1d4ed8; }
+.i2-grow .dv-index { color: #0f766e; }
+.i2-cloud .dv-index { color: #334155; }
+
+.dv-audit {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+.dv-audit li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  background: #f3f6fb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #152033 !important;
+}
+.dv-audit strong { color: #101828; font-weight: 700; }
+.dv-audit em {
+  font-style: normal;
+  color: #3c4b60;
+  font-size: 0.88rem;
+  text-align: right;
+}
 
 .dv-board {
   margin: 0;
@@ -251,6 +282,7 @@
 .dv-who a:hover { border-color: #0b6e80; }
 
 .dv-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dv-quad { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .dv-flow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -312,7 +344,7 @@
 .i2-divpage .i2-links a:focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }
 
 @media (max-width: 980px) {
-  .dv-split, .dv-problems, .dv-cases, .dv-offers, .dv-flow, .dv-steps, .dv-cols {
+  .dv-split, .dv-problems, .dv-cases, .dv-quad, .dv-offers, .dv-flow, .dv-steps, .dv-cols {
     grid-template-columns: 1fr;
   }
   .i2-divpage .i2-hero .dv-hero-grid {
@@ -335,5 +367,9 @@
 @media (max-width: 700px) {
   .i2-divpage .dv-light { padding: 40px 0; }
   .i2-ai .i2-actions,
-  .i2-apps .i2-actions { padding-right: 72px; }
+  .i2-apps .i2-actions,
+  .i2-grow .i2-actions,
+  .i2-cloud .i2-actions { padding-right: 72px; }
+  .dv-audit li { flex-direction: column; }
+  .dv-audit em { text-align: left; }
 }
