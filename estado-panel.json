@@ -6,6 +6,18 @@
     {
       "fecha": "2026-11-22",
       "hecho": [
+        "Publicó la integración 5a0096b en origin/main, sin force push.",
+        "ideark.es ya sirve las seis divisiones y los precios 199 y desde 499.",
+        "No se usó la cuenta de Netlify de pruebas ni netlify deploy."
+      ],
+      "pendiente": [
+        "Nada pendiente de esta publicación."
+      ],
+      "nota": "El panel local no se ha vuelto a subir, para no lanzar otro despliegue."
+    },
+    {
+      "fecha": "2026-11-22",
+      "hecho": [
         "Integró el rediseño en la rama ideark-2-integracion, partiendo de origin/main.",
         "Resolvió a mano portada, llms.txt, plan-web y plan-pro.",
         "Conservó precios 199 y desde 499, proyectos, demos y Sobre mí."
