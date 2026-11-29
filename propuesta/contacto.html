@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — presupuesto, demostración y diagnóstico | Ideark</title>
+  <meta name="description" content="Pide información, presupuesto, una demostración o un diagnóstico inicial. WhatsApp 611 661 557, info@ideark.es o el formulario.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/propuesta.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <p class="banner">Borrador para aprobación. La web publicada sigue en <a href="https://ideark.es/">ideark.es</a>.</p>
+  <header>
+    <a class="logo" href="index.html">Ide<span>ark</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="servicios.html">Servicios</a>
+      <a href="sectores.html">Sectores</a>
+      <a href="demostraciones.html">Demostraciones</a>
+      <a href="contacto.html" aria-current="page">Contacto</a>
+    </nav>
+    <div class="tools">
+      <button class="icon" type="button" data-tema>Modo oscuro</button>
+      <button class="burger icon" type="button" data-menu aria-expanded="false">Menú</button>
+      <a class="btn wa" data-wa="Hola, quiero hablar con Ideark." href="https://wa.me/34611661557">WhatsApp</a>
+    </div>
+  </header>
+  <main id="contenido" class="wrap section">
+    <div class="grid-2">
+      <div>
+        <p class="kicker">Contacto</p>
+        <h1>Cuéntanos el oficio y el pueblo.</h1>
+        <p class="lead">Respondemos en el horario publicado: lunes a viernes de 8:00 a 20:00 y sábados de 10:00 a 18:00. El presupuesto de la web, si encaja en una tarifa ya publicada, sale por escrito.</p>
+        <div class="where" style="margin:18px 0">
+          <a data-wa="Hola, quiero información sobre Ideark." href="https://wa.me/34611661557">Información</a>
+          <a data-wa="Hola, quiero un presupuesto." href="https://wa.me/34611661557">Presupuesto</a>
+          <a data-wa="Hola, quiero una demostración." href="https://wa.me/34611661557">Demostración</a>
+          <a data-wa="Hola, quiero un diagnóstico inicial de digitalización." href="https://wa.me/34611661557">Diagnóstico</a>
+        </div>
+        <p><a href="tel:+34611661557">611 661 557</a><br><a href="mailto:info@ideark.es">info@ideark.es</a><br>Calle Rubau 2, Faura, 46512</p>
+        <p class="note" data-aviso>En esta previsualización el formulario abre WhatsApp con el mensaje escrito, porque el envío de Netlify solo funciona cuando la página está publicada en ideark.es. Ideark Comercial se podrá conectar después en <code>js/config.js</code>, sin cambiar el formulario.</p>
+      </div>
+      <form class="form card" name="propuesta-ideark" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="propuesta-ideark">
+        <p class="hp"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label>Qué necesitas
+          <select name="motivo" required>
+            <option value="informacion">Información</option>
+            <option value="presupuesto">Presupuesto</option>
+            <option value="demostracion">Demostración</option>
+            <option value="diagnostico">Diagnóstico inicial de digitalización</option>
+          </select>
+        </label>
+        <label>Nombre <input name="nombre" required autocomplete="name"></label>
+        <label>Teléfono <input name="telefono" required autocomplete="tel" inputmode="tel"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Negocio <input name="negocio" autocomplete="organization"></label>
+        <label>Municipio <input name="municipio" required></label>
+        <label>Qué se os atasca <textarea name="mensaje" required></textarea></label>
+        <label class="check"><input type="checkbox" name="privacidad" required> He leído la <a href="https://ideark.es/privacidad">privacidad</a> y quiero que me contesten.</label>
+        <button class="btn solid" type="submit">Enviar</button>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>También puedes usar el <a href="https://ideark.es/contacto">formulario que ya está publicado</a>.</p>
+      <p><a href="https://ideark.es/aviso-legal">Aviso legal</a></p>
+      <p><a href="index.html">Volver</a></p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/propuesta.js"></script>
+</body>
+</html>

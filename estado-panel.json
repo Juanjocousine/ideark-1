@@ -1,8 +1,59 @@
 {
   "dominio": "ideark.es",
-  "estado": "Activa",
-  "actualizado": "2026-11-22",
+  "estado": "Activa. Web básica 199 € + 29 €/mes. Web a medida desde 499 € + 49 €/mes, hasta 20 páginas.",
+  "actualizado": "2026-11-29",
   "historial": [
+    {
+      "fecha": "2026-11-29",
+      "hecho": [
+        "Publicó en main el mantenimiento de 29 €/mes de la Web básica. El alta sigue en 199 €.",
+        "La web a medida queda en 49 €/mes y hasta 20 páginas. Cada página de más se cobra aparte, sin euro escrito.",
+        "La portada sigue siendo la actual. La propuesta queda en /propuesta y no la sustituye."
+      ],
+      "pendiente": [
+        "Falta el euro de cada página por encima de 20."
+      ],
+      "nota": "Push a origin/main. Sin netlify deploy y sin cambiar el dominio."
+    },
+    {
+      "fecha": "2026-11-29",
+      "hecho": [
+        "El mantenimiento de la Web básica pasa de 49 € a 29 € al mes. El alta sigue en 199 €.",
+        "La web a medida se queda en 49 €/mes. Ya no se dice que las dos mensualidades son iguales.",
+        "El cambio está en la portada, las fichas, las páginas de oficio y de pueblo, el blog, llms.txt y la propuesta."
+      ],
+      "pendiente": [
+        "Sigue faltando el euro de cada página de más en la web a medida.",
+        "No publicar hasta que lo autorice."
+      ],
+      "nota": "Sin commit y sin push. ideark.es sigue cobrando 49 €/mes en la Web básica."
+    },
+    {
+      "fecha": "2026-11-29",
+      "hecho": [
+        "La web a medida pasa a decir hasta 20 páginas, en la portada, las fichas, las divisiones, el blog, llms.txt y la propuesta.",
+        "Cada página de más se cobra aparte. No había un importe publicado, así que no se ha escrito ninguna cifra nueva.",
+        "La Web básica sigue en 5 páginas, 199 € y 49 €/mes."
+      ],
+      "pendiente": [
+        "Juanjo tiene que decir el euro de cada página por encima de 20.",
+        "No publicar hasta que lo autorice."
+      ],
+      "nota": "Sin commit y sin push. ideark.es sigue con el texto anterior."
+    },
+    {
+      "fecha": "2026-11-25",
+      "hecho": [
+        "Dejó una propuesta comercial en la carpeta propuesta, sin tocar index.html ni el resto de la web publicada.",
+        "Incluye servicios, ocho sectores, demostraciones ya publicadas y un contacto que en local abre WhatsApp al 611 661 557.",
+        "Mantiene 199 € y desde 499 €. No hay clientes, testimonios ni páginas nuevas de pueblos. Las páginas del borrador llevan noindex."
+      ],
+      "pendiente": [
+        "Aprobar el borrador antes de publicar.",
+        "No hacer push ni sustituir la portada hasta entonces."
+      ],
+      "nota": "Sin commit y sin push. La previsualización es local, en el puerto 5191."
+    },
     {
       "fecha": "2026-11-22",
       "hecho": [

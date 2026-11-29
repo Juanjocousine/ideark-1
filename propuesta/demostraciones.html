@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demostraciones — Ideark</title>
+  <meta name="description" content="Ejemplos marcados como demostración: restaurante, clínica, peluquería, taller y despacho. Ideark Experience e Ideark Studio se enlazan cuando estén listos.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/propuesta.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <p class="banner">Borrador para aprobación. La web publicada sigue en <a href="https://ideark.es/">ideark.es</a>.</p>
+  <header>
+    <a class="logo" href="index.html">Ide<span>ark</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="servicios.html">Servicios</a>
+      <a href="sectores.html">Sectores</a>
+      <a href="demostraciones.html" aria-current="page">Demostraciones</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="tools">
+      <button class="icon" type="button" data-tema>Modo oscuro</button>
+      <button class="burger icon" type="button" data-menu aria-expanded="false">Menú</button>
+      <a class="btn solid" href="contacto.html?motivo=demostracion">Pedir una demo</a>
+    </div>
+  </header>
+  <main id="contenido" class="wrap section">
+    <p class="kicker">Demostraciones</p>
+    <h1>Ejemplos para mirar. No son clientes.</h1>
+    <p class="lead">Cada pieza de abajo es una demostración. No hay testimonios ni casos de éxito. El catálogo y los precios siguen en las fichas ya publicadas.</p>
+
+    <div class="grid-2">
+      <article class="demo-card" id="experience">
+        <h2>Ideark Experience</h2>
+        <p>El recorrido guiado de lo que puede encargar un negocio. Mientras se termina, el enlace se deja en la configuración. Si está vacío, esta tarjeta no lleva a ningún sitio.</p>
+        <p><a data-enlace="experienceUrl" href="#">Abrir Ideark Experience</a></p>
+        <p class="note">Si el enlace no está puesto, el texto se queda aquí a propósito.</p>
+      </article>
+      <article class="demo-card" id="studio">
+        <h2>Ideark Studio</h2>
+        <p>Las demostraciones que se preparan en Studio. Hoy se enlazan las que ya están publicadas en ideark.es. El acceso a Studio, cuando exista, se cambia en un solo archivo.</p>
+        <p><a data-enlace="studioUrl" href="#">Abrir Ideark Studio</a></p>
+      </article>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <article class="demo-card" id="restaurante">
+        <h3>Restaurante</h3>
+        <p>Carta y reserva de ejemplo. Es la pieza visible de ComeCerca.</p>
+        <p><a href="https://ideark.es/demos/restaurante/">Abrir demostración</a></p>
+      </article>
+      <article class="demo-card" id="clinica">
+        <h3>Clínica dental</h3>
+        <p>Una consulta de ejemplo, no un centro real.</p>
+        <p><a href="https://ideark.es/demos/clinica-dental/">Abrir demostración</a></p>
+      </article>
+      <article class="demo-card" id="peluqueria">
+        <h3>Peluquería</h3>
+        <p>Servicios y huecos de ejemplo.</p>
+        <p><a href="https://ideark.es/demos/peluqueria/">Abrir demostración</a></p>
+      </article>
+      <article class="demo-card" id="taller">
+        <h3>Taller</h3>
+        <p>Un taller de ejemplo para ver la estructura, no un cliente.</p>
+        <p><a href="https://ideark.es/demos/taller/">Abrir demostración</a></p>
+      </article>
+      <article class="demo-card" id="despacho">
+        <h3>Despacho</h3>
+        <p>Una web de abogados de ejemplo.</p>
+        <p><a href="https://ideark.es/demos/abogados/">Abrir demostración</a></p>
+      </article>
+      <article class="demo-card" id="escuela">
+        <h3>Escuela infantil</h3>
+        <p>Otra demostración ya publicada, por si el oficio se parece.</p>
+        <p><a href="https://ideark.es/demos/guarderia/">Abrir demostración</a></p>
+      </article>
+    </div>
+    <p class="note">Para activar Experience o Studio, edita <code>propuesta/js/config.js</code> y pon la dirección. No hace falta tocar el resto de las páginas.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><a href="contacto.html?motivo=demostracion">Quiero que me la enseñen con mi oficio</a></p>
+      <p><a href="https://ideark.es/plan-web">Tarifas de la web</a></p>
+      <p><a href="index.html">Portada de esta propuesta</a></p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/propuesta.js"></script>
+</body>
+</html>
