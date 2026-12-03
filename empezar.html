@@ -103,13 +103,21 @@
             </div>
             <p class="fine">Sagunto (Valencia) · trabajo online. También por WhatsApp: 611 661 557.</p>
         </div>
-        <form name="contacto-ideark" id="solicitud" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias" data-producto="ideark-business">
-            <input type="hidden" name="form-name" value="contacto-ideark">
+        <form name="ideark-business" id="solicitud" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias" data-producto="ideark-business">
+            <input type="hidden" name="form-name" value="ideark-business">
             <p style="display:none"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <input type="hidden" name="origen" value="/empezar">
             <input type="hidden" name="producto" value="ideark-business">
             <input type="hidden" name="plan" value="Ideark Business">
             <input type="hidden" name="motivo" value="demostracion">
+            <input type="hidden" name="referencia" value="">
+            <input type="hidden" name="sector" value="">
+            <input type="hidden" name="ref" value="">
+            <input type="hidden" name="utm_source" value="">
+            <input type="hidden" name="utm_medium" value="">
+            <input type="hidden" name="utm_campaign" value="">
+            <input type="hidden" name="utm_content" value="">
+            <input type="hidden" name="utm_term" value="">
             <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:8px">Quiero ver mi futura web</p>
             <p style="color:var(--text2);font-size:.88rem;margin-bottom:20px">Solo lo imprescindible. El aviso de recepción no incluye el enlace.</p>
             <label for="nombre">Nombre</label>
@@ -126,11 +134,13 @@
             </select>
             <label for="localidad">Localidad</label>
             <input id="localidad" name="localidad" required autocomplete="address-level2" placeholder="Sagunto, Valencia, tu pueblo…">
-            <label for="contacto">Correo o teléfono</label>
-            <input id="contacto" name="contacto" required autocomplete="email" placeholder="Correo o teléfono">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Teléfono">
+            <label for="email">Correo</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Correo">
             <label for="mensaje">Algo más, si quieres</label>
             <textarea id="mensaje" name="mensaje" style="width:100%;min-height:80px;margin-bottom:16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text);font:inherit"></textarea>
-            <p class="form-legal"><label><input type="checkbox" name="privacidad" value="aceptada" required> He leído la <a href="/privacidad">privacidad</a> y quiero ver mi futura web.</label></p>
+            <p class="form-legal"><label><input type="checkbox" name="consentimiento" value="aceptada" required> He leído la <a href="/privacidad">privacidad</a> y quiero ver mi futura web.</label></p>
             <button type="submit">Quiero ver mi futura web</button>
         </form>
     </div>

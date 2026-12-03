@@ -63,12 +63,20 @@
                 <li>Demostración: objetivo de 48 horas laborables. La publicación se acuerda al contratar, cuando llegan los contenidos.</li>
             </ul>
         </div>
-        <form id="solicitud" name="contacto-ideark" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias" data-producto="ideark-business">
-            <input type="hidden" name="form-name" value="contacto-ideark">
+        <form id="solicitud" name="ideark-business" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias" data-producto="ideark-business">
+            <input type="hidden" name="form-name" value="ideark-business">
             <input type="hidden" name="producto" value="ideark-business">
             <input type="hidden" name="plan" value="Ideark Business">
             <input type="hidden" name="motivo" value="demostracion">
             <input type="hidden" name="origen" value="/business">
+            <input type="hidden" name="referencia" value="">
+            <input type="hidden" name="sector" value="">
+            <input type="hidden" name="ref" value="">
+            <input type="hidden" name="utm_source" value="">
+            <input type="hidden" name="utm_medium" value="">
+            <input type="hidden" name="utm_campaign" value="">
+            <input type="hidden" name="utm_content" value="">
+            <input type="hidden" name="utm_term" value="">
             <p class="hp"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <h2 style="font-family:Syne,sans-serif;font-size:1.35rem;margin:0">Quiero ver mi futura web</h2>
             <label>Nombre <input name="nombre" required autocomplete="name"></label>
@@ -83,9 +91,10 @@
                 </select>
             </label>
             <label>Localidad <input name="localidad" required autocomplete="address-level2"></label>
-            <label>Correo o teléfono <input name="contacto" required autocomplete="email"></label>
+            <label>Teléfono <input name="telefono" type="tel" autocomplete="tel"></label>
+            <label>Correo <input name="email" type="email" autocomplete="email"></label>
             <label>Algo más, si quieres <textarea name="mensaje"></textarea></label>
-            <label class="check"><input type="checkbox" name="privacidad" value="aceptada" required> He leído la <a href="/privacidad">privacidad</a> (septiembre 2026) y quiero ver mi futura web.</label>
+            <label class="check"><input type="checkbox" name="consentimiento" value="aceptada" required> He leído la <a href="/privacidad">privacidad</a> (septiembre 2026) y quiero ver mi futura web.</label>
             <button type="submit">Quiero ver mi futura web</button>
         </form>
     </main>

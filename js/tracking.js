@@ -40,15 +40,23 @@
     if (!input.value) input.value = valor;
   }
 
-  document.querySelectorAll("form[name='contacto-ideark'], form[name='demo-ideark-business']").forEach(function (form) {
+  document.querySelectorAll("form[name='contacto-ideark'], form[name='ideark-business'], form[name='demo-ideark-business']").forEach(function (form) {
     Object.keys(stored).forEach(function (k) {
-      if (form.querySelector('[name="' + k + '"]')) return;
+      var existing = form.querySelector('input[name="' + k + '"]');
+      if (existing) {
+        if (!existing.value) existing.value = stored[k];
+        return;
+      }
       var input = document.createElement("input");
       input.type = "hidden";
       input.name = k;
       input.value = stored[k];
       form.appendChild(input);
     });
+    if (form.getAttribute("name") === "ideark-business") {
+      campoOculto(form, "ref", params.get("ref"));
+      campoOculto(form, "sector", params.get("sector"));
+    }
     if (!form.querySelector('[name="origen"]')) {
       var origen = document.createElement("input");
       origen.type = "hidden";

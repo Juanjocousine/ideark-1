@@ -1,8 +1,22 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama. Vista previa comprobada. ideark.es sin cambiar.",
-  "actualizado": "2026-12-03",
+  "estado": "En rama. Formulario propio comprobado. ideark.es sin cambiar.",
+  "actualizado": "2026-12-04",
   "historial": [
+    {
+      "fecha": "2026-12-04",
+      "hecho": [
+        "Formulario propio ideark-business. Netlify guardó nombre, negocio, actividad, localidad, teléfono, correo, referencia, consentimiento, sector, ref y UTM.",
+        "El aviso a info@ideark.es quedó como notificación del formulario. El correo de pruebas sigue en el sitio.",
+        "Las seis demos públicas responden 200. La ruta privada responde 404. La vista previa lleva noindex."
+      ],
+      "pendiente": [
+        "No fusionar con main.",
+        "Abrir los buzones para confirmar que el aviso llegó.",
+        "El kit de Claude no está en el disco: no hay campos de cualificación."
+      ],
+      "nota": "La solicitud marcada como spam salió de un navegador HeadlessChrome."
+    },
     {
       "fecha": "2026-12-03",
       "hecho": [
