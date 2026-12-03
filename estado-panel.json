@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama. Ideark Business a 59 €/mes + IVA, alta 0 €. No publicado.",
+  "estado": "En rama. Concepto Mírala antes de pagar. No publicado.",
   "actualizado": "2026-12-03",
   "historial": [
+    {
+      "fecha": "2026-12-03",
+      "hecho": [
+        "La portada y la landing /business usan «Mírala antes de pagar» y el botón «Quiero ver mi futura web».",
+        "El formulario pide nombre, teléfono, negocio, sector y localidad, y entra en contacto-ideark.",
+        "Una ficha JSON genera una portada no indexable en /demos/preview/. El ejemplo es Taller Llevant, ficticio."
+      ],
+      "pendiente": [
+        "No publicar hasta que Juanjo lo autorice.",
+        "No había un archivo de Claude en el disco. Las URL de Comercial y contratación siguen vacías."
+      ],
+      "nota": "Sigue en feature/ideark-business-launch. Sin push a main."
+    },
     {
       "fecha": "2026-12-03",
       "hecho": [

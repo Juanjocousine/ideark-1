@@ -1,0 +1,12 @@
+{
+  "slug": "taller-llevant",
+  "nombre": "Taller Llevant",
+  "sector": "taller",
+  "localidad": "Sagunto",
+  "servicios": ["Mecánica general", "Pre-ITV", "Neumáticos"],
+  "foto": "/img/proyectos/demo-taller.webp",
+  "telefono": "+34600000000",
+  "whatsapp": "34600000000",
+  "email": "",
+  "nota": "Negocio ficticio. Reutiliza la demo de taller. El teléfono no es real."
+}

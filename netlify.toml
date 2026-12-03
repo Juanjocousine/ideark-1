@@ -269,6 +269,12 @@
   force = true
 
 [[redirects]]
+  from = "/business.html"
+  to = "/business"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/empezar.html"
   to = "/empezar"
   status = 301
