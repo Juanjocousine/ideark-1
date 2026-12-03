@@ -8,7 +8,8 @@
       "hecho": [
         "Vista previa en https://ideark-business-preview.netlify.app. ideark.es no se ha publicado.",
         "Netlify guardó la solicitud PRUEBA IDEARK con correo y Sagunto. El aviso va a pruebas.cousine@gmail.com; el buzón no se ha abierto.",
-        "El formulario copia el contacto a los campos que Netlify sí guarda."
+        "El formulario copia el contacto a los campos que Netlify sí guarda.",
+        "Se quitó el plazo de catorce días que quedaba en tres textos del blog."
       ],
       "pendiente": [
         "No fusionar con main.",
