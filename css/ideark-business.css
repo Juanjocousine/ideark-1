@@ -31,8 +31,11 @@
   .ib-lead { max-width: none; }
   body.i2-home .hero-copy > p.ib-lead { order: 3; }
   body.i2-home .hero-copy > p:not(.ib-lead) { order: 4; }
-  body.i2-home .hero-copy .hero-price { order: 5; }
+  body.i2-home .hero-copy .hero-price { order: 5; margin-right: 76px; }
   body.i2-home .hero-copy .hero-btns { order: 6; }
+  body.i2-home .hero-price .hero-offer { display: block; }
+  body.i2-home .hero-price strong,
+  body.i2-home .hero-offer-mes { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ib-demo { background: transparent; }

@@ -6,6 +6,16 @@
     {
       "fecha": "2026-12-03",
       "hecho": [
+        "En el móvil, el precio de la portada ya no queda debajo de los botones flotantes y la frase va antes de la cuota."
+      ],
+      "pendiente": [
+        "Sigue sin publicar. Hace falta la autorización de Juanjo para pasar la rama a main."
+      ],
+      "nota": "Segundo commit en feature/ideark-business-launch. Sin push a main."
+    },
+    {
+      "fecha": "2026-12-03",
+      "hecho": [
         "Ideark Business queda en la rama feature/ideark-business-launch: 59 €/mes + IVA, alta 0 €, anual 590 € + IVA, hasta 5 páginas y sin permanencia.",
         "La portada lleva el gancho de la demostración y un formulario propio. Las tarifas viven en js/oferta.js.",
         "Se quitaron de la web las tarifas 199, 29, 499 y 49, la reserva de 50 € y el tope de 20 páginas."
