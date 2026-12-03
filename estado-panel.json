@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Activa. Web básica 199 € + 29 €/mes. Web a medida desde 499 € + 49 €/mes, hasta 20 páginas.",
-  "actualizado": "2026-11-29",
+  "estado": "En rama. Ideark Business a 59 €/mes + IVA, alta 0 €. No publicado.",
+  "actualizado": "2026-12-03",
   "historial": [
+    {
+      "fecha": "2026-12-03",
+      "hecho": [
+        "Ideark Business queda en la rama feature/ideark-business-launch: 59 €/mes + IVA, alta 0 €, anual 590 € + IVA, hasta 5 páginas y sin permanencia.",
+        "La portada lleva el gancho de la demostración y un formulario propio. Las tarifas viven en js/oferta.js.",
+        "Se quitaron de la web las tarifas 199, 29, 499 y 49, la reserva de 50 € y el tope de 20 páginas."
+      ],
+      "pendiente": [
+        "No publicar hasta que Juanjo lo autorice. ideark.es sigue con la oferta anterior.",
+        "Las URL de Ideark Comercial y de contratación siguen vacías."
+      ],
+      "nota": "Commit en la rama de trabajo. Sin push a main y sin netlify deploy."
+    },
     {
       "fecha": "2026-11-29",
       "hecho": [

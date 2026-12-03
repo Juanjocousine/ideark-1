@@ -5,7 +5,7 @@
 ## Divisiones
 
 - [Soluciones](https://ideark.es/soluciones): Las seis divisiones, con enlace a cada una. La tarifa de lanzamiento no se repite aquí.
-- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 29 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
+- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de Ideark Business es 59 €/mes, alta 0 € + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
 - [Automatización](https://ideark.es/automatizacion): WhatsApp, correo, presupuestos y procesos. Sin tarifa publicada.
 - [Inteligencia artificial](https://ideark.es/inteligencia-artificial): Asistentes, agentes y buscadores. Sin producto cerrado ni precio publicado.
 - [Apps y software](https://ideark.es/apps-y-software): Móvil, paneles y software a medida. Sin app de pago publicada.
@@ -16,8 +16,8 @@
 
 - Quién: Juanjo Sánchez, de Sagunto, Técnico Superior en Desarrollo de Aplicaciones Web (DAW) y Multiplataforma (DAM). Hace las webs y atiende a los clientes en persona, sin comerciales. También desarrolla apps y juegos para móvil y automatizaciones (chatbots, citas, avisos por WhatsApp).
 - Dónde: Sagunto (Valencia), junto a Sagunto. Zona principal: Sagunto, Puerto de Sagunto, Camp de Morvedre, Puçol y El Puig. También Valencia, Castellón y el resto de la Comunitat Valenciana a distancia.
-- Web básica: 199 € de alta + 29 €/mes + IVA. 5 páginas, hosting, dominio y cambios pequeños. Lista en unos 14 días. Sin permanencia.
-- Web a medida con SEO local: desde 499 € de alta + 49 €/mes + IVA. Hasta 20 páginas. Cada página de más se cobra aparte.
+- Ideark Business: 59 €/mes + IVA, con alta de 0 €. 5 páginas, hosting, dominio y cambios pequeños. Lista en unos 14 días. Sin permanencia.
+- Ampliaciones: lo que no cabe en las 5 páginas de Ideark Business, a presupuesto. No hay una segunda cuota publicada.
 - Chatbot, agenda de citas y automatizaciones: presupuesto aparte.
 - Presupuesto cerrado por escrito en 24 horas.
 - Contacto: WhatsApp y teléfono 611 661 557 · info@ideark.es · https://ideark.es/contacto
@@ -32,8 +32,8 @@
 
 ## Planes y precios
 
-- [Web básica 199€ + 29€/mes | 5 páginas con mantenimiento](https://ideark.es/plan-web): Web de 5 páginas por 199 € y 29 €/mes con hosting, dominio .es, SSL y cambios pequeños. Lista en 14 días. Precios + IVA. Sin permanencia. Sagunto y Comunitat Valenciana.
-- [Web a medida y SEO local desde 499 €](https://ideark.es/plan-pro): Web a medida con diseño propio, hasta 20 páginas de oficio y pueblo, y SEO local incluido. Cada página de más se cobra aparte. Desde 499 € + 49 €/mes + IVA. Presupuesto por escrito en 24 h.
+- [Ideark Business 59 €/mes, alta 0 € | 5 páginas con mantenimiento](https://ideark.es/plan-web): Web de 5 páginas por 59 €/mes, alta 0 € con hosting, dominio .es, SSL y cambios pequeños. Lista en 14 días. Precios + IVA. Sin permanencia. Sagunto y Comunitat Valenciana.
+- [Web a medida y SEO local a presupuesto](https://ideark.es/plan-pro): Web a medida con diseño propio, hasta 5 páginas de oficio y pueblo, y SEO local incluido. Lo que pase de 5 páginas se presupuesta. a presupuesto. Presupuesto por escrito en 24 h.
 - [Chatbot, agenda de citas y automatización para negocios](https://ideark.es/plan-premium): Chatbot que responde 24 h, agenda de citas online, recordatorios automáticos y avisos al WhatsApp para negocios locales. Se presupuesta aparte. Sagunto y Valencia.
 
 ## Sobre Ideark
@@ -44,39 +44,39 @@
 
 ## Zona principal
 
-- [Diseño web y SEO local en Sagunto | Desde 199€](https://ideark.es/diseno-web-sagunto): Diseño web y SEO local en Sagunto, Puerto de Sagunto y Camp de Morvedre. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web y SEO local en Paterna | Desde 199€](https://ideark.es/diseno-web-paterna): Diseño web en Paterna, La Canyada y Fuente del Jarro. Desde 199€, lista en 14 días. WhatsApp y presupuesto por escrito.
-- [Diseño web y SEO local en Llíria | Desde 199€](https://ideark.es/diseno-web-lliria): Diseño web en Llíria y Liria, Camp de Túria. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web y SEO local en Valencia | Desde 199€](https://ideark.es/diseno-web-valencia): Diseño web en Valencia por barrios: Ruzafa, Benimaclet, Cabanyal. Desde 199€, lista en 14 días. WhatsApp y presupuesto en 24 h.
+- [Diseño web y SEO local en Sagunto | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-sagunto): Diseño web y SEO local en Sagunto, Puerto de Sagunto y Camp de Morvedre. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Paterna | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-paterna): Diseño web en Paterna, La Canyada y Fuente del Jarro. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp y presupuesto por escrito.
+- [Diseño web y SEO local en Llíria | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-lliria): Diseño web en Llíria y Liria, Camp de Túria. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Valencia | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-valencia): Diseño web en Valencia por barrios: Ruzafa, Benimaclet, Cabanyal. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp y presupuesto en 24 h.
 
 ## Otras ciudades
 
-- [Diseño web y SEO local en Alzira | Desde 199€](https://ideark.es/diseno-web-alzira): Diseño web en Alzira, capital de la Ribera. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web y SEO local en Borriana | Desde 199€](https://ideark.es/diseno-web-borriana): Diseño web en Borriana y Burriana: puerto, cítricos y Plana Baixa. Desde 199€, lista en 14 días. WhatsApp 611 661 557.
-- [Diseño web y SEO local en Castellón | Desde 199€](https://ideark.es/diseno-web-castellon): Diseño web en Castellón de la Plana. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito en 24 h.
-- [Diseño web y SEO local en Cullera | Desde 199€](https://ideark.es/diseno-web-cullera): Diseño web en Cullera: playa, faro y vecino. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web y SEO local en Gandia | Desde 199€](https://ideark.es/diseno-web-gandia): Diseño web en Gandia: centro, Grau y playa. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web y SEO local en Ontinyent | Desde 199€](https://ideark.es/diseno-web-ontinyent): Diseño web en Ontinyent y la Vall d'Albaida. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web y SEO local en Torrent | Desde 199€](https://ideark.es/diseno-web-torrent): Diseño web en Torrent, segunda ciudad de Valencia. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto en 24 h.
-- [Diseño web y SEO local en Vila-real | Desde 199€](https://ideark.es/diseno-web-vila-real): Diseño web en Vila-real y Villarreal. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito en 24 h.
-- [Diseño web y SEO local en Vinaròs | Desde 199€](https://ideark.es/diseno-web-vinaros): Diseño web en Vinaròs y el Maestrat. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito en 24 h.
-- [Diseño web y SEO local en Xàtiva | Desde 199€](https://ideark.es/diseno-web-xativa): Diseño web en Xàtiva y Játiva, La Costera. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Alzira | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-alzira): Diseño web en Alzira, capital de la Ribera. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Borriana | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-borriana): Diseño web en Borriana y Burriana: puerto, cítricos y Plana Baixa. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557.
+- [Diseño web y SEO local en Castellón | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-castellon): Diseño web en Castellón de la Plana. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito en 24 h.
+- [Diseño web y SEO local en Cullera | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-cullera): Diseño web en Cullera: playa, faro y vecino. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Gandia | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-gandia): Diseño web en Gandia: centro, Grau y playa. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Ontinyent | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-ontinyent): Diseño web en Ontinyent y la Vall d'Albaida. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web y SEO local en Torrent | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-torrent): Diseño web en Torrent, segunda ciudad de Valencia. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto en 24 h.
+- [Diseño web y SEO local en Vila-real | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-vila-real): Diseño web en Vila-real y Villarreal. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito en 24 h.
+- [Diseño web y SEO local en Vinaròs | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-vinaros): Diseño web en Vinaròs y el Maestrat. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito en 24 h.
+- [Diseño web y SEO local en Xàtiva | 59 €/mes, alta 0 €](https://ideark.es/diseno-web-xativa): Diseño web en Xàtiva y Játiva, La Costera. 59 €/mes, alta 0 €, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
 
 ## Webs por sector
 
-- [Web para abogados y despachos](https://ideark.es/web-para-abogados): Web para despachos en la Comunitat Valenciana: especialidad, confianza y consulta. Desde 199 € + IVA. SEO local. Presupuesto por WhatsApp.
-- [Web para alquiler vacacional | Reservas directas](https://ideark.es/web-para-alquiler-vacacional): Web para viviendas vacacionales en la Comunitat Valenciana: reservas directas, menos comisión. Desde 199 € + IVA. Costa, rural o ciudad. WhatsApp.
-- [Web para autónomos | Desde 199€](https://ideark.es/web-para-autonomos): Web para autónomos en la Comunitat Valenciana. Desde 199 € + IVA. Lista en 14 días. Sin agencia, sin permanencia. Presupuesto por WhatsApp en 24 h.
-- [Web para clínicas y consultas | Citas y confianza](https://ideark.es/web-para-clinicas): Web para clínicas en la Comunitat Valenciana: especialidades, equipo y petición de cita. Desde 199 € + IVA. SEO local. Presupuesto por WhatsApp.
-- [Web para electricistas | SEO local](https://ideark.es/web-para-electricistas): Diseño web para empresas de instalaciones eléctricas: averías, boletines y SEO local. Desde 199 € + IVA. Lista en 14 días. Presupuesto en 24 h.
-- [Web y SEO para fontaneros](https://ideark.es/web-para-fontaneros): Páginas web y SEO local para fontaneros: urgencias, fugas y calderas. Desde 199 € + IVA. Que te encuentren cuando buscan un fontanero en tu zona.
-- [Web para inmobiliarias | Captación e inmuebles](https://ideark.es/web-para-inmobiliarias): Web para inmobiliarias en la Comunitat Valenciana: inmuebles, captación y leads. Desde 199 € + IVA. WhatsApp.
-- [Web para jardineros y paisajistas](https://ideark.es/web-para-jardineros): Web para jardineros en la Comunitat Valenciana: mantenimiento, poda y diseño. Desde 199 € + IVA. Fotos que venden y SEO local. Presupuesto por WhatsApp.
-- [Web para peluquerías y barberías | Agenda](https://ideark.es/web-para-peluquerias): Web para peluquerías en la Comunitat Valenciana: servicios, precios y reserva. Desde 199 € + IVA. Google del barrio + Instagram. WhatsApp.
-- [Web para empresas de reformas](https://ideark.es/web-para-reformas): Web para reformas en la Comunitat Valenciana: baños, cocinas e integrales. Portfolio que vende y SEO local. Desde 199 € + IVA. Presupuesto por WhatsApp.
-- [Web para restaurantes y bares | Carta y reservas](https://ideark.es/web-para-restaurantes): Web para restaurantes en la Comunitat Valenciana: carta, reservas y Google Maps. Desde 199 € + IVA. Menos comisión de apps, más mesas. WhatsApp.
-- [Web para talleres mecánicos | Cita e ITV](https://ideark.es/web-para-talleres): Web para talleres en la Comunitat Valenciana: mecánica, chapa, citas. Desde 199 € + IVA. Que te encuentren cuando se les para el coche. WhatsApp.
-- [Web para clínicas veterinarias | Urgencias y citas](https://ideark.es/web-para-veterinarios): Web para veterinarios en la Comunitat Valenciana: citas, urgencias y confianza. Desde 199 € + IVA. SEO local. Presupuesto por WhatsApp.
+- [Web para abogados y despachos](https://ideark.es/web-para-abogados): Web para despachos en la Comunitat Valenciana: especialidad, confianza y consulta. Ideark Business, 59 €/mes + IVA y alta 0 €. SEO local. Presupuesto por WhatsApp.
+- [Web para alquiler vacacional | Reservas directas](https://ideark.es/web-para-alquiler-vacacional): Web para viviendas vacacionales en la Comunitat Valenciana: reservas directas, menos comisión. Ideark Business, 59 €/mes + IVA y alta 0 €. Costa, rural o ciudad. WhatsApp.
+- [Web para autónomos | 59 €/mes, alta 0 €](https://ideark.es/web-para-autonomos): Web para autónomos en la Comunitat Valenciana. Ideark Business, 59 €/mes + IVA y alta 0 €. Lista en 14 días. Sin agencia, sin permanencia. Presupuesto por WhatsApp en 24 h.
+- [Web para clínicas y consultas | Citas y confianza](https://ideark.es/web-para-clinicas): Web para clínicas en la Comunitat Valenciana: especialidades, equipo y petición de cita. Ideark Business, 59 €/mes + IVA y alta 0 €. SEO local. Presupuesto por WhatsApp.
+- [Web para electricistas | SEO local](https://ideark.es/web-para-electricistas): Diseño web para empresas de instalaciones eléctricas: averías, boletines y SEO local. Ideark Business, 59 €/mes + IVA y alta 0 €. Lista en 14 días. Presupuesto en 24 h.
+- [Web y SEO para fontaneros](https://ideark.es/web-para-fontaneros): Páginas web y SEO local para fontaneros: urgencias, fugas y calderas. Ideark Business, 59 €/mes + IVA y alta 0 €. Que te encuentren cuando buscan un fontanero en tu zona.
+- [Web para inmobiliarias | Captación e inmuebles](https://ideark.es/web-para-inmobiliarias): Web para inmobiliarias en la Comunitat Valenciana: inmuebles, captación y leads. Ideark Business, 59 €/mes + IVA y alta 0 €. WhatsApp.
+- [Web para jardineros y paisajistas](https://ideark.es/web-para-jardineros): Web para jardineros en la Comunitat Valenciana: mantenimiento, poda y diseño. Ideark Business, 59 €/mes + IVA y alta 0 €. Fotos que venden y SEO local. Presupuesto por WhatsApp.
+- [Web para peluquerías y barberías | Agenda](https://ideark.es/web-para-peluquerias): Web para peluquerías en la Comunitat Valenciana: servicios, precios y reserva. Ideark Business, 59 €/mes + IVA y alta 0 €. Google del barrio + Instagram. WhatsApp.
+- [Web para empresas de reformas](https://ideark.es/web-para-reformas): Web para reformas en la Comunitat Valenciana: baños, cocinas e integrales. Portfolio que vende y SEO local. Ideark Business, 59 €/mes + IVA y alta 0 €. Presupuesto por WhatsApp.
+- [Web para restaurantes y bares | Carta y reservas](https://ideark.es/web-para-restaurantes): Web para restaurantes en la Comunitat Valenciana: carta, reservas y Google Maps. Ideark Business, 59 €/mes + IVA y alta 0 €. Menos comisión de apps, más mesas. WhatsApp.
+- [Web para talleres mecánicos | Cita e ITV](https://ideark.es/web-para-talleres): Web para talleres en la Comunitat Valenciana: mecánica, chapa, citas. Ideark Business, 59 €/mes + IVA y alta 0 €. Que te encuentren cuando se les para el coche. WhatsApp.
+- [Web para clínicas veterinarias | Urgencias y citas](https://ideark.es/web-para-veterinarios): Web para veterinarios en la Comunitat Valenciana: citas, urgencias y confianza. Ideark Business, 59 €/mes + IVA y alta 0 €. SEO local. Presupuesto por WhatsApp.
 
 ## Guías
 
@@ -85,7 +85,7 @@
 - [Cómo aparecer en Google Maps con un negocio local](https://ideark.es/blog/aparecer-google-maps-negocio-local): Cómo salir en Google Maps: ficha de empresa, categoría, zona, reseñas y web que coincida. Guía práctica para autónomos en España, sin prometer el número 1.
 - [Chatbot con IA para negocios locales](https://ideark.es/blog/chatbot-ia-para-negocios-locales): Descubre cómo un chatbot con IA puede ayudar a tu negocio local a responder clientes 24h, captar leads y ahorrar tiempo. Precios y usos prácticos en 2026.
 - [Cómo conseguir clientes con Google si tienes una pyme](https://ideark.es/blog/como-conseguir-clientes-google-pyme): Guía práctica para posicionar tu negocio local en Google en 2026. SEO local, Google Business y estrategias reales para conseguir más clientes sin pagar publicidad.
-- [¿Cuánto cuesta una web para autónomos?](https://ideark.es/blog/cuanto-cuesta-web-autonomos): Cuánto cuesta una página web para autónomos en España en 2026. Precios reales: desde 199€. Qué incluye, cuándo hace falta SEO y cómo se amortiza.
+- [¿Cuánto cuesta una web para autónomos?](https://ideark.es/blog/cuanto-cuesta-web-autonomos): Cuánto cuesta una página web para autónomos en España en 2026. Precios reales: 59 €/mes, alta 0 €. Qué incluye, cuándo hace falta SEO y cómo se amortiza.
 - [¿Cuánto cuesta una web para fontanero?](https://ideark.es/blog/cuanto-cuesta-web-fontanero): Guía completa sobre el coste de una web para fontaneros en España. Precios reales, retorno de inversión y por qué el SEO local es la mejor herramienta para conseguir más clientes.
 - [¿Cuánto cuesta una web para restaurante? Precios 2026](https://ideark.es/blog/cuanto-cuesta-web-restaurante): Descubre cuánto cuesta hacer una web profesional para tu restaurante en España. Precios reales, qué incluir y cómo rentabilizarla desde el primer mes.
 - [¿Cuánto cuesta una web en Sagunto en 2026?](https://ideark.es/blog/cuanto-cuesta-web-sagunto): Cuánto cuesta una web para un negocio de Sagunto en 2026: precios publicados en la zona, qué incluyen y cuándo compensa pagar más.

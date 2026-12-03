@@ -26,7 +26,7 @@ No uses el puerto 5190 si Ideark Comercial está arrancado ahí.
 
 ## Precios
 
-No hay tarifas nuevas. La Web básica sigue en 199 € + 29 €/mes + IVA. La web a medida, desde 499 € + 49 €/mes + IVA. El resto, presupuesto por escrito. Las fichas son `/plan-web`, `/plan-pro` y `/plan-premium`.
+No hay tarifas nuevas. Ideark Business sigue en 59 €/mes, alta 0 € + IVA. La web a medida, a presupuesto. El resto, presupuesto por escrito. Las fichas son `/plan-web`, `/plan-pro` y `/plan-premium`.
 
 ## SEO
 
