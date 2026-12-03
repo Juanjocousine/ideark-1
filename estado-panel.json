@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama. Lista para captar, sin publicar.",
+  "estado": "En rama. Vista previa pendiente de comprobar. Sin publicar.",
   "actualizado": "2026-12-03",
   "historial": [
+    {
+      "fecha": "2026-12-03",
+      "hecho": [
+        "Se quitó la promesa de entregar el código al cancelar y el presupuesto en 24 horas.",
+        "La demo generada de Taller Llevant sale de la web pública. El generador y las seis muestras ficticias se quedan.",
+        "/demos/preview/ responde 404 para no publicar demos de solicitantes."
+      ],
+      "pendiente": [
+        "Comprobar la vista previa de Netlify y la notificación de la solicitud PRUEBA IDEARK.",
+        "No fusionar con main."
+      ],
+      "nota": "Sigue en feature/ideark-business-launch."
+    },
     {
       "fecha": "2026-12-03",
       "hecho": [

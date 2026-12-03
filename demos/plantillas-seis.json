@@ -1,0 +1,8 @@
+{
+  "uso": "Muestras públicas y ficticias. Una demo de un solicitante real se prepara en el generador privado de Comercial, no en una ruta de ideark.es.",
+  "sectoresComercial": {
+    "restauracion": ["/demos/restaurante/"],
+    "belleza": ["/demos/peluqueria/"],
+    "oficios": ["/demos/taller/", "/demos/clinica-dental/", "/demos/abogados/", "/demos/guarderia/"]
+  }
+}

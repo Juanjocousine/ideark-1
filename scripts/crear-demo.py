@@ -3,10 +3,9 @@
 
 Uso: python scripts/crear-demo.py demos/fichas/taller-llevant.json
 
-La ficha pide nombre, sector, localidad, teléfono y hasta tres servicios.
-Colores y foto son opcionales: si faltan, se usa la paleta del sector
-y el ejemplo ya publicado en /demos/. Sale una sola portada, no una web completa,
-en /demos/preview/<slug>/ con noindex.
+Hay seis diseños: peluquería, restaurante, taller, clínica, abogados y escuela infantil.
+Sirven para producir la portada en local. No subas el HTML de un negocio real:
+/demos/preview/ no se publica. La demo del solicitante va al generador privado de Comercial.
 """
 import html
 import json
