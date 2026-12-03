@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama. Vista previa pendiente de comprobar. Sin publicar.",
+  "estado": "En rama. Vista previa comprobada. ideark.es sin cambiar.",
   "actualizado": "2026-12-03",
   "historial": [
+    {
+      "fecha": "2026-12-03",
+      "hecho": [
+        "Vista previa en https://ideark-business-preview.netlify.app. ideark.es no se ha publicado.",
+        "Netlify guardó la solicitud PRUEBA IDEARK con correo y Sagunto. El aviso va a pruebas.cousine@gmail.com; el buzón no se ha abierto.",
+        "El formulario copia el contacto a los campos que Netlify sí guarda."
+      ],
+      "pendiente": [
+        "No fusionar con main.",
+        "Confirmar en el buzón que llegó el aviso."
+      ],
+      "nota": "La web pública sigue en la oferta anterior."
+    },
     {
       "fecha": "2026-12-03",
       "hecho": [
