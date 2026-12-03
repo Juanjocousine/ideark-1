@@ -74,7 +74,7 @@
   loadTags();
 
   var style = document.createElement("style");
-  style.textContent = "#id-cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:300;background:rgba(8,12,20,.97);border-top:1px solid rgba(255,255,255,.08);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-family:DM Sans,sans-serif;font-size:.84rem;color:#e8edf5}#id-cookie-banner p{margin:0;flex:1;min-width:180px;line-height:1.45;color:#8a96a8}#id-cookie-banner a{color:#00e5ff}#id-cookie-banner .id-cookie-actions{display:flex;gap:8px;flex-shrink:0}#id-cookie-banner button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:9px 16px}#id-consent-reject{background:transparent;border:1px solid rgba(255,255,255,.2);color:#e8edf5}#id-consent-accept{background:#00e5ff;border:0;color:#080c14}#id-cookie-banner button:focus-visible,#id-cookie-banner a:focus-visible{outline:2px solid #00e5ff;outline-offset:3px}html.id-cookie-pad{scroll-padding-bottom:var(--id-cookie-h,88px)}body.id-cookie-pad{padding-bottom:var(--id-cookie-h,88px)}body.id-cookie-pad .wa-float,body.id-cookie-pad .i2-wa{bottom:calc(var(--id-cookie-h, 88px) + 14px)}body.id-cookie-pad .cbo-button{bottom:calc(var(--id-cookie-h, 88px) + 78px) !important}@media (max-width:700px){#id-cookie-banner{flex-direction:column;align-items:stretch;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}#id-cookie-banner .id-cookie-actions{width:100%}#id-cookie-banner .id-cookie-actions button{flex:1}}";
+  style.textContent = "#id-cookie-banner{position:sticky;top:0;z-index:300;background:rgba(8,12,20,.97);border-bottom:1px solid rgba(255,255,255,.08);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-family:DM Sans,sans-serif;font-size:.84rem;color:#e8edf5}#id-cookie-banner p{margin:0;flex:1;min-width:180px;line-height:1.45;color:#8a96a8}#id-cookie-banner a{color:#00e5ff}#id-cookie-banner .id-cookie-actions{display:flex;gap:8px;flex-shrink:0}#id-cookie-banner button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:9px 16px}#id-consent-reject{background:transparent;border:1px solid rgba(255,255,255,.2);color:#e8edf5}#id-consent-accept{background:#00e5ff;border:0;color:#080c14}#id-cookie-banner button:focus-visible,#id-cookie-banner a:focus-visible{outline:2px solid #00e5ff;outline-offset:3px}@media (max-width:700px){#id-cookie-banner{flex-direction:column;align-items:stretch;padding:10px 12px;gap:8px}#id-cookie-banner .id-cookie-actions{width:100%}#id-cookie-banner .id-cookie-actions button{flex:1}}";
   document.head.appendChild(style);
 
   var b = document.createElement("div");
@@ -100,7 +100,7 @@
 
   function mount() {
     if (!document.body) return document.addEventListener("DOMContentLoaded", mount);
-    document.body.appendChild(b);
+    document.body.insertBefore(b, document.body.firstChild);
     syncCookieSpace();
     if (window.ResizeObserver) new ResizeObserver(syncCookieSpace).observe(b);
     window.addEventListener("resize", syncCookieSpace);

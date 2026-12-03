@@ -17,7 +17,14 @@
       if (!input.value) input.value = valor;
     }
     oculto("producto", form.getAttribute("data-producto"));
-    oculto("comercial_url", o.comercialUrl || "");
-    oculto("contratacion_url", o.contratacionUrl || "");
+    oculto("privacidad_version", o.privacidadVersion || "");
+    var ref = form.querySelector('input[name="referencia"]');
+    if (!ref) {
+      ref = document.createElement("input");
+      ref.type = "hidden";
+      ref.name = "referencia";
+      form.appendChild(ref);
+    }
+    if (!ref.value && window.crypto && crypto.randomUUID) ref.value = crypto.randomUUID();
   });
 })();

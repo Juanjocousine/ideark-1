@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama. Concepto Mírala antes de pagar. No publicado.",
+  "estado": "En rama. Lista para captar, sin publicar.",
   "actualizado": "2026-12-03",
   "historial": [
+    {
+      "fecha": "2026-12-03",
+      "hecho": [
+        "La landing /business y la portada separan la demostración (48 horas laborables, plantilla con nombre e introducción) de la publicación, que se acuerda al contratar.",
+        "El formulario de Netlify pide nombre, negocio, actividad, localidad y un contacto. El año muestra un ahorro de 118 €.",
+        "No se llama al endpoint de prueba de Comercial. El aviso de cookies pasa arriba para no tapar el botón."
+      ],
+      "pendiente": [
+        "No fusionar con main hasta que Juanjo lo autorice.",
+        "La función business-solicitud-real sigue desactivada. Falta probar el aviso de Netlify en una vista previa."
+      ],
+      "nota": "Sigue en feature/ideark-business-launch. Sin merge."
+    },
     {
       "fecha": "2026-12-03",
       "hecho": [

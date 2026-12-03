@@ -8,6 +8,8 @@ window.IDEARK_OFERTA = {
   mesCondicion: "59 €/mes + IVA",
   anual: "590 €",
   anualCondicion: "590 € + IVA",
+  ahorroAnual: "118 €",
+  demoPlazo: "48 horas laborables",
   paginas: 5,
   actualizacionesMes: 2,
   revisionesIniciales: 2,
@@ -15,5 +17,10 @@ window.IDEARK_OFERTA = {
   whatsapp: "34611661557",
   email: "info@ideark.es",
   comercialUrl: "",
-  contratacionUrl: ""
+  contratacionUrl: "",
+  /* El puente real es servidor a servidor, contrato ideark.demo/1.0.0,
+     función business-solicitud-real, desactivada. No llamar a
+     /.netlify/functions/business: solo admite correos .invalid. */
+  puente: "business-solicitud-real",
+  privacidadVersion: "privacidad-septiembre-2026"
 };

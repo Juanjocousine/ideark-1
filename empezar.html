@@ -90,7 +90,7 @@
         <div>
             <p style="color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Mírala antes de pagar</p>
             <h1>Mírala antes de pagar.</h1>
-            <p class="lead">Grandes webs para pequeños negocios. Ves una portada con el nombre de tu negocio antes de contratar. Ideark Business: 59 €/mes + IVA, alta 0 €, o 590 € al año + IVA. Sin permanencia mensual.</p>
+            <p class="lead">Grandes webs para pequeños negocios. La demostración es una plantilla con el nombre del negocio y una introducción, no la web completa. Objetivo: 48 horas laborables. Ideark Business: 59 €/mes + IVA, alta 0 €, o 590 € al año + IVA (118 € menos que doce cuotas).</p>
             <div class="pills">
                 <span>59 €/mes + IVA</span>
                 <span>Alta 0 €</span>
@@ -111,26 +111,25 @@
             <input type="hidden" name="plan" value="Ideark Business">
             <input type="hidden" name="motivo" value="demostracion">
             <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:8px">Quiero ver mi futura web</p>
-            <p style="color:var(--text2);font-size:.88rem;margin-bottom:20px">Solo lo imprescindible para preparar la portada. Te escribimos con el enlace.</p>
+            <p style="color:var(--text2);font-size:.88rem;margin-bottom:20px">Solo lo imprescindible. El aviso de recepción no incluye el enlace.</p>
             <label for="nombre">Nombre</label>
             <input id="nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre">
-            <label for="telefono">Teléfono</label>
-            <input id="telefono" name="telefono" type="tel" required autocomplete="tel" placeholder="Tu teléfono">
-            <label for="negocio">Nombre del negocio</label>
+            <label for="negocio">Negocio</label>
             <input id="negocio" name="negocio" required autocomplete="organization" placeholder="Cómo se llama">
-            <label for="sector">Sector</label>
-            <select id="sector" name="sector" required>
+            <label for="actividad">Actividad</label>
+            <select id="actividad" name="actividad" required>
                 <option value="">Elige</option>
-                <option>Peluquería</option>
-                <option>Restaurante</option>
-                <option>Taller</option>
-                <option>Clínica</option>
-                <option>Abogados</option>
-                <option>Escuela infantil</option>
-                <option>Otro</option>
+                <option>Restauración</option>
+                <option>Belleza</option>
+                <option>Oficios</option>
+                <option>Otra</option>
             </select>
-            <label for="ciudad">Localidad</label>
-            <input id="ciudad" name="ciudad" required autocomplete="address-level2" placeholder="Sagunto, Valencia, tu pueblo…">
+            <label for="localidad">Localidad</label>
+            <input id="localidad" name="localidad" required autocomplete="address-level2" placeholder="Sagunto, Valencia, tu pueblo…">
+            <label for="contacto">Correo o teléfono</label>
+            <input id="contacto" name="contacto" required autocomplete="email" placeholder="Correo o teléfono">
+            <label for="mensaje">Algo más, si quieres</label>
+            <textarea id="mensaje" name="mensaje" style="width:100%;min-height:80px;margin-bottom:16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text);font:inherit"></textarea>
             <p class="form-legal"><label><input type="checkbox" name="privacidad" value="aceptada" required> He leído la <a href="/privacidad">privacidad</a> y quiero ver mi futura web.</label></p>
             <button type="submit">Quiero ver mi futura web</button>
         </form>
