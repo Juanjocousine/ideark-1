@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createServer as crearHttp } from "node:http";
-import { handler, cuerpoComercial } from "../netlify/functions/ideark-demo-puente.mjs";
+import { handler, cuerpoComercial, cuerpoPrueba } from "../netlify/functions/ideark-demo-puente.mjs";
 
 const secreto = "secreto-local-de-pruebas-no-utilizar";
 const origenWeb = "https://preview.example.invalid";
@@ -136,6 +136,12 @@ if (solicitudes.get(origenWeb + "|" + referencia).ruta !== "/business") throw ne
 const sinConfirmacion = await fetchReal(url, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
 if (sinConfirmacion.status === 202) throw new Error("Un envío inválido pareció confirmado");
 
+const sintetico = JSON.parse(cuerpoPrueba({
+  negocio: negocio, referencia: referencia, ruta: "/business", email: "real@ideark.es"
+}));
+if (!sintetico.email.endsWith(".invalid") || sintetico.email.includes("ideark.es") || sintetico.ruta !== "/business") {
+  throw new Error("La solicitud de prueba no es sintética");
+}
 console.log(JSON.stringify({
   primera: primera.statusCode,
   reintento: segunda.statusCode,

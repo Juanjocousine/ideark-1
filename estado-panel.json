@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama aparte. Demo móvil en vista previa. ideark.es sin cambiar.",
+  "estado": "Vista previa conectada al endpoint de pruebas. Captación real apagada.",
   "actualizado": "2026-12-06",
   "historial": [
+    {
+      "fecha": "2026-12-06",
+      "hecho": [
+        "La vista previa pública envió dos veces la misma referencia y Comercial respondió 202 las dos.",
+        "El servidor solo manda el correo sintético .invalid al endpoint de pruebas, con origen admitido y ruta /business.",
+        "El puente firmado de producción sigue en el código y no se ha activado."
+      ],
+      "pendiente": [
+        "No publicar en ideark.es.",
+        "La clave de lectura de la base de pruebas no se puede recuperar: el recuento visible hay que mirarlo en la bandeja."
+      ],
+      "nota": "Referencia de la prueba: c4e8a1b2-6d30-4f1a-8b7c-9d0e1f2a3b4c."
+    },
     {
       "fecha": "2026-12-06",
       "hecho": [
