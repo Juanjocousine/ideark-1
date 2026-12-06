@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "En rama. Formulario propio comprobado. ideark.es sin cambiar.",
-  "actualizado": "2026-12-04",
+  "estado": "En rama aparte. Demo móvil en vista previa. ideark.es sin cambiar.",
+  "actualizado": "2026-12-06",
   "historial": [
+    {
+      "fecha": "2026-12-06",
+      "hecho": [
+        "Página móvil Mírala antes de pagar en la rama feature/mirala-demo-pruebas, con ejemplo, 59 €/mes + IVA y el botón Pedir mi demo.",
+        "El puente firma en el servidor. La prueba local recibió 202 dos veces, conservó /business y dejó un solo interesado.",
+        "La vista previa no muestra éxito: Comercial aún no confirma porque el canal real no está activo."
+      ],
+      "pendiente": [
+        "No publicar en ideark.es.",
+        "No activar la captación real hasta aprobar privacidad y una base distinta de la de pruebas."
+      ],
+      "nota": "La clave HMAC no está en el navegador ni en el repositorio."
+    },
     {
       "fecha": "2026-12-04",
       "hecho": [
