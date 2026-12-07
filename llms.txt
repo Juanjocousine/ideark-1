@@ -5,7 +5,7 @@
 ## Divisiones
 
 - [Soluciones](https://ideark.es/soluciones): Las seis divisiones, con enlace a cada una. La tarifa de lanzamiento no se repite aquí.
-- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 29 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
+- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 49 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
 - [Automatización](https://ideark.es/automatizacion): WhatsApp, correo, presupuestos y procesos. Sin tarifa publicada.
 - [Inteligencia artificial](https://ideark.es/inteligencia-artificial): Asistentes, agentes y buscadores. Sin producto cerrado ni precio publicado.
 - [Apps y software](https://ideark.es/apps-y-software): Móvil, paneles y software a medida. Sin app de pago publicada.
@@ -16,7 +16,7 @@
 
 - Quién: Juanjo Sánchez, de Sagunto, Técnico Superior en Desarrollo de Aplicaciones Web (DAW) y Multiplataforma (DAM). Hace las webs y atiende a los clientes en persona, sin comerciales. También desarrolla apps y juegos para móvil y automatizaciones (chatbots, citas, avisos por WhatsApp).
 - Dónde: Sagunto (Valencia), junto a Sagunto. Zona principal: Sagunto, Puerto de Sagunto, Camp de Morvedre, Puçol y El Puig. También Valencia, Castellón y el resto de la Comunitat Valenciana a distancia.
-- Web básica: 199 € de alta + 29 €/mes + IVA. 5 páginas, hosting, dominio y cambios pequeños. Lista en unos 14 días. Sin permanencia.
+- Web básica: 199 € de alta + 49 €/mes + IVA. 5 páginas, hosting, dominio y cambios pequeños. Lista en unos 14 días. Sin permanencia.
 - Web a medida con SEO local: desde 499 € de alta + 49 €/mes + IVA. Hasta 20 páginas. Cada página de más se cobra aparte.
 - Chatbot, agenda de citas y automatizaciones: presupuesto aparte.
 - Presupuesto cerrado por escrito en 24 horas.
@@ -32,7 +32,7 @@
 
 ## Planes y precios
 
-- [Web básica 199€ + 29€/mes | 5 páginas con mantenimiento](https://ideark.es/plan-web): Web de 5 páginas por 199 € y 29 €/mes con hosting, dominio .es, SSL y cambios pequeños. Lista en 14 días. Precios + IVA. Sin permanencia. Sagunto y Comunitat Valenciana.
+- [Web básica 199€ + 49€/mes | 5 páginas con mantenimiento](https://ideark.es/plan-web): Web de 5 páginas por 199 € y 49 €/mes con hosting, dominio .es, SSL y cambios pequeños. Lista en 14 días. Precios + IVA. Sin permanencia. Sagunto y Comunitat Valenciana.
 - [Web a medida y SEO local desde 499 €](https://ideark.es/plan-pro): Web a medida con diseño propio, hasta 20 páginas de oficio y pueblo, y SEO local incluido. Cada página de más se cobra aparte. Desde 499 € + 49 €/mes + IVA. Presupuesto por escrito en 24 h.
 - [Chatbot, agenda de citas y automatización para negocios](https://ideark.es/plan-premium): Chatbot que responde 24 h, agenda de citas online, recordatorios automáticos y avisos al WhatsApp para negocios locales. Se presupuesta aparte. Sagunto y Valencia.
 
