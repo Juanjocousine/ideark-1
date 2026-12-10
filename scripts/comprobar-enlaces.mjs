@@ -1,4 +1,4 @@
-const paginas = ["/", "/planes", "/plan-web", "/plan-pro", "/plan-premium", "/business", "/soluciones", "/soluciones-empresariales", "/contratar", "/mantenimiento", "/comparativa-modelos", "/kit-lanzamiento", "/preguntas-frecuentes", "/web-y-ecommerce", "/automatizacion", "/inteligencia-artificial", "/apps-y-software", "/crecimiento", "/cloud-y-saas"];
+const paginas = ["/", "/planes", "/plan-web", "/plan-pro", "/plan-premium", "/business", "/soluciones", "/soluciones-empresariales", "/contratar", "/mantenimiento", "/comparativa-modelos", "/kit-lanzamiento", "/preguntas-frecuentes", "/web-y-ecommerce", "/automatizacion", "/inteligencia-artificial", "/apps-y-software", "/crecimiento", "/cloud-y-saas", "/maqueta-corporativa", "/catalogo-propuesta", "/paquetes-sectores", "/venta-cruzada", "/informe-sincronizacion"];
 const vistos = new Set();
 const rotos = [];
 for (const pagina of paginas) {

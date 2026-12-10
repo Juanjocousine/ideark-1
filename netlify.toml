@@ -317,6 +317,36 @@
   force = true
 
 [[redirects]]
+  from = "/maqueta-corporativa.html"
+  to = "/maqueta-corporativa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/catalogo-propuesta.html"
+  to = "/catalogo-propuesta"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/paquetes-sectores.html"
+  to = "/paquetes-sectores"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/venta-cruzada.html"
+  to = "/venta-cruzada"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/informe-sincronizacion.html"
+  to = "/informe-sincronizacion"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/business.html"
   to = "/business"
   status = 301

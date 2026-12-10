@@ -8,6 +8,11 @@ Disallow: /kit-lanzamiento
 Disallow: /condiciones
 Disallow: /contratar
 Disallow: /comparativa-modelos
+Disallow: /maqueta-corporativa
+Disallow: /catalogo-propuesta
+Disallow: /paquetes-sectores
+Disallow: /venta-cruzada
+Disallow: /informe-sincronizacion
 
 # Buscadores e IA: bienvenidos
 User-agent: Googlebot

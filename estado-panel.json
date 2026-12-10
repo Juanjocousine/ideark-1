@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Misión 03 en feature/ideark-50-mision-03. Sin publicar, sin cobro y sin cambio de precios.",
+  "estado": "Misión 04 en feature/ideark-50-mision-04. Catálogo en estudio, sin publicar y sin precios nuevos.",
   "actualizado": "2026-12-10",
   "historial": [
+    {
+      "fecha": "2026-12-10",
+      "hecho": [
+        "Rama feature/ideark-50-mision-04 desde el commit 88b3a56. La portada real no se ha sustituido.",
+        "Maqueta privada con las seis divisiones y el recorrido de webs aparte. Catálogo e hipótesis sin aplicar al código.",
+        "Control Center no está en el equipo. El informe de sincronización queda en la rama para Claude Lenovo."
+      ],
+      "pendiente": [
+        "Aprobar precios, IBAN y si la maqueta sustituye algún día a la portada.",
+        "No fusionar main ni lanzar anuncios ni cobros."
+      ],
+      "nota": "Tienda y CRM quedan con un suelo más alto. No están aprobados."
+    },
     {
       "fecha": "2026-12-10",
       "hecho": [
