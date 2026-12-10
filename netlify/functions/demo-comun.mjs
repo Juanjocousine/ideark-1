@@ -89,7 +89,7 @@ export function clasificarCambio(texto, plan) {
   const cupos = { start: 1, business: 2, premium: 3, soluciones: 0 };
   const cupo = Object.prototype.hasOwnProperty.call(cupos, plan) ? cupos[plan] : 0;
   const limpio = String(texto || "").trim();
-  const fuera = limpio.length < 8 || limpio.length > 500 || /p[aá]gina nueva|tienda|cat[aá]logo|redise|reserva propia|automatiz|aplicaci|crm|varias sedes/i.test(limpio);
+  const fuera = limpio.length < 8 || limpio.length > 500 || /p[aá]gina nueva|nueva p[aá]gina|p[aá]gina adicional|otra p[aá]gina|tienda|cat[aá]logo|redise|reserva propia|automatiz|aplicaci|\bcrm\b|varias sedes/i.test(limpio);
   return {
     cupo: cupo,
     dentro: cupo > 0 && !fuera,

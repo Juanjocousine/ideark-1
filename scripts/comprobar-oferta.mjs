@@ -20,6 +20,7 @@ espera(!abrirDemo(firmado.token, secretoDemo(), firmado.exp + 1).ok, "token cadu
 espera(!abrirDemo(firmado.token + "x", secretoDemo(), 1_700_000_000_000).ok, "firma rota");
 espera(clasificarCambio("Cambiar el horario del sábado", "start").dentro, "cambio dentro");
 espera(!clasificarCambio("Quiero una tienda online", "start").dentro, "tienda fuera");
+espera(!clasificarCambio("Nueva página de servicios", "start").dentro, "página nueva fuera");
 espera(clasificarCambio("Cambiar el horario", "soluciones").cupo === 0, "soluciones sin cupo");
 
 const planos = readFileSync(new URL("../planes.html", import.meta.url), "utf8");
