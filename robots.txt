@@ -13,6 +13,8 @@ Disallow: /catalogo-propuesta
 Disallow: /paquetes-sectores
 Disallow: /venta-cruzada
 Disallow: /informe-sincronizacion
+Disallow: /solucion-integral
+Disallow: /primer-cliente
 
 # Buscadores e IA: bienvenidos
 User-agent: Googlebot

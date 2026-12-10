@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solución integral, propuesta sin enviar | Ideark</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico?v=20260919">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/oferta-50.css">
+</head>
+<body class="o50">
+  <p class="aviso-revision">Recorrido B. Pide una propuesta. No cobra, no envía campañas y no escribe en Ideark Comercial. Usa el mismo formulario de contacto.</p>
+  <header class="o50-top"><a class="o50-logo" href="/maqueta-corporativa">Ideark</a><nav><a href="/business">Solo quiero una web</a></nav></header>
+  <main class="o50-wrap">
+    <p class="kicker">Recorrido B</p>
+    <h1>Cuéntanos qué se atasca.</h1>
+    <p class="lead">Marca solo lo que hoy se hace a mano. Con eso se prepara un presupuesto. Cada pieza tiene su tope de horas: lo que no quepa no se mete en el mismo precio.</p>
+    <form name="contacto-ideark" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contacto-ideark">
+      <input type="hidden" name="origen" value="/solucion-integral">
+      <input type="hidden" name="plan" value="Solución integral">
+      <p hidden><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset>
+        <legend>Qué te quita tiempo</legend>
+        <label><input type="checkbox" name="pieza" value="Web"> Que me encuentren y me llamen</label>
+        <label><input type="checkbox" name="pieza" value="Aviso"> Que un formulario me avise solo</label>
+        <label><input type="checkbox" name="pieza" value="Preguntas"> Que las mismas preguntas no me paren</label>
+        <label><input type="checkbox" name="pieza" value="Ficha Google"> Que la ficha de Google esté al día</label>
+        <label><input type="checkbox" name="pieza" value="Panel"> Que un proceso deje de vivir en el móvil</label>
+      </fieldset>
+      <label>Tu nombre <input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono <input name="telefono" type="tel" required autocomplete="tel"></label>
+      <label>Pueblo <input name="ciudad" required></label>
+      <label>Correo, si quieres la propuesta por escrito <input name="email" type="email" autocomplete="email"></label>
+      <label>Qué ocurre hoy <textarea name="mensaje" required placeholder="Por ejemplo: los presupuestos me llegan por WhatsApp y los apunto en una hoja."></textarea></label>
+      <label><input type="checkbox" name="privacidad" value="aceptada" required> He leído la <a href="/privacidad">privacidad</a> y las <a href="/condiciones">condiciones en borrador</a>.</label>
+      <button type="submit">Pedir la propuesta</button>
+      <p class="estado" id="estado" role="status"></p>
+    </form>
+  </main>
+  <script>
+    document.querySelector("form").addEventListener("submit", function (ev) {
+      var marcas = Array.prototype.map.call(document.querySelectorAll("input[name=pieza]:checked"), function (el) { return el.value; });
+      var texto = ev.target.mensaje;
+      var extra = marcas.length ? "Piezas: " + marcas.join(", ") + ". " : "";
+      texto.value = extra + texto.value;
+    });
+  </script>
+</body>
+</html>

@@ -347,6 +347,18 @@
   force = true
 
 [[redirects]]
+  from = "/solucion-integral.html"
+  to = "/solucion-integral"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/primer-cliente.html"
+  to = "/primer-cliente"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/business.html"
   to = "/business"
   status = 301

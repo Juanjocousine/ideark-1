@@ -1,5 +1,13 @@
 .m4-aviso{margin:0;background:#101820;color:#d5dde6;text-align:center;padding:10px 16px;font-size:.86rem;line-height:1.45}
-.m4 .i2-hero h1{max-width:14ch}
+.m4 .i2-hero h1{max-width:16ch}
+.m4-paths,.m4-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.m4-path{background:#121a2b;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.m4-path h3{font-family:Syne,sans-serif;font-size:1.35rem;letter-spacing:-.03em;line-height:1.15;margin:0}
+.m4-path p{margin:0;color:#8b97a8}
+.m4-path .i2-actions{margin-top:auto}
+@media (max-width: 800px){
+  .m4-paths,.m4-grid{grid-template-columns:1fr}
+}
 .m4 .i2-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px}
 .m4 .i2-menu{display:flex;position:static;flex-wrap:wrap;background:transparent;border:0;padding:0}
 @media (max-width: 1180px){

@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Misión 04 en feature/ideark-50-mision-04. Catálogo en estudio, sin publicar y sin precios nuevos.",
+  "estado": "Candidata privada en feature/ideark-50-mision-05. Sin publicar y sin precios nuevos.",
   "actualizado": "2026-12-10",
   "historial": [
+    {
+      "fecha": "2026-12-10",
+      "hecho": [
+        "Rama feature/ideark-50-mision-05 desde el commit 5f53338. La portada real no se ha sustituido.",
+        "Maqueta con dos recorridos y las seis divisiones por beneficio. El catálogo marca el tope de horas para un margen del 30 %.",
+        "El recorrido integral reutiliza el formulario de contacto. No hay CRM nuevo ni cobro."
+      ],
+      "pendiente": [
+        "Aprobar precios, IBAN y condiciones antes de fusionar.",
+        "No lanzar anuncios ni sustituir la portada publicada."
+      ],
+      "nota": "Business a 199 € no llega al 30 % si el alta consume 4 horas."
+    },
     {
       "fecha": "2026-12-10",
       "hecho": [
