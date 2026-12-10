@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contratar Ideark | Borrador sin cobro</title>
+    <meta name="description" content="Prepara la contratación de Start, Business o Premium. Sin cobro real. Precios sin IVA, pendientes de aprobación.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://ideark.es/contratar">
+    <link rel="icon" href="/favicon.ico?v=20260919">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/oferta-50.css">
+</head>
+<body class="o50">
+    <p class="aviso-revision">No hay cobro en esta página. Stripe en producción no se activa. <a href="/condiciones">Lee el borrador antes de enviar</a>.</p>
+    <header class="o50-top"><a class="o50-logo" href="/">Ideark</a><nav><a href="/planes">Planes</a><a href="/business">Demostración</a></nav></header>
+    <main class="o50-wrap">
+        <p class="kicker">Contratación</p>
+        <h1>Prepara el alta. El pago queda pendiente.</h1>
+        <div class="dos">
+            <form name="contratacion-ideark" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias" id="alta">
+                <input type="hidden" name="form-name" value="contratacion-ideark">
+                <p style="position:absolute;left:-9999px"><label>No rellenar <input name="bot-field"></label></p>
+                <label>Plan
+                    <select name="plan" id="plan" required>
+                        <option value="start">Start</option>
+                        <option value="business">Business</option>
+                        <option value="premium">Premium</option>
+                    </select>
+                </label>
+                <label>Forma de pago
+                    <select name="forma" id="forma" required>
+                        <option value="mes">Mes a mes</option>
+                        <option value="ano">Año por adelantado</option>
+                    </select>
+                </label>
+                <label>Nombre <input name="nombre" required></label>
+                <label>Negocio <input name="negocio" required></label>
+                <label>Correo <input name="email" type="email" required></label>
+                <label>Vía prevista
+                    <select name="via" required>
+                        <option value="transferencia">Transferencia, cuando se autorice el IBAN</option>
+                        <option value="enlace">Enlace de pago, cuando Stripe de prueba esté autorizado</option>
+                    </select>
+                </label>
+                <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required style="width:auto"> He leído que las <a href="/condiciones">condiciones</a> son un borrador y que esta solicitud no cobra nada.</label>
+                <button type="submit">Enviar solicitud sin cobro</button>
+            </form>
+            <aside class="caja">
+                <h2 style="margin:0">Resumen</h2>
+                <p id="resumen">Start, mes a mes: alta 0 € y 59 € al mes, sin IVA.</p>
+                <p id="iva">Con un IVA del 21 %, orientativo y no facturado aquí.</p>
+                <p id="pago">Estado del cobro: comprobando…</p>
+            </aside>
+        </div>
+    </main>
+    <script>
+        var planes = {
+            start: { alta: 0, mes: 59, ano: 590, nombre: "Start" },
+            business: { alta: 199, mes: 49, ano: 689, nombre: "Business" },
+            premium: { alta: 499, mes: 69, ano: 1189, nombre: "Premium" }
+        };
+        var plan = document.getElementById("plan");
+        var forma = document.getElementById("forma");
+        var resumen = document.getElementById("resumen");
+        var iva = document.getElementById("iva");
+        var params = new URLSearchParams(location.search);
+        if (planes[params.get("plan")]) plan.value = params.get("plan");
+        function pintar() {
+            var p = planes[plan.value];
+            var base = forma.value === "ano" ? p.ano : p.alta + p.mes;
+            var texto = forma.value === "ano"
+                ? p.nombre + ", año por adelantado: " + p.ano.toLocaleString("es-ES") + " € sin IVA."
+                : p.nombre + ", mes a mes: alta " + p.alta + " € y " + p.mes + " € al mes, sin IVA. El primer mes con alta son " + base + " €.";
+            resumen.textContent = texto;
+            iva.textContent = "IVA 21 % orientativo sobre esa base: " + (Math.round(base * 21) / 100).toLocaleString("es-ES") + " €. La factura la emitirá la gestoría cuando se apruebe.";
+        }
+        plan.addEventListener("change", pintar);
+        forma.addEventListener("change", pintar);
+        pintar();
+        fetch("/.netlify/functions/pago-prueba").then(function (r) { return r.json(); }).then(function (cuerpo) {
+            document.getElementById("pago").textContent = cuerpo.mensaje;
+        }).catch(function () {
+            document.getElementById("pago").textContent = "El cobro no está disponible en este entorno.";
+        });
+    </script>
+</body>
+</html>

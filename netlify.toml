@@ -269,6 +269,48 @@
   force = true
 
 [[redirects]]
+  from = "/planes.html"
+  to = "/planes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/soluciones-empresariales.html"
+  to = "/soluciones-empresariales"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mantenimiento.html"
+  to = "/mantenimiento"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contratar.html"
+  to = "/contratar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/condiciones.html"
+  to = "/condiciones"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ficha.html"
+  to = "/ficha"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kit-lanzamiento.html"
+  to = "/kit-lanzamiento"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/business.html"
   to = "/business"
   status = 301

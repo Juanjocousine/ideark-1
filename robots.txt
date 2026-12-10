@@ -3,6 +3,10 @@ User-agent: *
 Allow: /
 Disallow: /gracias
 Disallow: /demos/preview/
+Disallow: /demos/privada
+Disallow: /kit-lanzamiento
+Disallow: /condiciones
+Disallow: /contratar
 
 # Buscadores e IA: bienvenidos
 User-agent: Googlebot

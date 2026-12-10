@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Vista previa conectada al endpoint de pruebas. Captación real apagada.",
-  "actualizado": "2026-12-06",
+  "estado": "Oferta de revisión en feature/ideark-50-lanzamiento. Sin publicar y sin cobro.",
+  "actualizado": "2026-12-10",
   "historial": [
+    {
+      "fecha": "2026-12-10",
+      "hecho": [
+        "Rama feature/ideark-50-lanzamiento con Start, Business, Premium y Soluciones. Precios sin IVA, pendientes de aprobación.",
+        "Demostración privada con enlace firmado y caducidad de 7 días. Mantenimiento con cupo. Contratación sin cobro.",
+        "La vista local responde en el puerto 5193. ideark.es no se ha tocado."
+      ],
+      "pendiente": [
+        "Aprobar precios, condiciones de baja y dominio, y la vía de cobro.",
+        "No fusionar main ni activar anuncios ni cobros reales."
+      ],
+      "nota": "La oferta de 29 € sigue publicada en ideark.es hasta una autorización expresa."
+    },
     {
       "fecha": "2026-12-06",
       "hecho": [

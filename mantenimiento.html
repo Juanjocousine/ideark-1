@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedir un cambio de la web | Ideark</title>
+    <meta name="description" content="Un cambio mensual es un texto, una foto, un horario o un precio. Start incluye 1, Business 2 y Premium 3. No se acumulan.">
+    <link rel="canonical" href="https://ideark.es/mantenimiento">
+    <link rel="icon" href="/favicon.ico?v=20260919">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/oferta-50.css">
+</head>
+<body class="o50">
+    <p class="aviso-revision">El cupo se confirma cuando exista el contrato. Esta prueba no escribe en Ideark Comercial. Código de ensayo: IDEARK-0000.</p>
+    <header class="o50-top"><a class="o50-logo" href="/">Ideark</a><nav><a href="/planes">Planes</a><a href="/preguntas-frecuentes">Preguntas</a></nav></header>
+    <main class="o50-wrap">
+        <p class="kicker">Mantenimiento</p>
+        <h1>Un cambio tiene un límite claro.</h1>
+        <div class="dos">
+            <section>
+                <p class="lead">Start incluye 1 cambio al mes. Business, 2. Premium, 3. Soluciones se acuerda en su presupuesto. Lo que no se usa no pasa al mes siguiente.</p>
+                <h2>Esto es un cambio</h2>
+                <ul>
+                    <li>Corregir o sustituir un texto que ya está publicado.</li>
+                    <li>Cambiar una foto, el horario, el teléfono o un precio visible.</li>
+                    <li>Tiene que poder hacerse en unos 20 minutos.</li>
+                </ul>
+                <h2>Esto se presupuesta</h2>
+                <ul>
+                    <li>Una página nueva, una sección nueva o un rediseño.</li>
+                    <li>Tienda, catálogo, reserva propia, CRM, app o automatización.</li>
+                    <li>Cualquier petición que no quepa en 20 minutos.</li>
+                </ul>
+                <p class="lead">Plazo de respuesta: 5 días laborables. Si hace falta una persona, se escribe por la referencia del cambio. No se atiende como una línea de averías abierta.</p>
+            </section>
+            <form id="cambio">
+                <label>Código de cliente <input name="codigo" required value="IDEARK-0000" pattern="IDEARK-\d{4}"></label>
+                <label>Plan
+                    <select name="plan" required>
+                        <option value="start">Start</option>
+                        <option value="business">Business</option>
+                        <option value="premium">Premium</option>
+                        <option value="soluciones">Soluciones</option>
+                    </select>
+                </label>
+                <label>Qué hay que cambiar <textarea name="cambio" required placeholder="Cambiar el horario del sábado a 10:00–14:00"></textarea></label>
+                <button type="submit">Enviar solicitud</button>
+                <p class="estado" id="estado" role="status"></p>
+            </form>
+        </div>
+        <h2>Preguntas de mantenimiento</h2>
+        <p class="lead">¿Puedo guardar cambios para el mes que viene? No. ¿Una foto y un texto son un cambio o dos? Si van en la misma petición y caben en 20 minutos, cuentan como uno. ¿Quién lo hace? Ideark, dentro del cupo. El cliente no entra a editar el código.</p>
+    </main>
+    <script>
+        document.getElementById("cambio").addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var form = ev.currentTarget;
+            var estado = document.getElementById("estado");
+            estado.textContent = "Revisando el alcance…";
+            fetch("/.netlify/functions/mantenimiento", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                    codigo: form.codigo.value,
+                    plan: form.plan.value,
+                    cambio: form.cambio.value
+                })
+            }).then(function (r) { return r.json().then(function (c) { return { ok: r.ok, c: c }; }); })
+              .then(function (res) { estado.textContent = res.c.mensaje || "No se ha podido registrar."; })
+              .catch(function () { estado.textContent = "No se ha podido registrar en este entorno."; });
+        });
+    </script>
+</body>
+</html>

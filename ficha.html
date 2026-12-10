@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha para preparar tu web | Ideark</title>
+    <meta name="description" content="Datos para montar la demostración: negocio, sector, localidad y servicios. Sin publicar teléfono ni correo en el enlace.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="/favicon.ico?v=20260919">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/oferta-50.css">
+</head>
+<body class="o50">
+    <p class="aviso-revision">La ficha de ejemplo es Taller Llevant, un negocio ficticio. <a href="/demos/fichas/ficha-estandar.json">Ver el molde</a>.</p>
+    <header class="o50-top"><a class="o50-logo" href="/">Ideark</a><nav><a href="/business">Demostración corta</a><a href="/demos/taller/">Estilo de taller</a></nav></header>
+    <main class="o50-wrap">
+        <p class="kicker">Fábrica</p>
+        <h1>Lo mínimo para montar la portada.</h1>
+        <p class="lead">Start se prepara en 1–3 horas, Business en 3–5 y Premium en 6–10, cuando la ficha llega completa. Las seis demos públicas siguen como estilo: peluquería, taller, abogados, clínica, escuela y restaurante.</p>
+        <form data-demo="1" name="ideark-business" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias">
+            <input type="hidden" name="form-name" value="ideark-business">
+            <input type="hidden" name="origen" value="/ficha">
+            <p style="position:absolute;left:-9999px"><label>No rellenar <input name="bot-field"></label></p>
+            <label>Negocio <input name="negocio" required maxlength="80" value="Taller Llevant"></label>
+            <label>Sector
+                <select name="sector" required>
+                    <option value="taller">Taller</option>
+                    <option value="peluqueria">Peluquería</option>
+                    <option value="restaurante">Restaurante</option>
+                    <option value="clinica">Clínica</option>
+                    <option value="abogados">Abogados</option>
+                    <option value="guarderia">Escuela infantil</option>
+                    <option value="oficio">Oficio</option>
+                </select>
+            </label>
+            <label>Localidad <input name="localidad" required maxlength="60" value="Sagunto"></label>
+            <label>Servicios <input name="servicios" required value="Mecánica general, Pre-ITV, Neumáticos"></label>
+            <label>Plan de interés
+                <select name="plan">
+                    <option>Start</option><option>Business</option><option>Premium</option><option>Soluciones</option>
+                </select>
+            </label>
+            <label>Tono y lo que no debe salir <textarea name="mensaje">Trato directo. No publicar teléfono ni dirección.</textarea></label>
+            <label>Correo de aviso <input name="email" type="email" required value="prueba@example.com"></label>
+            <label style="display:flex;gap:8px"><input type="checkbox" name="consentimiento" value="aceptada" required style="width:auto"> Uso esta ficha como prueba ficticia y acepto la <a href="/privacidad">privacidad</a>.</label>
+            <button type="submit">Generar demostración de prueba</button>
+            <p class="estado" data-estado role="status"></p>
+        </form>
+    </main>
+    <script src="/js/demo-solicitud.js"></script>
+</body>
+</html>

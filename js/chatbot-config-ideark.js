@@ -22,10 +22,10 @@ window.CHATBOT_OFICIO = {
     },
     zonas: ['Sagunto', 'Valencia', 'Castellón', 'Paterna', 'Torrent', 'Gandia', 'Alzira', 'Xàtiva', 'Cullera', 'Llíria', 'Ontinyent', 'Vila-real', 'Borriana', 'Vinaròs'],
     servicios: [
-        { nombre: 'Una web para mi negocio', precio: 'Ideark Business: 59 €/mes + IVA, alta 0 €, hasta 5 páginas. Lo demás, a presupuesto.', preguntas: [
+        { nombre: 'Una web para mi negocio', precio: 'Start: 59 €/mes, alta 0 €, hasta 4 páginas. Business: alta 199 € y 49 €/mes. Premium: alta 499 € y 69 €/mes. Soluciones, a presupuesto. Sin IVA.', preguntas: [
             { texto: '¿A qué se dedica tu negocio?', botones: ['Oficio / reformas', 'Restaurante / bar', 'Clínica / salud', 'Comercio', 'Otro'] },
             { texto: '¿Tienes web ahora?', botones: ['No', 'Sí, pero anticuada', 'Sí'] },
-            { texto: '¿Qué te encaja?', botones: ['Ideark Business', 'Una ampliación', 'Chatbot o agenda', 'Aún no lo sé'] }
+            { texto: '¿Qué te encaja?', botones: ['Start', 'Business', 'Premium', 'Aún no lo sé'] }
         ]},
         { nombre: 'Aparecer en Google (SEO local)', preguntas: [
             { texto: '¿Tienes ficha de Google Business?', botones: ['Sí', 'No', 'No lo sé'] },

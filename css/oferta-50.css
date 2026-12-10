@@ -1,0 +1,44 @@
+.aviso-revision{background:#101820;color:#d5dde6;font-size:.82rem;line-height:1.45;text-align:center;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.aviso-revision a{color:#7eebf5}
+body.o50{margin:0;background:#080c14;color:#e8edf5;font-family:"DM Sans",sans-serif;line-height:1.55}
+.o50 a{color:#7eebf5}
+.o50-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;background:rgba(8,12,20,.92);z-index:5}
+.o50-top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.o50-top a{color:#c5d0de;text-decoration:none;font-size:.92rem}
+.o50-logo{font-family:Syne,sans-serif;font-weight:800;color:#fff;text-decoration:none;font-size:1.25rem}
+.o50-cta{background:#00e5ff;color:#081018 !important;border-radius:999px;padding:8px 14px;font-weight:700}
+.o50-wrap{max-width:1120px;margin:0 auto;padding:36px 20px 72px}
+.o50 h1{font-family:Syne,sans-serif;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.04em;margin:8px 0 12px}
+.o50 h2{font-family:Syne,sans-serif;font-size:1.55rem;letter-spacing:-.03em;margin:36px 0 10px}
+.o50 .kicker{color:#00e5ff;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.o50 .lead{color:#9aa6b5;max-width:68ch;font-size:1.05rem}
+.o50-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.o50-plan{background:#111927;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.o50-plan.marca{border-color:rgba(0,229,255,.45)}
+.o50-plan h3{font-family:Syne,sans-serif;font-size:1.05rem;margin:0}
+.o50-plan .precio{font-family:"DM Sans",sans-serif;font-size:2rem;letter-spacing:-.04em;margin:0;color:#fff}
+.o50-plan .alta,.o50-plan li{color:#b7c0cc;font-size:.92rem}
+.o50-plan ul{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:7px}
+.o50-plan .pie{margin-top:auto;display:grid;gap:8px}
+.o50-plan a.btn{display:block;text-align:center;text-decoration:none;background:#00e5ff;color:#081018;font-weight:700;border-radius:999px;padding:11px 12px}
+.o50-plan a.sec{background:transparent;color:#e8edf5;border:1px solid rgba(255,255,255,.16)}
+.o50 table{width:100%;border-collapse:collapse;font-size:.92rem}
+.o50 th,.o50 td{border-bottom:1px solid rgba(255,255,255,.08);text-align:left;padding:12px 10px;vertical-align:top}
+.o50 th{color:#9aa6b5;font-weight:600}
+.o50 .tabla{overflow-x:auto;border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.o50 form,.o50 .caja{background:#111927;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;display:grid;gap:12px}
+.o50 label{display:grid;gap:6px;font-size:.92rem}
+.o50 input,.o50 select,.o50 textarea{font:inherit;color:inherit;background:#0c121c;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;width:100%}
+.o50 textarea{min-height:90px}
+.o50 button{font:inherit;font-weight:700;border:0;border-radius:999px;background:#00e5ff;color:#081018;min-height:46px;cursor:pointer}
+.o50 .estado{min-height:1.4em;color:#9aa6b5;margin:0}
+.o50 .dos{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.o50-footer{border-top:1px solid rgba(255,255,255,.08);padding:22px;color:#8a96a8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.o50-footer a{color:#8a96a8}
+.precios-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+.precio-card{transition:border-color .2s ease, transform .2s ease}
+.precio-card:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.4)}
+.precio-num{font-family:"DM Sans",sans-serif !important;font-variant-numeric:tabular-nums}
+@media(max-width:1280px){.o50-plans,.precios-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:720px){.o50-plans,.precios-grid{grid-template-columns:1fr !important}.o50 .dos{grid-template-columns:1fr}.o50-top{flex-wrap:wrap}.o50-top nav{gap:10px}}
+@media(prefers-reduced-motion:reduce){.precio-card{transition:none}}
