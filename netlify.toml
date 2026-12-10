@@ -311,6 +311,12 @@
   force = true
 
 [[redirects]]
+  from = "/comparativa-modelos.html"
+  to = "/comparativa-modelos"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/business.html"
   to = "/business"
   status = 301

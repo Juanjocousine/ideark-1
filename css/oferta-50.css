@@ -10,6 +10,7 @@ body.o50{margin:0;background:#080c14;color:#e8edf5;font-family:"DM Sans",sans-se
 .o50-wrap{max-width:1120px;margin:0 auto;padding:36px 20px 72px}
 .o50 h1{font-family:Syne,sans-serif;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.04em;margin:8px 0 12px}
 .o50 h2{font-family:Syne,sans-serif;font-size:1.55rem;letter-spacing:-.03em;margin:36px 0 10px}
+.o50-plan h2{font-size:1.2rem;margin:0}
 .o50 .kicker{color:#00e5ff;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
 .o50 .lead{color:#9aa6b5;max-width:68ch;font-size:1.05rem}
 .o50-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
@@ -26,6 +27,8 @@ body.o50{margin:0;background:#080c14;color:#e8edf5;font-family:"DM Sans",sans-se
 .o50 th,.o50 td{border-bottom:1px solid rgba(255,255,255,.08);text-align:left;padding:12px 10px;vertical-align:top}
 .o50 th{color:#9aa6b5;font-weight:600}
 .o50 .tabla{overflow-x:auto;border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.o50 ol{display:grid;gap:8px;padding-left:1.2rem}
+.o50 li{line-height:1.45}
 .o50 form,.o50 .caja{background:#111927;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;display:grid;gap:12px}
 .o50 label{display:grid;gap:6px;font-size:.92rem}
 .o50 input,.o50 select,.o50 textarea{font:inherit;color:inherit;background:#0c121c;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;width:100%}

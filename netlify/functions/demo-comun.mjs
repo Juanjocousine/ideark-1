@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const sectores = new Set(["peluqueria", "taller", "restaurante", "clinica", "abogados", "guarderia", "oficio"]);
 
@@ -22,6 +22,7 @@ export function secretoDemo() {
 export function firmarDemo(datos, secreto, ahora = Date.now()) {
   const cuerpo = Buffer.from(JSON.stringify({
     v: 1,
+    id: randomBytes(8).toString("hex"),
     negocio: datos.negocio,
     sector: datos.sector,
     localidad: datos.localidad,
@@ -32,7 +33,7 @@ export function firmarDemo(datos, secreto, ahora = Date.now()) {
   return { token: cuerpo + "." + firma, exp: ahora + 7 * 24 * 60 * 60 * 1000 };
 }
 
-export function abrirDemo(token, secreto, ahora = Date.now()) {
+export function abrirDemo(token, secreto, ahora = Date.now(), revocados) {
   if (!secreto || typeof token !== "string" || token.length > 2500 || !token.includes(".")) {
     return { ok: false, motivo: "token" };
   }
@@ -47,6 +48,7 @@ export function abrirDemo(token, secreto, ahora = Date.now()) {
   try { datos = JSON.parse(Buffer.from(cuerpo, "base64url").toString("utf8")); }
   catch (e) { return { ok: false, motivo: "token" }; }
   if (!datos || typeof datos.exp !== "number" || datos.exp < ahora) return { ok: false, motivo: "caducado" };
+  if (datos.id && revocados && revocados.has(datos.id)) return { ok: false, motivo: "revocado" };
   if (!sectores.has(datos.sector)) return { ok: false, motivo: "sector" };
   return { ok: true, datos };
 }

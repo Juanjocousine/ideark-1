@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Oferta de revisión en feature/ideark-50-lanzamiento. Sin publicar y sin cobro.",
+  "estado": "Misión 03 en feature/ideark-50-mision-03. Sin publicar, sin cobro y sin cambio de precios.",
   "actualizado": "2026-12-10",
   "historial": [
+    {
+      "fecha": "2026-12-10",
+      "hecho": [
+        "Rama feature/ideark-50-mision-03. Los precios del código siguen igual. La alternativa de 69 € y 99 € está solo en una comparativa interna.",
+        "El cupo de mantenimiento se guarda en un archivo local de pruebas. No escribe en Supabase ni en Comercial.",
+        "El cobro de Stripe se simula, con cobro real apagado. Lighthouse en /planes: accesibilidad 100."
+      ],
+      "pendiente": [
+        "Aprobar si se cambian los precios, el IBAN y la base del cupo.",
+        "No fusionar main ni lanzar anuncios."
+      ],
+      "nota": "Control Center no está en el equipo. Central y Comercial no se han modificado."
+    },
     {
       "fecha": "2026-12-10",
       "hecho": [

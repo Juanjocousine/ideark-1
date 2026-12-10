@@ -1,42 +1,65 @@
-export async function handler(event) {
-  const cabeceras = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
-  if (event.httpMethod !== "GET" && event.httpMethod !== "POST") {
-    return { statusCode: 405, headers: cabeceras, body: JSON.stringify({ listo: false }) };
-  }
-  const clave = process.env.STRIPE_SECRET_KEY || "";
-  if (clave && !clave.startsWith("sk_test_")) {
-    return {
-      statusCode: 403,
-      headers: cabeceras,
-      body: JSON.stringify({ listo: false, mensaje: "Esta función rechaza claves que no sean de prueba." })
-    };
-  }
+const libro = new Map();
+const tipos = new Set([
+  "checkout.session.completed",
+  "invoice.paid",
+  "invoice.payment_failed",
+  "customer.subscription.updated",
+  "customer.subscription.deleted"
+]);
+
+function salida(status, body) {
   return {
-    statusCode: clave ? 200 : 501,
-    headers: cabeceras,
-    body: JSON.stringify({
-      listo: Boolean(clave),
-      cobroReal: false,
-      viaTemporal: "transferencia",
-      mensaje: clave
-        ? "Hay una clave de prueba. Esta versión no crea cobros."
-        : "Stripe no está configurado. El alta puede prepararse por transferencia cuando Dirección entregue el IBAN por escrito.",
-      eventosPendientes: [
-        "checkout.session.completed",
-        "invoice.paid",
-        "invoice.payment_failed",
-        "customer.subscription.updated",
-        "customer.subscription.deleted"
-      ],
-      dependencias: [
-        "Aprobación comercial de Start, Business, Premium y Soluciones",
-        "Texto legal de dominio, baja, impago y cesión",
-        "Cuenta Stripe en modo prueba, con productos mensual y anual",
-        "Webhook firmado solo con secreto de prueba",
-        "IBAN para la vía temporal, fuera de la web",
-        "Serie de facturas con la gestoría",
-        "No usar la base de Ideark Comercial hasta nueva orden"
-      ]
-    })
+    statusCode: status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    body: JSON.stringify(body)
   };
 }
+
+function simular(entrada) {
+  if (!entrada || entrada.simular !== true) return null;
+  if (!tipos.has(entrada.tipo)) {
+    return salida(400, { simulado: true, cobroReal: false, mensaje: "Evento de prueba no reconocido." });
+  }
+  const id = String(entrada.id || "");
+  if (!id || id.length > 80) return salida(400, { simulado: true, cobroReal: false, mensaje: "Cada evento simulado necesita un id." });
+  if (libro.has(id)) return salida(200, Object.assign({ duplicado: true }, libro.get(id)));
+  const apunte = {
+    simulado: true,
+    cobroReal: false,
+    id: id,
+    tipo: entrada.tipo,
+    plan: String(entrada.plan || ""),
+    periodo: String(entrada.periodo || ""),
+    importe: Number.isFinite(Number(entrada.importe)) ? Number(entrada.importe) : 0,
+    en: new Date().toISOString()
+  };
+  libro.set(id, apunte);
+  return salida(200, Object.assign({ duplicado: false }, apunte));
+}
+
+export async function handler(event) {
+  const clave = process.env.STRIPE_SECRET_KEY || "";
+  if (clave && !clave.startsWith("sk_test_")) {
+    return salida(403, { listo: false, cobroReal: false, mensaje: "Esta función rechaza claves que no sean de prueba." });
+  }
+  if (event.httpMethod === "POST") {
+    let entrada = null;
+    try { entrada = JSON.parse(event.body || ""); } catch (e) { entrada = null; }
+    const simulacion = simular(entrada);
+    if (simulacion) return simulacion;
+  }
+  if (event.httpMethod !== "GET" && event.httpMethod !== "POST") return salida(405, { listo: false, cobroReal: false });
+  return salida(clave ? 200 : 501, {
+    listo: Boolean(clave),
+    cobroReal: false,
+    simulado: true,
+    simulaciones: libro.size,
+    viaTemporal: "transferencia",
+    mensaje: clave
+      ? "Hay una clave de prueba. Esta versión no crea cobros ni llama a Stripe."
+      : "No hay clave de Stripe. Los eventos se pueden simular y el alta sigue en transferencia.",
+    eventos: Array.from(tipos)
+  });
+}
+
+export { libro };

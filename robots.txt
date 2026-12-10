@@ -7,6 +7,7 @@ Disallow: /demos/privada
 Disallow: /kit-lanzamiento
 Disallow: /condiciones
 Disallow: /contratar
+Disallow: /comparativa-modelos
 
 # Buscadores e IA: bienvenidos
 User-agent: Googlebot

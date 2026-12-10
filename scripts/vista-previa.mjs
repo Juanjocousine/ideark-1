@@ -1,7 +1,9 @@
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
-import { abrirDemo, datosDemo, firmarDemo, htmlDemo, secretoDemo, clasificarCambio, codigoCliente } from "../netlify/functions/demo-comun.mjs";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { dirname, extname, join, normalize } from "node:path";
+import { abrirDemo, datosDemo, firmarDemo, htmlDemo, secretoDemo } from "../netlify/functions/demo-comun.mjs";
+import { almacenVacio, consultar, registrar } from "../netlify/functions/mantenimiento-nucleo.mjs";
+import { handler as pagoPrueba } from "../netlify/functions/pago-prueba.mjs";
 
 process.env.IDEARK_DEMO_DEV = "local";
 const raiz = process.cwd();
@@ -23,6 +25,28 @@ async function cuerpo(req) {
   return Buffer.concat(trozos).toString("utf8");
 }
 
+const rutaAlmacen = join(raiz, "data", "mantenimiento-pruebas.json");
+const rutaRevocadas = join(raiz, "data", "demos-revocadas.json");
+
+async function leerAlmacen() {
+  try { return JSON.parse(await readFile(rutaAlmacen, "utf8")); }
+  catch (e) { return almacenVacio(); }
+}
+
+async function guardarAlmacen(almacen) {
+  await mkdir(dirname(rutaAlmacen), { recursive: true });
+  await writeFile(rutaAlmacen, JSON.stringify(almacen));
+}
+
+async function revocadas() {
+  try {
+    const lista = JSON.parse(await readFile(rutaRevocadas, "utf8"));
+    return new Set(Array.isArray(lista) ? lista : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
 const server = createServer(async function (req, res) {
   const url = new URL(req.url, "http://127.0.0.1");
   try {
@@ -33,19 +57,24 @@ const server = createServer(async function (req, res) {
       return enviar(res, 201, JSON.stringify({ recibido: true, url: "/.netlify/functions/demo-privada?t=" + firmado.token, caduca: new Date(firmado.exp).toISOString() }), "application/json");
     }
     if (url.pathname === "/.netlify/functions/demo-privada" && req.method === "GET") {
-      const abierto = abrirDemo(url.searchParams.get("t") || "", secretoDemo());
+      const abierto = abrirDemo(url.searchParams.get("t") || "", secretoDemo(), Date.now(), await revocadas());
       if (!abierto.ok) return enviar(res, abierto.motivo === "caducado" ? 410 : 401, abierto.motivo === "caducado" ? "Este enlace ha caducado." : "Este enlace no es válido.");
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex, nofollow" });
       return res.end(htmlDemo(abierto.datos));
     }
+    if (url.pathname === "/.netlify/functions/mantenimiento" && req.method === "GET") {
+      const vista = consultar(await leerAlmacen(), url.searchParams.get("codigo") || "");
+      return enviar(res, vista.status, JSON.stringify(Object.assign({ persistencia: "archivo-local" }, vista)), "application/json");
+    }
     if (url.pathname === "/.netlify/functions/mantenimiento" && req.method === "POST") {
-      const entrada = JSON.parse(await cuerpo(req));
-      if (!codigoCliente(entrada.codigo)) return enviar(res, 400, JSON.stringify({ mensaje: "El código tiene la forma IDEARK-0000." }), "application/json");
-      const clase = clasificarCambio(entrada.cambio, entrada.plan);
-      return enviar(res, 202, JSON.stringify({ recibido: true, dentro: clase.dentro, cupoMensual: clase.cupo, mensaje: clase.motivo + " Prueba local, sin guardar datos." }), "application/json");
+      const almacen = await leerAlmacen();
+      const resultado = registrar(almacen, JSON.parse(await cuerpo(req)));
+      if (resultado.ok) await guardarAlmacen(almacen);
+      return enviar(res, resultado.status, JSON.stringify(Object.assign({ persistencia: "archivo-local" }, resultado)), "application/json");
     }
     if (url.pathname === "/.netlify/functions/pago-prueba") {
-      return enviar(res, 501, JSON.stringify({ listo: false, cobroReal: false, mensaje: "Stripe no está configurado. El alta puede prepararse por transferencia cuando Dirección entregue el IBAN por escrito." }), "application/json");
+      const resultado = await pagoPrueba({ httpMethod: req.method, body: req.method === "POST" ? await cuerpo(req) : "" });
+      return enviar(res, resultado.statusCode, resultado.body, "application/json");
     }
     if (req.method === "POST" && url.pathname === "/") return enviar(res, 200, "recibido");
 
@@ -57,7 +86,11 @@ const server = createServer(async function (req, res) {
     let archivo = absoluta;
     try {
       const info = await stat(archivo);
-      if (info.isDirectory()) archivo = join(archivo, "index.html");
+      if (info.isDirectory()) {
+        const indice = join(archivo, "index.html");
+        try { await stat(indice); archivo = indice; }
+        catch (e) { archivo = absoluta + ".html"; }
+      }
     } catch (e) {
       archivo = absoluta.endsWith(".html") ? absoluta : absoluta + ".html";
     }
