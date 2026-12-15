@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidata única en feature/ideark-50-candidata, sobre la portada publicada. Sin publicar y sin cambiar tarifas.",
+  "estado": "Candidata final en feature/ideark-50-candidata, basada en la web publicada. Sin publicar.",
   "actualizado": "2026-12-15",
   "historial": [
+    {
+      "fecha": "2026-12-15",
+      "hecho": [
+        "La copia recuperable de lo publicado es el commit 6e8c039, rama local recuperacion/publicado-6e8c039.",
+        "La analítica ya no se carga antes de aceptar. El asistente decía 49 €/mes en la Web básica y vuelve a 29 €.",
+        "El presupuesto admite tienda, software, CRM, automatización e IA. 52 URLs del sitemap responden."
+      ],
+      "pendiente": [
+        "Confirmar si el teléfono legal 603 018 190 se unifica con el comercial 611 661 557.",
+        "Validar con un profesional la frase de que la web sigue siendo del cliente. No publicar sin autorización."
+      ],
+      "nota": "No se han cambiado las tarifas publicadas ni main."
+    },
     {
       "fecha": "2026-12-15",
       "hecho": [
