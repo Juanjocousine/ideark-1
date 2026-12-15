@@ -1,8 +1,20 @@
 {
   "dominio": "ideark.es",
-  "estado": "Activa. Web básica 199 € + 29 €/mes. Web a medida desde 499 € + 49 €/mes, hasta 20 páginas.",
-  "actualizado": "2026-11-29",
+  "estado": "Candidata única en feature/ideark-50-candidata, sobre la portada publicada. Sin publicar y sin cambiar tarifas.",
+  "actualizado": "2026-12-15",
   "historial": [
+    {
+      "fecha": "2026-12-15",
+      "hecho": [
+        "Rama feature/ideark-50-candidata desde la portada publicada. Caliza, Forja y Norte quedan fuera.",
+        "La portada mantiene el diseño, el posicionamiento y las tarifas de 199 € y 499 €.",
+        "En la cabecera se ven el teléfono, WhatsApp, el presupuesto y los servicios."
+      ],
+      "pendiente": [
+        "Autorización para publicar. No se ha tocado main."
+      ],
+      "nota": "La candidata es la web publicada, no un concepto nuevo."
+    },
     {
       "fecha": "2026-11-29",
       "hecho": [
