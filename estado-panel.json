@@ -6,6 +6,19 @@
     {
       "fecha": "2026-12-15",
       "hecho": [
+        "Las 14 páginas de municipio y las 13 de oficio enlazan las divisiones que ya existen: tienda, software, CRM, automatización e IA.",
+        "No hay páginas nuevas. Las tarifas siguen en 199 € + 29 €/mes y desde 499 € + 49 €/mes.",
+        "La nota interna propuesta/PUBLICAR.md queda fuera de robots y responde 404 cuando se publique."
+      ],
+      "pendiente": [
+        "No hay acceso a Search Console en el repositorio. No se inventan impresiones.",
+        "Confirmar el teléfono legal 603 018 190 frente al comercial 611 661 557. La frase de propiedad de la web sigue pendiente de un profesional."
+      ],
+      "nota": "La captación copia el esquema de Multiservicios: una intención por página y el presupuesto a un clic. Sin tocar ese sitio."
+    },
+    {
+      "fecha": "2026-12-15",
+      "hecho": [
         "La copia recuperable de lo publicado es el commit 6e8c039, rama local recuperacion/publicado-6e8c039.",
         "La analítica ya no se carga antes de aceptar. El asistente decía 49 €/mes en la Web básica y vuelve a 29 €.",
         "El presupuesto admite tienda, software, CRM, automatización e IA. 52 URLs del sitemap responden."

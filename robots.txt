@@ -2,27 +2,38 @@
 User-agent: *
 Allow: /
 Disallow: /gracias
+Disallow: /propuesta/PUBLICAR.md
 
 # Buscadores e IA: bienvenidos
 User-agent: Googlebot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: Bingbot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: GPTBot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: ClaudeBot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: PerplexityBot
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: Google-Extended
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /propuesta/PUBLICAR.md
 
 Sitemap: https://ideark.es/sitemap.xml
