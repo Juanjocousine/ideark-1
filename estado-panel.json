@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidata final en feature/ideark-50-candidata, basada en la web publicada. Sin publicar.",
+  "estado": "Candidata definitiva en feature/ideark-50-candidata, con tarifas aprobadas. Sin publicar.",
   "actualizado": "2026-12-15",
   "historial": [
+    {
+      "fecha": "2026-12-15",
+      "hecho": [
+        "Tarifas aprobadas unificadas: Start 199/39, Business 499/69 y Premium desde 899/99, sin IVA.",
+        "Contratos y ficha económica en interno/, fuera del directorio público dist.",
+        "La medición de WhatsApp, llamadas y formularios sigue exigiendo el consentimiento."
+      ],
+      "pendiente": [
+        "Validación jurídica de los borradores de interno/contratos.",
+        "Autorización para publicar y para activar cobros. El alta Start queda en 29,6 % si se usan las 4 horas."
+      ],
+      "nota": "Punto de recuperación: recuperacion/candidata-0f3270f. No se ha publicado ni se ha tocado main."
+    },
     {
       "fecha": "2026-12-15",
       "hecho": [

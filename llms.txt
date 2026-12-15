@@ -5,7 +5,7 @@
 ## Divisiones
 
 - [Soluciones](https://ideark.es/soluciones): Las seis divisiones, con enlace a cada una. La tarifa de lanzamiento no se repite aquí.
-- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 29 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
+- [Web y ecommerce](https://ideark.es/web-y-ecommerce): Webs, tiendas y reservas. El precio publicado de la Web básica es 199 € + 39 €/mes + IVA. La promoción de lanzamiento está pendiente de definición y no es un descuento.
 - [Automatización](https://ideark.es/automatizacion): WhatsApp, correo, presupuestos y procesos. Sin tarifa publicada.
 - [Inteligencia artificial](https://ideark.es/inteligencia-artificial): Asistentes, agentes y buscadores. Sin producto cerrado ni precio publicado.
 - [Apps y software](https://ideark.es/apps-y-software): Móvil, paneles y software a medida. Sin app de pago publicada.
@@ -16,8 +16,9 @@
 
 - Quién: Juanjo Sánchez, de Sagunto, Técnico Superior en Desarrollo de Aplicaciones Web (DAW) y Multiplataforma (DAM). Hace las webs y atiende a los clientes en persona, sin comerciales. También desarrolla apps y juegos para móvil y automatizaciones (chatbots, citas, avisos por WhatsApp).
 - Dónde: Sagunto (Valencia), junto a Sagunto. Zona principal: Sagunto, Puerto de Sagunto, Camp de Morvedre, Puçol y El Puig. También Valencia, Castellón y el resto de la Comunitat Valenciana a distancia.
-- Web básica: 199 € de alta + 29 €/mes + IVA. 5 páginas, hosting, dominio y cambios pequeños. Lista en unos 14 días. Sin permanencia.
-- Web a medida con SEO local: desde 499 € de alta + 49 €/mes + IVA. Hasta 20 páginas. Cada página de más se cobra aparte.
+- IDEARK Start: 199 € de alta + 39 €/mes, o 390 € al año. Hasta 4 páginas. Precios sin IVA.
+- IDEARK Business: 499 € de alta + 69 €/mes, o 690 € al año. Hasta 7 páginas. Precios sin IVA.
+- IDEARK Premium: desde 899 € de alta + 99 €/mes, o 990 € al año. Hasta 10 páginas. Precios sin IVA.
 - Chatbot, agenda de citas y automatizaciones: presupuesto aparte.
 - Presupuesto cerrado por escrito en 24 horas.
 - Contacto: WhatsApp y teléfono 611 661 557 · info@ideark.es · https://ideark.es/contacto
@@ -32,8 +33,8 @@
 
 ## Planes y precios
 
-- [Web básica 199€ + 29€/mes | 5 páginas con mantenimiento](https://ideark.es/plan-web): Web de 5 páginas por 199 € y 29 €/mes con hosting, dominio .es, SSL y cambios pequeños. Lista en 14 días. Precios + IVA. Sin permanencia. Sagunto y Comunitat Valenciana.
-- [Web a medida y SEO local desde 499 €](https://ideark.es/plan-pro): Web a medida con diseño propio, hasta 20 páginas de oficio y pueblo, y SEO local incluido. Cada página de más se cobra aparte. Desde 499 € + 49 €/mes + IVA. Presupuesto por escrito en 24 h.
+- [IDEARK Start: 199 € + 39 €/mes](https://ideark.es/plan-web): Hasta 4 páginas, un cambio menor de 15 minutos al mes. El año de mantenimiento son 390 €. Precios sin IVA.
+- [Web a medida y SEO local desde 499 €](https://ideark.es/plan-pro): Web a medida con diseño propio, hasta 7 páginas de oficio y pueblo, y SEO local incluido. Cada página de más se cobra aparte. Desde 499 € + 69 €/mes + IVA. Presupuesto por escrito en 24 h.
 - [Chatbot, agenda de citas y automatización para negocios](https://ideark.es/plan-premium): Chatbot que responde 24 h, agenda de citas online, recordatorios automáticos y avisos al WhatsApp para negocios locales. Se presupuesta aparte. Sagunto y Valencia.
 
 ## Sobre Ideark
@@ -44,22 +45,22 @@
 
 ## Zona principal
 
-- [Diseño web en Sagunto | Desde 199 €](https://ideark.es/diseno-web-sagunto): Diseño web en Sagunto y el Camp de Morvedre. 199 € de alta y 29 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web en Sagunto | Desde 199 €](https://ideark.es/diseno-web-sagunto): Diseño web en Sagunto y el Camp de Morvedre. 199 € de alta y 39 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
 - [Diseño web y SEO local en Paterna | Desde 199€](https://ideark.es/diseno-web-paterna): Diseño web en Paterna, La Canyada y Fuente del Jarro. Desde 199€, lista en 14 días. WhatsApp y presupuesto por escrito.
-- [Diseño web en Llíria y Liria | Desde 199 €](https://ideark.es/diseno-web-lliria): Diseño web en Llíria y el Camp de Túria. 199 € de alta y 29 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web en Llíria y Liria | Desde 199 €](https://ideark.es/diseno-web-lliria): Diseño web en Llíria y el Camp de Túria. 199 € de alta y 39 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
 - [Diseño web y SEO local en Valencia | Desde 199€](https://ideark.es/diseno-web-valencia): Diseño web en Valencia por barrios: Ruzafa, Benimaclet, Cabanyal. Desde 199€, lista en 14 días. WhatsApp y presupuesto en 24 h.
 
 ## Otras ciudades
 
 - [Diseño web y SEO local en Alzira | Desde 199€](https://ideark.es/diseno-web-alzira): Diseño web en Alzira, capital de la Ribera. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web en Borriana y Burriana | Desde 199 €](https://ideark.es/diseno-web-borriana): Diseño web en Borriana y Burriana. 199 € de alta y 29 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Precio de diseño web en Castellón | Desde 199 €](https://ideark.es/diseno-web-castellon): Precio de una web en Castellón de la Plana: 199 € de alta y 29 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web en Borriana y Burriana | Desde 199 €](https://ideark.es/diseno-web-borriana): Diseño web en Borriana y Burriana. 199 € de alta y 39 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Precio de diseño web en Castellón | Desde 199 €](https://ideark.es/diseno-web-castellon): Precio de una web en Castellón de la Plana: 199 € de alta y 39 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
 - [Diseño web y SEO local en Cullera | Desde 199€](https://ideark.es/diseno-web-cullera): Diseño web en Cullera: playa, faro y vecino. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
 - [Diseño web y SEO local en Gandia | Desde 199€](https://ideark.es/diseno-web-gandia): Diseño web en Gandia: centro, Grau y playa. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
-- [Diseño web en Ontinyent | Desde 199 €](https://ideark.es/diseno-web-ontinyent): Diseño web en Ontinyent y la Vall d'Albaida. 199 € de alta y 29 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
+- [Diseño web en Ontinyent | Desde 199 €](https://ideark.es/diseno-web-ontinyent): Diseño web en Ontinyent y la Vall d'Albaida. 199 € de alta y 39 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
 - [Diseño web y SEO local en Torrent | Desde 199€](https://ideark.es/diseno-web-torrent): Diseño web en Torrent, segunda ciudad de Valencia. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto en 24 h.
-- [Diseño web en Vila-real y Villarreal | Desde 199 €](https://ideark.es/diseno-web-vila-real): Diseño web en Vila-real y Villarreal. 199 € de alta y 29 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
-- [SEO local en Vinaròs | Desde 199 €](https://ideark.es/diseno-web-vinaros): SEO local y diseño web en Vinaròs, Benicarló y el Maestrat. Desde 199 € y 29 €/mes. Más IVA. Sin prometer el primer puesto. WhatsApp 611 661 557.
+- [Diseño web en Vila-real y Villarreal | Desde 199 €](https://ideark.es/diseno-web-vila-real): Diseño web en Vila-real y Villarreal. 199 € de alta y 39 €/mes, o desde 499 €. Más IVA. WhatsApp 611 661 557. Presupuesto por escrito.
+- [SEO local en Vinaròs | Desde 199 €](https://ideark.es/diseno-web-vinaros): SEO local y diseño web en Vinaròs, Benicarló y el Maestrat. Desde 199 € y 39 €/mes. Más IVA. Sin prometer el primer puesto. WhatsApp 611 661 557.
 - [Diseño web y SEO local en Xàtiva | Desde 199€](https://ideark.es/diseno-web-xativa): Diseño web en Xàtiva y Játiva, La Costera. Desde 199€, lista en 14 días. WhatsApp 611 661 557. Presupuesto por escrito.
 
 ## Webs por sector

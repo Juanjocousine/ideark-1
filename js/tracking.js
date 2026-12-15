@@ -2,13 +2,21 @@
   var cfg = window.IDEARK_CONFIG || {};
   var params = new URLSearchParams(location.search);
   var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"];
-  var stored = {};
-  try { stored = JSON.parse(sessionStorage.getItem("id_utm") || "{}"); } catch (e) { stored = {}; }
-  utmKeys.forEach(function (k) {
-    var v = params.get(k);
-    if (v) stored[k] = v;
-  });
-  sessionStorage.setItem("id_utm", JSON.stringify(stored));
+  function leerUtm() {
+    var stored = {};
+    if (consentido()) {
+      try { stored = JSON.parse(sessionStorage.getItem("id_utm") || "{}"); } catch (e) { stored = {}; }
+    }
+    utmKeys.forEach(function (k) {
+      var v = params.get(k);
+      if (v) stored[k] = v;
+    });
+    if (consentido()) {
+      try { sessionStorage.setItem("id_utm", JSON.stringify(stored)); } catch (e) {}
+    }
+    return stored;
+  }
+  var stored = leerUtm();
 
   function consentido() {
     try { return localStorage.getItem("id_consent") === "1"; }
@@ -56,6 +64,7 @@
     if (!input.value) input.value = valor;
   }
 
+  var abierto = Date.now();
   document.querySelectorAll("form[name='contacto-ideark']").forEach(function (form) {
     Object.keys(stored).forEach(function (k) {
       if (form.querySelector('[name="' + k + '"]')) return;
@@ -93,7 +102,10 @@
       var nombre = (form.nombre && form.nombre.value) || "";
       var email = (form.email && form.email.value) || "";
       var trampa = form.querySelector('[name="bot-field"]');
-      var prueba = /prueba/i.test(nombre) || /@example\./i.test(email) || !!(trampa && trampa.value);
+      var privacidad = form.querySelector('[name="privacidad"]');
+      var aceptada = !privacidad || privacidad.checked;
+      var rapido = Date.now() - abierto < 2000;
+      var prueba = !aceptada || rapido || /prueba/i.test(nombre) || /@example\./i.test(email) || !!(trampa && trampa.value);
       try { sessionStorage.setItem("ideark_envio", JSON.stringify({ t: Date.now(), prueba: prueba })); }
       catch (e) {}
     });
@@ -105,7 +117,7 @@
     var tipo = "";
     if (a.href.indexOf("wa.me") !== -1 || a.href.indexOf("whatsapp") !== -1) tipo = "click_whatsapp";
     else if (a.href.indexOf("tel:") === 0) tipo = "click_llamar";
-    if (!tipo || reciente(tipo + "|" + a.href)) return;
+    if (!tipo || !consentido() || reciente(tipo + "|" + a.href)) return;
     fire(tipo, { method: tipo === "click_whatsapp" ? "whatsapp" : "phone", page: location.pathname });
   });
 

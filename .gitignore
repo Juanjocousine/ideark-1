@@ -6,5 +6,6 @@ __pycache__/
 *.pyc
 logo-source.jpg
 data/
+dist/
 PROMPT-CURSOR.md
 PROMPT-IA.md

@@ -16,7 +16,7 @@ No uses el puerto 5190 si Ideark Comercial está arrancado ahí.
 
 ## Qué está comprobado
 
-- Las cinco páginas se leen en el móvil: portada, servicios, sectores, demostraciones y contacto.
+- Las hasta 4 páginas se leen en el móvil: portada, servicios, sectores, demostraciones y contacto.
 - El modo claro y el oscuro se guardan en este navegador.
 - WhatsApp abre `https://wa.me/34611661557` con el texto del botón. El número es el de la web actual, 611 661 557.
 - El teléfono `tel:+34611661557` y el correo `mailto:info@ideark.es` están en la página de contacto.
@@ -26,7 +26,7 @@ No uses el puerto 5190 si Ideark Comercial está arrancado ahí.
 
 ## Precios
 
-No hay tarifas nuevas. La Web básica sigue en 199 € + 29 €/mes + IVA. La web a medida, desde 499 € + 49 €/mes + IVA. El resto, presupuesto por escrito. Las fichas son `/plan-web`, `/plan-pro` y `/plan-premium`.
+No hay tarifas nuevas. La Web básica sigue en 199 € + 39 €/mes + IVA. La web a medida, desde 499 € + 69 €/mes + IVA. El resto, presupuesto por escrito. Las fichas son `/plan-web`, `/plan-pro` y `/plan-premium`.
 
 ## SEO
 
