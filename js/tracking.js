@@ -10,7 +10,23 @@
   });
   sessionStorage.setItem("id_utm", JSON.stringify(stored));
 
+  function consentido() {
+    try { return localStorage.getItem("id_consent") === "1"; }
+    catch (e) { return false; }
+  }
+
+  function reciente(clave) {
+    var ahora = Date.now();
+    var anterior = sessionStorage.getItem("ideark_clk_k") || "";
+    var cuando = Number(sessionStorage.getItem("ideark_clk") || 0);
+    if (anterior === clave && ahora - cuando < 4000) return true;
+    sessionStorage.setItem("ideark_clk_k", clave);
+    sessionStorage.setItem("ideark_clk", String(ahora));
+    return false;
+  }
+
   function fire(name, data) {
+    if (!consentido()) return;
     var payload = data || {};
     if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, payload));
     if (typeof window.gtag === "function") {
@@ -73,19 +89,35 @@
     var mensaje = form.querySelector('[name="mensaje"]');
     if (oficio && mensaje && !mensaje.value) mensaje.value = "Oficio: " + oficio;
     campoOculto(form, "oficio", oficio);
+    form.addEventListener("submit", function () {
+      var nombre = (form.nombre && form.nombre.value) || "";
+      var email = (form.email && form.email.value) || "";
+      var trampa = form.querySelector('[name="bot-field"]');
+      var prueba = /prueba/i.test(nombre) || /@example\./i.test(email) || !!(trampa && trampa.value);
+      try { sessionStorage.setItem("ideark_envio", JSON.stringify({ t: Date.now(), prueba: prueba })); }
+      catch (e) {}
+    });
   });
 
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest("a");
     if (!a || !a.href) return;
-    if (a.href.indexOf("wa.me") !== -1 || a.href.indexOf("whatsapp") !== -1) {
-      fire("click_whatsapp", { method: "whatsapp", page: location.pathname });
-    } else if (a.href.indexOf("tel:") === 0) {
-      fire("click_llamar", { method: "phone", page: location.pathname });
-    }
+    var tipo = "";
+    if (a.href.indexOf("wa.me") !== -1 || a.href.indexOf("whatsapp") !== -1) tipo = "click_whatsapp";
+    else if (a.href.indexOf("tel:") === 0) tipo = "click_llamar";
+    if (!tipo || reciente(tipo + "|" + a.href)) return;
+    fire(tipo, { method: tipo === "click_whatsapp" ? "whatsapp" : "phone", page: location.pathname });
   });
 
   if (location.pathname.replace(/\/$/, "") === "/gracias") {
-    fire("generate_lead", { method: "form_thanks" });
+    var crudo = "";
+    try { crudo = sessionStorage.getItem("ideark_envio") || ""; sessionStorage.removeItem("ideark_envio"); }
+    catch (e) { crudo = ""; }
+    if (!crudo) return;
+    var envio = {};
+    try { envio = JSON.parse(crudo); } catch (e) { return; }
+    if (!envio.t || Date.now() - envio.t > 30 * 60 * 1000) return;
+    if (envio.prueba) fire("generate_lead_prueba", { method: "form_thanks", prueba: true });
+    else fire("generate_lead", { method: "form_thanks", prueba: false });
   }
 })();

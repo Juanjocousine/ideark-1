@@ -6,6 +6,20 @@
     {
       "fecha": "2026-12-15",
       "hecho": [
+        "Teléfono oficial unificado en 611 661 557, también en aviso legal y privacidad.",
+        "Castellón, Vinaròs, Sagunto, Llíria, Borriana, Ontinyent y Vila-real piden presupuesto con la tarifa vigente.",
+        "WhatsApp, llamadas y formularios se miden solo tras aceptar cookies. Las pruebas no cuentan como solicitud real.",
+        "La Web básica cubre un cambio menor al mes y la Web a medida dos. La propuesta de contrato está en propuesta/condiciones.md y no se publica."
+      ],
+      "pendiente": [
+        "Aprobar la propuesta de condiciones y los suelos de tienda, software y CRM antes de cambiar tarifas.",
+        "Publicar solo cuando Dirección lo autorice. No hay cobros activos."
+      ],
+      "nota": "El informe de Search Console no está en el repositorio. Se han usado las prioridades de municipio que Dirección ya fijó."
+    },
+    {
+      "fecha": "2026-12-15",
+      "hecho": [
         "Las 14 páginas de municipio y las 13 de oficio enlazan las divisiones que ya existen: tienda, software, CRM, automatización e IA.",
         "No hay páginas nuevas. Las tarifas siguen en 199 € + 29 €/mes y desde 499 € + 49 €/mes.",
         "La nota interna propuesta/PUBLICAR.md queda fuera de robots y responde 404 cuando se publique."
