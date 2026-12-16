@@ -20,7 +20,7 @@ Webs: 50 % al aceptar el presupuesto y 50 % antes de publicar. El mantenimiento 
 
 Proyectos complejos (tienda, CRM, software, automatización empresarial): 40 % al contratar, 30 % en el hito intermedio escrito y 30 % antes de la entrega o la publicación.
 
-Medios previstos, todavía no activados: transferencia, Stripe, domiciliación SEPA y pago anual anticipado. No se cobra nada por estos medios hasta una autorización posterior.
+Dirección aprobó el 16/12/2026 cobrar por transferencia y factura de la gestoría. Stripe y la domiciliación SEPA siguen sin activar. Este borrador no se usa hasta la validación profesional.
 
 ## Impago
 

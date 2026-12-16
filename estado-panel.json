@@ -1,8 +1,20 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidata comercial en feature/ideark-50-salida. Sin publicar y sin cambiar tarifas.",
+  "estado": "Vista previa online lista. Producción sin publicar.",
   "actualizado": "2026-12-16",
   "historial": [
+    {
+      "fecha": "2026-12-16",
+      "hecho": [
+        "Dirección aprobó el 50/50 por transferencia y gestoría, el mantenimiento desde la activación y pasar a Business lo que no quepa en Start.",
+        "La revisión online está en ideark-50-salida--ideark-business-preview.netlify.app, con noindex. ideark.es no se ha tocado."
+      ],
+      "pendiente": [
+        "Autorización final para fusionar feature/ideark-50-salida en main.",
+        "Los contratos siguen sin validación profesional y no se entregan."
+      ],
+      "nota": "deacdb8 se conserva. Sin Stripe y sin Autopilot."
+    },
     {
       "fecha": "2026-12-16",
       "hecho": [

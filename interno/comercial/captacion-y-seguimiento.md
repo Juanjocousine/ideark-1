@@ -16,7 +16,7 @@ Día 0: presupuesto por escrito con el plan, las horas tope, el 50 % y el 50 %, 
 Día 2: un solo recordatorio si no ha contestado.
 Día 7: se archiva. No se insiste.
 
-Cuando paga el anticipo simulado en el panel (hasta que haya autorización de cobro real, el pago se anota a mano como pendiente), empieza la lista de materiales.
+Cuando la gestoría confirma la transferencia del 50 %, empieza la lista de materiales. El pago se anota en el panel. No hay cobro con tarjeta.
 
 ## Fidelización
 

@@ -2,7 +2,7 @@
 
 No son previsiones. Las tarifas siguen las aprobadas. El coste interno sigue en 35 €/hora, pendiente de validar. La reserva fiscal del 25 % del margen no es una cuota de Hacienda.
 
-El margen corto de Start se resuelve así, sin bajar ni subir el precio: no se acepta un Start que no quepa en 4 horas. La plantilla de cuatro páginas es el procedimiento. Si se pasa, se presupuesta antes de contratar.
+El margen corto de Start se resuelve así, sin bajar ni subir el precio: no se acepta un Start que no quepa en 4 horas. Dirección lo confirmó el 16/12/2026: lo que exceda se presupuesta aparte o pasa a Business antes de contratar.
 
 ## Minutos de mantenimiento al mes
 

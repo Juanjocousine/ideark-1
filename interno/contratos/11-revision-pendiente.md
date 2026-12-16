@@ -7,7 +7,7 @@ Los textos de esta carpeta siguen pendientes de un profesional. No están valida
 - El desistimiento de 14 días del consumidor está descrito, no comprobado con el caso de una web personalizada.
 - El tope de responsabilidad entre profesionales está propuesto y puede ser nulo si un abogado lo ve abusivo.
 - Los intereses de demora entre empresas están nombrados y no están redactados como cláusula cerrada.
-- No hay mandato SEPA ni ficha de Stripe. No se activan.
+- No hay mandato SEPA ni ficha de Stripe. No se activan. La transferencia con factura de la gestoría sí está aprobada como forma de cobro, y este texto sigue sin poder entregarse.
 - Falta el número de serie de factura y el texto del IVA en el modelo de factura. Se anota a mano hasta que lo diga el asesor.
 - Google Fonts y el icono de Font Awesome cargan desde fuera. Hay que decidir si se mencionan en privacidad como terceros.
 - El panel y los contratos no están en el directorio público. Hay que volver a comprobarlo cada vez que se genere `dist`.
