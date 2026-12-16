@@ -1,0 +1,50 @@
+{
+  "id": "encargo-moll",
+  "nombre": "Bar El Moll",
+  "sector": "restaurante",
+  "plan": "IDEARK Business",
+  "demo": true,
+  "colores": {
+    "ac": "#d86a32"
+  },
+  "municipios": [
+    "Vinaròs",
+    "Benicarló"
+  ],
+  "servicios": [
+    {
+      "nombre": "Menú del día",
+      "detalle": "De lunes a viernes. Cambia por la mañana y no incluye bebida.",
+      "precio": "13,50 €"
+    },
+    {
+      "nombre": "Arroz",
+      "detalle": "Para comer en el local, encargado el día antes. No hay domicilio.",
+      "precio": "desde 18 €"
+    },
+    {
+      "nombre": "Tapas de noche",
+      "detalle": "Raciones hasta la hora de cocina publicada.",
+      "precio": "desde 6 €"
+    },
+    {
+      "nombre": "Grupo",
+      "detalle": "Más de ocho personas se avisa con un día. La mesa lleva un nombre.",
+      "precio": "a consultar"
+    }
+  ],
+  "contacto": {
+    "telefono": "600200003",
+    "email": "moll@example.com",
+    "direccion": "Plaza Ejemplo 1, Vinaròs"
+  },
+  "legal": {
+    "titular": "Bar El Moll",
+    "nif": "X00020003",
+    "direccion": "Plaza Ejemplo 1, Vinaròs"
+  },
+  "seo": {
+    "titulo": "Bar El Moll · Restaurante en Vinaròs",
+    "descripcion": "Bar El Moll es un negocio ficticio. Menú, arroz y tapas en Vinaròs."
+  }
+}

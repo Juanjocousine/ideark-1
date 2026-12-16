@@ -1,0 +1,50 @@
+{
+  "id": "encargo-nord",
+  "nombre": "Consulta Nord",
+  "sector": "clinica",
+  "plan": "IDEARK Business",
+  "demo": true,
+  "colores": {
+    "ac": "#1a6f80"
+  },
+  "municipios": [
+    "Ontinyent",
+    "Albaida"
+  ],
+  "servicios": [
+    {
+      "nombre": "Primera visita",
+      "detalle": "Se escucha el motivo y se dice si el caso entra. No se diagnostica por mensaje.",
+      "precio": "desde 45 €"
+    },
+    {
+      "nombre": "Revisión",
+      "detalle": "Control de un tratamiento ya empezado.",
+      "precio": "desde 32 €"
+    },
+    {
+      "nombre": "Higiene",
+      "detalle": "Cita con hora. El precio sanitario lo confirma la consulta.",
+      "precio": "desde 48 €"
+    },
+    {
+      "nombre": "Hueco de dolor",
+      "detalle": "El mismo día si la agenda lo permite. No es una guardia.",
+      "precio": "a consultar"
+    }
+  ],
+  "contacto": {
+    "telefono": "600200005",
+    "email": "nord@example.com",
+    "direccion": "Calle Ejemplo 3, Ontinyent"
+  },
+  "legal": {
+    "titular": "Consulta Nord",
+    "nif": "X00020005",
+    "direccion": "Calle Ejemplo 3, Ontinyent"
+  },
+  "seo": {
+    "titulo": "Consulta Nord · Visitas en Ontinyent",
+    "descripcion": "Consulta Nord es un negocio ficticio. Primera visita y revisión en Ontinyent. No se envían datos de salud."
+  }
+}

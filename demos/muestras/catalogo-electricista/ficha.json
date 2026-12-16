@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Sagunto",
+    "Canet d'en Berenguer"
+  ],
+  "contacto": {
+    "telefono": "60010007",
+    "email": "prueba07@example.com",
+    "direccion": "Calle Ejemplo 7, Sagunto"
+  },
+  "legal": {
+    "titular": "Eléctrica Fosca",
+    "nif": "X000000007",
+    "direccion": "Calle Ejemplo 7"
+  },
+  "seo": {
+    "titulo": "Eléctrica Fosca · Electricistas",
+    "descripcion": "Eléctrica Fosca es un negocio ficticio de Electricistas."
+  },
+  "id": "catalogo-electricista",
+  "nombre": "Eléctrica Fosca",
+  "sector": "electricista",
+  "plan": "IDEARK Start"
+}

@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Canet d'en Berenguer",
+    "Faura"
+  ],
+  "contacto": {
+    "telefono": "60010002",
+    "email": "prueba02@example.com",
+    "direccion": "Calle Ejemplo 2, Canet d'en Berenguer"
+  },
+  "legal": {
+    "titular": "Estudio Nácar",
+    "nif": "X000000002",
+    "direccion": "Calle Ejemplo 2"
+  },
+  "seo": {
+    "titulo": "Estudio Nácar · Peluquerías y estética",
+    "descripcion": "Estudio Nácar es un negocio ficticio de Peluquerías y estética."
+  },
+  "id": "catalogo-peluqueria",
+  "nombre": "Estudio Nácar",
+  "sector": "peluqueria",
+  "plan": "IDEARK Start"
+}

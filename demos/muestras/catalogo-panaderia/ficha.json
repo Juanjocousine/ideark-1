@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Canet d'en Berenguer",
+    "Faura"
+  ],
+  "contacto": {
+    "telefono": "60010014",
+    "email": "prueba14@example.com",
+    "direccion": "Calle Ejemplo 14, Canet d'en Berenguer"
+  },
+  "legal": {
+    "titular": "Forn de la Plaça",
+    "nif": "X000000014",
+    "direccion": "Calle Ejemplo 14"
+  },
+  "seo": {
+    "titulo": "Forn de la Plaça · Panaderías",
+    "descripcion": "Forn de la Plaça es un negocio ficticio de Panaderías."
+  },
+  "id": "catalogo-panaderia",
+  "nombre": "Forn de la Plaça",
+  "sector": "panaderia",
+  "plan": "IDEARK Premium"
+}

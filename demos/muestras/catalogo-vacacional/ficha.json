@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Gilet",
+    "Petrés"
+  ],
+  "contacto": {
+    "telefono": "60010011",
+    "email": "prueba11@example.com",
+    "direccion": "Calle Ejemplo 11, Gilet"
+  },
+  "legal": {
+    "titular": "Casa Vora Mar",
+    "nif": "X000000011",
+    "direccion": "Calle Ejemplo 11"
+  },
+  "seo": {
+    "titulo": "Casa Vora Mar · Alquiler vacacional",
+    "descripcion": "Casa Vora Mar es un negocio ficticio de Alquiler vacacional."
+  },
+  "id": "catalogo-vacacional",
+  "nombre": "Casa Vora Mar",
+  "sector": "vacacional",
+  "plan": "IDEARK Business"
+}

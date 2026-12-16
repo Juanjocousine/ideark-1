@@ -1,0 +1,50 @@
+{
+  "id": "encargo-roda",
+  "nombre": "Taller Roda",
+  "sector": "taller",
+  "plan": "IDEARK Start",
+  "demo": true,
+  "colores": {
+    "ac": "#e2b340"
+  },
+  "municipios": [
+    "Sagunto",
+    "Puerto de Sagunto"
+  ],
+  "servicios": [
+    {
+      "nombre": "Revisión de gasolina y diésel",
+      "detalle": "Aceite, filtros y los puntos del libro. Se enseña la pieza usada.",
+      "precio": "desde 95 €"
+    },
+    {
+      "nombre": "Frenos",
+      "detalle": "Pastillas y discos con el precio escrito antes de desmontar.",
+      "precio": "a consultar"
+    },
+    {
+      "nombre": "Pre-ITV",
+      "detalle": "Luces, frenos y humos. No se promete el apto de la estación.",
+      "precio": "desde 49 €"
+    },
+    {
+      "nombre": "Diagnosis",
+      "detalle": "Lectura del testigo y explicación en claro. El aviso no es la reparación.",
+      "precio": "desde 39 €"
+    }
+  ],
+  "contacto": {
+    "telefono": "600200001",
+    "email": "roda@example.com",
+    "direccion": "Calle Ejemplo 12, Sagunto"
+  },
+  "legal": {
+    "titular": "Taller Roda",
+    "nif": "X00020001",
+    "direccion": "Calle Ejemplo 12, Sagunto"
+  },
+  "seo": {
+    "titulo": "Taller Roda · Mecánica en Sagunto",
+    "descripcion": "Taller Roda es un negocio ficticio. Revisión, frenos y pre-ITV en Sagunto, con precio antes de empezar."
+  }
+}

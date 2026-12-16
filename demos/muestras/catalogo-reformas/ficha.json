@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Puerto de Sagunto",
+    "Gilet"
+  ],
+  "contacto": {
+    "telefono": "60010004",
+    "email": "prueba04@example.com",
+    "direccion": "Calle Ejemplo 4, Puerto de Sagunto"
+  },
+  "legal": {
+    "titular": "Reformas Nord",
+    "nif": "X000000004",
+    "direccion": "Calle Ejemplo 4"
+  },
+  "seo": {
+    "titulo": "Reformas Nord · Instalaciones y reformas",
+    "descripcion": "Reformas Nord es un negocio ficticio de Instalaciones y reformas."
+  },
+  "id": "catalogo-reformas",
+  "nombre": "Reformas Nord",
+  "sector": "reformas",
+  "plan": "IDEARK Start"
+}

@@ -1,0 +1,50 @@
+{
+  "medido": true,
+  "inicio": "2026-12-16T22:32:47.831Z",
+  "finGeneracion": "2026-12-16T22:32:47.930Z",
+  "msGeneracionTotal": 99,
+  "finRevision": "2026-12-16T22:34:30.000Z",
+  "nota": "Los 99 ms son el reloj de escribir los cinco archivos, medido. La ficha de cada encargo se escribió a mano, con servicios y pueblos distintos. Taller Roda se abrió en el navegador; las otras cuatro se comprobaron por su texto propio. Ese recorrido de revisión cabe en minutos. No sustituye las fotos del cliente ni las dos rondas: eso sigue dentro del tope de horas del plan.",
+  "encargos": [
+    {
+      "id": "encargo-roda",
+      "nombre": "Taller Roda",
+      "plan": "IDEARK Start",
+      "sector": "taller",
+      "msGeneracion": 7,
+      "errores": []
+    },
+    {
+      "id": "encargo-brisa",
+      "nombre": "Salón Brisa",
+      "plan": "IDEARK Start",
+      "sector": "peluqueria",
+      "msGeneracion": 5,
+      "errores": []
+    },
+    {
+      "id": "encargo-moll",
+      "nombre": "Bar El Moll",
+      "plan": "IDEARK Business",
+      "sector": "restaurante",
+      "msGeneracion": 7,
+      "errores": []
+    },
+    {
+      "id": "encargo-ull",
+      "nombre": "Reformas Ull",
+      "plan": "IDEARK Start",
+      "sector": "reformas",
+      "msGeneracion": 5,
+      "errores": []
+    },
+    {
+      "id": "encargo-nord",
+      "nombre": "Consulta Nord",
+      "plan": "IDEARK Business",
+      "sector": "clinica",
+      "msGeneracion": 6,
+      "errores": []
+    }
+  ]
+}

@@ -19,3 +19,7 @@ Hay tres vías oficiales, y ninguna está activada aquí:
 Un móvil, el día que se autorice, no debería saltarse esos permisos. Dejaría una misión en esta bandeja o llamaría a la API con una clave que no está en este repositorio. Esta preparación no abre esa puerta.
 
 El control de esta sesión sigue igual: si una herramienta pide aprobación, se para. No se desactiva.
+
+## No condiciona la venta
+
+Los primeros clientes se captan, se presupuestan y se facturan por la gestoría sin esta bandeja. El móvil y Autopilot se conectan el día que haya autorización. Hasta entonces no hay que esperarlos para vender.

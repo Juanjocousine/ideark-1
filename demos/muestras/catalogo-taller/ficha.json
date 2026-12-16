@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Sagunto",
+    "Canet d'en Berenguer"
+  ],
+  "contacto": {
+    "telefono": "60010001",
+    "email": "prueba01@example.com",
+    "direccion": "Calle Ejemplo 1, Sagunto"
+  },
+  "legal": {
+    "titular": "Taller Llevant",
+    "nif": "X000000001",
+    "direccion": "Calle Ejemplo 1"
+  },
+  "seo": {
+    "titulo": "Taller Llevant · Talleres mecánicos",
+    "descripcion": "Taller Llevant es un negocio ficticio de Talleres mecánicos."
+  },
+  "id": "catalogo-taller",
+  "nombre": "Taller Llevant",
+  "sector": "taller",
+  "plan": "IDEARK Start"
+}

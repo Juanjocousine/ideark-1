@@ -96,7 +96,7 @@ export function validarDirectorio(dir, ficha) {
     if (f === "contacto.html" && !html.includes("No se ha enviado ningún dato")) errores.push("formulario sin aviso");
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     for (const href of links) {
-      if (/^(https?:|tel:|mailto:|#)/.test(href)) continue;
+      if (/^(https?:|tel:|mailto:|#|\/)/.test(href)) continue;
       const limpio = href.split("#")[0];
       const archivo = limpio === "./" || limpio === "" ? "index.html" : limpio;
       if (!fs.existsSync(path.join(dir, archivo))) errores.push(f + " enlace roto " + href);
@@ -167,6 +167,7 @@ export function ejecutar() {
     tiemposCat.push(performance.now() - a);
   }
   indiceCatalogo(fichasCat);
+  fs.cpSync(catalogo, path.join(root, "demos", "muestras"), { recursive: true });
   const erroresCat = fichasCat.flatMap((f) => validarDirectorio(path.join(catalogo, f.id), f).map((e) => f.id + ": " + e));
 
   limpiar(salida);

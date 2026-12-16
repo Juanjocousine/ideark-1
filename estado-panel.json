@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Fábrica local en feature/ideark-50-fabrica. Sin publicar y sin cambiar tarifas.",
+  "estado": "Candidata comercial en feature/ideark-50-salida. Sin publicar y sin cambiar tarifas.",
   "actualizado": "2026-12-16",
   "historial": [
+    {
+      "fecha": "2026-12-16",
+      "hecho": [
+        "Las 15 demos quedan enlazadas desde la portada, en /demos/muestras/, y se revisaron en el navegador.",
+        "Cinco encargos ficticios salen de una ficha propia. Generarlos midió 99 ms. La revisión visual no sustituye las horas del plan.",
+        "Se quitó la reserva de 50 € y la frase «la web es tuya» donde contradecían el pago 50/50 y la titularidad aprobada."
+      ],
+      "pendiente": [
+        "Autorización para publicar, para cobrar por transferencia a través de la gestoría y para la revisión jurídica.",
+        "Autopilot y el móvil no hacen falta para vender."
+      ],
+      "nota": "6754f00, 04e8cc3 y b7d9159 siguen intactos. Sin push."
+    },
     {
       "fecha": "2026-12-16",
       "hecho": [

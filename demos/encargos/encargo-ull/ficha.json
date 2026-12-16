@@ -1,0 +1,50 @@
+{
+  "id": "encargo-ull",
+  "nombre": "Reformas Ull",
+  "sector": "reformas",
+  "plan": "IDEARK Start",
+  "demo": true,
+  "colores": {
+    "ac": "#d4923c"
+  },
+  "municipios": [
+    "Llíria",
+    "Benaguasil"
+  ],
+  "servicios": [
+    {
+      "nombre": "Baño",
+      "detalle": "Plato, sanitarios y alicatado de la zona mojada. Se visita antes de cerrar precio.",
+      "precio": "desde 1.900 €"
+    },
+    {
+      "nombre": "Cocina",
+      "detalle": "Muebles y tomas. El electrodoméstico lo trae quien encarga, si no se pacta.",
+      "precio": "a consultar"
+    },
+    {
+      "nombre": "Avería",
+      "detalle": "Fuga o enchufe. Se dice la hora y si hay desplazamiento.",
+      "precio": "salida 40 €"
+    },
+    {
+      "nombre": "Solado",
+      "detalle": "Una estancia pequeña. Una obra de vivienda completa no entra en este plan.",
+      "precio": "a consultar"
+    }
+  ],
+  "contacto": {
+    "telefono": "600200004",
+    "email": "ull@example.com",
+    "direccion": "Avenida Ejemplo 8, Llíria"
+  },
+  "legal": {
+    "titular": "Reformas Ull",
+    "nif": "X00020004",
+    "direccion": "Avenida Ejemplo 8, Llíria"
+  },
+  "seo": {
+    "titulo": "Reformas Ull · Baños y averías en Llíria",
+    "descripcion": "Reformas Ull es un negocio ficticio. Baño, cocina y avería en Llíria, con visita antes del precio."
+  }
+}

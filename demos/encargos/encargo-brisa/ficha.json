@@ -1,0 +1,50 @@
+{
+  "id": "encargo-brisa",
+  "nombre": "Salón Brisa",
+  "sector": "peluqueria",
+  "plan": "IDEARK Start",
+  "demo": true,
+  "colores": {
+    "ac": "#9a4a55"
+  },
+  "municipios": [
+    "Burriana",
+    "Vila-real"
+  ],
+  "servicios": [
+    {
+      "nombre": "Corte mujer",
+      "detalle": "Se acuerda el largo antes de sentarse. Incluye lavado y secado.",
+      "precio": "desde 24 €"
+    },
+    {
+      "nombre": "Corte hombre",
+      "detalle": "Corte y arreglo de barba corta si se pide en la misma cita.",
+      "precio": "desde 14 €"
+    },
+    {
+      "nombre": "Color",
+      "detalle": "Raíz o mechas. El tiempo se dice al reservar, no al llegar.",
+      "precio": "desde 42 €"
+    },
+    {
+      "nombre": "Peinado",
+      "detalle": "Recogido con cita previa. No se bloquea el salón entero.",
+      "precio": "desde 28 €"
+    }
+  ],
+  "contacto": {
+    "telefono": "600200002",
+    "email": "brisa@example.com",
+    "direccion": "Calle Ejemplo 4, Burriana"
+  },
+  "legal": {
+    "titular": "Salón Brisa",
+    "nif": "X00020002",
+    "direccion": "Calle Ejemplo 4, Burriana"
+  },
+  "seo": {
+    "titulo": "Salón Brisa · Peluquería en Burriana",
+    "descripcion": "Salón Brisa es un negocio ficticio. Corte, color y peinado en Burriana, con cita."
+  }
+}

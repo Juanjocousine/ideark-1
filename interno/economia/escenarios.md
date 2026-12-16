@@ -28,6 +28,12 @@ A 50 clientes con esa mezcla, el mantenimiento son unas 19 horas al mes. Las web
 
 Los cobros anuales (390, 690 y 990 €) siguen por encima del 30 % porque el cupo es de 15 minutos. No se regalan meses fuera de ese descuento ya aprobado.
 
+## Contraste con las tarifas aprobadas
+
+No se cambia ningún precio. En páginas que ya posicionan se decía una reserva de 50 € y, en restaurantes, «la web es tuya». El pago aprobado es el 50 % al aceptar y el 50 % antes de publicar. La marca, los textos, las fotos y los datos son del cliente. La plantilla es de Ideark mientras se paga el mantenimiento.
+
+El alta Start, si se consumen las 4 horas, sigue en 29,6 %. No es un error de tarifa: no se acepta un encargo que no quepa. El año de Start, 390 €, sigue por encima del 30 % porque el cupo es de 15 minutos. La cuota de 2.700 €/mes de la mezcla 30/15/5 es una suma, no una previsión de ventas. Los 2 € de hosting son una estimación, no un gasto contratado. El IVA no entra en el margen: lo añade la factura de la gestoría.
+
 ## Qué puede hacer luego un automatismo
 
 Avisar cuando el cupo del mes está lleno. Recordar el material que falta. Preparar el borrador de las cuatro páginas con la plantilla. No hace falta otro programa para los primeros cinco: el panel local basta.

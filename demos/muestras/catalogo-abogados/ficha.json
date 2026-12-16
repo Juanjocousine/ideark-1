@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Petrés",
+    "Sagunto"
+  ],
+  "contacto": {
+    "telefono": "60010012",
+    "email": "prueba12@example.com",
+    "direccion": "Calle Ejemplo 12, Petrés"
+  },
+  "legal": {
+    "titular": "Bufete Serra",
+    "nif": "X000000012",
+    "direccion": "Calle Ejemplo 12"
+  },
+  "seo": {
+    "titulo": "Bufete Serra · Abogados",
+    "descripcion": "Bufete Serra es un negocio ficticio de Abogados."
+  },
+  "id": "catalogo-abogados",
+  "nombre": "Bufete Serra",
+  "sector": "abogados",
+  "plan": "IDEARK Business"
+}

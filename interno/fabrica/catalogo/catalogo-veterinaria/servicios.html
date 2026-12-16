@@ -11,27 +11,42 @@ header{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
 .logo{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:800;letter-spacing:-.03em}
 nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:.92rem}nav a{text-decoration:none}
-.menu{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acx);text-decoration:none;padding:12px 16px;border:0;border-radius:999px;font-weight:800;cursor:pointer}
-h1{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 12px}
+.menu{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acx);text-decoration:none;padding:12px 18px;border:0;border-radius:999px;font-weight:800;cursor:pointer}
+.ceja{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--ac)}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.04em;margin:0 0 14px}
 h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.03em;margin:0 0 8px}h3{margin:0 0 6px}
-.mu{color:var(--mu)}.precio{color:var(--ac);font-weight:800}
+.mu{color:var(--mu)}.precio{color:var(--ac);font-weight:800;white-space:nowrap}
 section{padding:64px 0}.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g2{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 form{display:grid;gap:10px}label{font-size:.85rem}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:inherit;font:inherit}
 textarea{min-height:90px}.ok{display:none;font-weight:700}.ok.on{display:block}
 footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.c-banda h1{text-transform:uppercase;font-family:"Segoe UI",sans-serif}
-.c-revista h1,.c-norma h1,.c-casa h1,.c-horno h1{font-weight:500}
-.c-revista .card,.c-norma .card{border-radius:0}
+body.c-banda{background:radial-gradient(900px 420px at 0% 0%, rgba(240,180,41,.18), transparent 55%), var(--bg)}
+body.c-banda h1{text-transform:uppercase;font-family:"Segoe UI",sans-serif}
+body.c-banda .btn,body.c-banda .card{border-radius:6px}
+body.c-banda .card{border-left:4px solid var(--ac)}
+body.c-revista{background:linear-gradient(#f7f1ea,#f3ebe3)}
+body.c-revista h1,body.c-norma h1,body.c-casa h1,body.c-horno h1{font-weight:500}
+body.c-revista .card,body.c-norma .card,body.c-norma .btn{border-radius:0}
+body.c-revista h1{font-size:clamp(2.8rem,7vw,5.1rem)}
+body.c-carta{background:radial-gradient(700px 280px at 50% 0%, rgba(224,122,61,.2), transparent 60%), var(--bg)}
+body.c-carta h1{text-align:center}
+body.c-fases .card{border-radius:0;background:transparent;border:0;border-top:3px solid var(--ac);padding-top:18px}
+body.c-consulta .card,body.c-visita .card{box-shadow:0 16px 40px rgba(16,40,40,.06)}
+body.c-aviso .telon{font-size:clamp(2.2rem,7vw,4.4rem);font-weight:900;letter-spacing:-.04em;text-decoration:none;background:var(--ac);color:var(--acx);padding:6px 14px;border-radius:8px}
+body.c-doble .mitad:first-child{background:color-mix(in srgb,var(--ac) 12%, var(--card))}
+body.c-estaciones .card{min-height:160px}
+body.c-vitrina .precio{font-size:1.35rem}
+body.c-casa section{padding:84px 0}
+body.c-norma header,body.c-norma{background:#f4f1ea}
+body.c-norma .btn{background:#1a1a1a;color:#f4f1ea}
+body.c-horno{background:linear-gradient(#f8f1e6,#f3e6d4)}
+body.c-curso .fila{display:grid;grid-template-columns:140px 1fr auto}
 .fila{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ln)}
 .c-carta .fila{border-bottom-style:dotted}
-.c-aviso .telon{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:900;letter-spacing:-.04em;text-decoration:none}
-.c-doble .mitad{min-height:220px;padding:24px;border-radius:18px}
-.c-norma header{background:#f4f1ea}
-.c-curso .fila{display:grid;grid-template-columns:140px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
 @media(max-width:800px){.bar>nav{display:none}.menu{display:block}.menu nav{display:flex;flex-direction:column;align-items:flex-start;padding:8px 0 12px}summary{cursor:pointer;font-weight:700}.g3,.g2,.g4,.c-curso .fila{grid-template-columns:1fr}}</style></head><body class="c-especie">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<div class="demo">Demostración local. Veterinaria Rial es un negocio ficticio. <a href="http://127.0.0.1:5195/contacto?plan=IDEARK%20Start&oficio=veterinaria">Pedir presupuesto</a></div><header><div class="w bar"><a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#3f7d4e"/><text x="18" y="23" text-anchor="middle" font-size="12" font-family="Segoe UI,sans-serif" fill="#ffffff" font-weight="700">VR</text></svg>Veterinaria Rial</a><nav aria-label="Secciones"><a href="./">Inicio</a><a href="servicios.html" aria-current="page">Servicios</a><a href="contacto.html">Contacto</a><a href="legal.html">Aviso legal</a></nav><details class="menu"><summary>Menú</summary><nav aria-label="Secciones en móvil"><a href="./">Inicio</a><a href="servicios.html" aria-current="page">Servicios</a><a href="contacto.html">Contacto</a><a href="legal.html">Aviso legal</a></nav></details></div></header>
+<div class="demo">Demostración de Ideark. Veterinaria Rial es un negocio ficticio. <a href="/contacto?plan=IDEARK%20Start&oficio=veterinaria">Pedir presupuesto</a></div><header><div class="w bar"><a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#3f7d4e"/><text x="18" y="23" text-anchor="middle" font-size="12" font-family="Segoe UI,sans-serif" fill="#ffffff" font-weight="700">VR</text></svg>Veterinaria Rial</a><nav aria-label="Secciones"><a href="./">Inicio</a><a href="servicios.html" aria-current="page">Servicios</a><a href="contacto.html">Contacto</a><a href="legal.html">Aviso legal</a></nav><details class="menu"><summary>Menú</summary><nav aria-label="Secciones en móvil"><a href="./">Inicio</a><a href="servicios.html" aria-current="page">Servicios</a><a href="contacto.html">Contacto</a><a href="legal.html">Aviso legal</a></nav></details></div></header>
 <main id="contenido"><section><div class="w"><h1>Servicios de Veterinaria Rial</h1><p class="mu">No se atiende ganado ni se vende medicación por internet. Precios de ejemplo, + IVA.</p><div class="g2" style="margin-top:18px"><article class="card"><h2>Consulta</h2><p>Perro, gato u otro animal de compañía. Se dice la especie al pedir hora.</p><p class="precio">desde 28 €</p></article><article class="card"><h2>Vacuna</h2><p>Según la pauta del animal. La cartilla se trae a la visita.</p><p class="precio">a consultar</p></article><article class="card"><h2>Peluquería canina</h2><p>Baño y corte si el centro lo ofrece en la ficha. Aquí es un ejemplo.</p><p class="precio">desde 20 €</p></article><article class="card"><h2>Urgencia</h2><p>Se llama antes de ir. No hay hospitalización de 24 horas en este ejemplo.</p><p class="precio">a consultar</p></article></div></div></section></main>
 <footer><div class="w"><strong>Veterinaria Rial</strong> · Petrés · Sagunto · <a href="legal.html">Aviso legal</a><p>Negocio ficticio. Los precios del oficio son ejemplos, + IVA. No se ha enviado ningún dato desde esta web.</p></div></footer><script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var o=f.querySelector(".ok");o.textContent="Esto es una demostración. No se ha enviado ningún dato.";o.classList.add("on");});});</script></body></html>

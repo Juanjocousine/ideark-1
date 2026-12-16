@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Puerto de Sagunto",
+    "Gilet"
+  ],
+  "contacto": {
+    "telefono": "60010010",
+    "email": "prueba10@example.com",
+    "direccion": "Calle Ejemplo 10, Puerto de Sagunto"
+  },
+  "legal": {
+    "titular": "Cases del Palau",
+    "nif": "X000000010",
+    "direccion": "Calle Ejemplo 10"
+  },
+  "seo": {
+    "titulo": "Cases del Palau · Inmobiliarias",
+    "descripcion": "Cases del Palau es un negocio ficticio de Inmobiliarias."
+  },
+  "id": "catalogo-inmobiliaria",
+  "nombre": "Cases del Palau",
+  "sector": "inmobiliaria",
+  "plan": "IDEARK Business"
+}

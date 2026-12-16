@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Petrés",
+    "Sagunto"
+  ],
+  "contacto": {
+    "telefono": "60010006",
+    "email": "prueba06@example.com",
+    "direccion": "Calle Ejemplo 6, Petrés"
+  },
+  "legal": {
+    "titular": "Veterinaria Rial",
+    "nif": "X000000006",
+    "direccion": "Calle Ejemplo 6"
+  },
+  "seo": {
+    "titulo": "Veterinaria Rial · Veterinarios",
+    "descripcion": "Veterinaria Rial es un negocio ficticio de Veterinarios."
+  },
+  "id": "catalogo-veterinaria",
+  "nombre": "Veterinaria Rial",
+  "sector": "veterinaria",
+  "plan": "IDEARK Start"
+}
