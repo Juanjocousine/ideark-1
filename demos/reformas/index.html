@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reformas Nord · Instalaciones en Sagunto · Demo de Ideark</title>
+<meta name="description" content="Demo ficticia de web para reformas e instalaciones: servicios, presupuesto y llamada.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://ideark.es/demos/reformas/"><link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>:root{--bg:#14110e;--tx:#f4efe8;--mu:#b3a89c;--ac:#e8a15a;--acx:#1a120c;--cd:#1e1914;--ln:#3a3128}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archivo,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}a{color:inherit}.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.demo-bar{background:#0b0f19;color:#e8edf5;font:600 13px/1.4 system-ui,sans-serif;padding:9px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.demo-bar a{background:#00e5ff;color:#06121a;padding:5px 12px;border-radius:99px;text-decoration:none;font-weight:800}
+.hdr{position:sticky;top:0;background:rgba(20,17,14,.92);border-bottom:1px solid var(--ln)}.hdr .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+.brand{font-weight:900;font-size:1.3rem;text-decoration:none}.nav{display:flex;gap:22px}.nav a{text-decoration:none;opacity:.8}
+.btn{display:inline-flex;padding:13px 20px;border-radius:6px;font-weight:800;text-decoration:none;background:var(--ac);color:var(--acx)}
+h1,h2{font-weight:900;letter-spacing:-.02em;line-height:1.1}section{padding:72px 0}.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:22px}.card b{color:var(--ac);display:block;margin-top:10px}
+.sub{color:var(--mu);max-width:640px}form{display:grid;gap:10px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--ln);border-radius:6px;background:#100e0c;color:inherit;font:inherit}
+.ok{display:none;margin-top:8px;font-weight:700}.ok.on{display:block}
+@media(max-width:800px){.nav{display:none}.g3{grid-template-columns:1fr}#pedir .w{grid-template-columns:1fr!important}}
+</style></head><body>
+<div class="demo-bar">Demostración de Ideark. Reformas Nord es un negocio ficticio. <a href="https://wa.me/34611661557?text=Hola%2C%20he%20visto%20la%20demo%20de%20reformas%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">WhatsApp</a> <a href="/contacto?plan=IDEARK%20Start&oficio=reformas%20e%20instalaciones">Pedir presupuesto</a> <a href="/#ejemplos" style="background:transparent;color:#e8edf5;border:1px solid #39465c">Ver más ejemplos</a></div>
+<header class="hdr"><div class="w"><a class="brand" href="#">REFORMAS <span style="color:#e8a15a">NORD</span></a><nav class="nav"><a href="#oficio">Oficio</a><a href="#pedir">Presupuesto</a></nav><a class="btn" href="/contacto?plan=IDEARK%20Start&oficio=reformas%20e%20instalaciones">Pedir esta web</a></div></header>
+<section><div class="w"><p style="color:var(--ac);font-weight:800;letter-spacing:.12em;text-transform:uppercase">Reformas e instalaciones · Sagunto</p><h1 style="font-size:clamp(2.2rem,6vw,4.4rem);margin:12px 0">Baños, cocinas y averías, con precio antes de empezar.</h1><p class="sub">Fontanería, electricidad y reforma pequeña. Un oficio, un pueblo y un teléfono. Datos de ejemplo, no de un cliente.</p></div></section>
+<section id="oficio"><div class="w"><h2>Qué enseña la web</h2><p class="sub">Tres servicios reales del oficio, para no prometer lo que el negocio no hace.</p>
+<div class="grid g3" style="margin-top:24px"><div class="card"><h3>Baños</h3><p>Cambio de sanitarios y plato. El precio de ejemplo no es un encargo.</p><b>desde 1.800 €</b></div><div class="card"><h3>Cocinas</h3><p>Muebles, encimera y tomas. Se visita antes de cerrar.</p><b>a consultar</b></div><div class="card"><h3>Averías</h3><p>Fuga o cuadro. Se dice la hora de llegada y si hay desplazamiento.</p><b>salida 40 €</b></div></div>
+<p style="color:var(--mu);margin-top:12px">Precios de demostración, + IVA. Reformas Nord no existe.</p></div></section>
+<section id="pedir"><div class="w grid" style="grid-template-columns:1fr 1fr;gap:28px"><div><h2>Así pediría el presupuesto el cliente del oficio</h2><p class="sub">En la web real, este aviso llega al WhatsApp del negocio. Aquí no se envía a nadie.</p></div>
+<form class="card"><label>Qué necesitas<select><option>Baño</option><option>Cocina</option><option>Avería</option></select></label><label>Pueblo<input placeholder="Sagunto" required></label><label>Teléfono<input type="tel" placeholder="600 000 000" required></label><button class="btn" type="submit">Ver el aviso de ejemplo</button><p class="ok"></p></form></div></section>
+<footer style="padding:32px 0;color:var(--mu)"><div class="w">Demo de Ideark · negocio ficticio · <a href="/">Volver a Ideark</a></div></footer>
+<script>
+document.querySelector("form").addEventListener("submit",function(e){e.preventDefault();var o=this.querySelector(".ok");o.textContent="Esto es una demo. No se ha enviado ningún dato.";o.classList.add("on");});
+</script>
+</body></html>

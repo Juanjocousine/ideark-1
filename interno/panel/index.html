@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de incorporación · Ideark · local</title>
+<style>
+:root{--bg:#080c14;--card:#111927;--tx:#e8edf5;--mu:#8a96a8;--ac:#00e5ff;--ln:rgba(255,255,255,.08)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:980px;margin:0 auto;padding:24px}
+h1{font-size:1.6rem;margin:0 0 8px}p.nota{color:var(--mu)}
+form,article{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:16px 0}
+label{display:block;margin:8px 0 4px;color:var(--mu);font-size:.85rem}
+input,select,button{font:inherit}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--ln);background:#0d1422;color:var(--tx)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:var(--ac);color:#06121a;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;margin-top:12px}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.aviso{color:#ffb4a8}.ok{color:#9be7c4}
+@media(max-width:700px){.fila{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Incorporación de clientes</h1>
+<p class="nota">Prototipo local. No cobra, no publica y no sale en ideark.es. Los nombres de prueba tienen que ser ficticios. El anticipo que se anota aquí no mueve dinero.</p>
+<form id="alta">
+<div class="fila">
+<div><label>Nombre de prueba</label><input name="nombre" required placeholder="Obrador de prueba"></div>
+<div><label>Ciudad</label><input name="ciudad" required placeholder="Sagunto"></div>
+</div>
+<div class="fila">
+<div><label>Plan</label><select name="plan"><option>IDEARK Start</option><option>IDEARK Business</option><option>IDEARK Premium</option></select></div>
+<div><label>Oficio</label><input name="oficio" required placeholder="taller"></div>
+</div>
+<button type="submit">Abrir ficha</button>
+<button type="button" class="sec" id="ejemplo">Cargar un ejemplo ficticio</button>
+</form>
+<div id="lista"></div>
+</main>
+<script>
+var KEY = "ideark_panel_fichas";
+var TOPES = {
+  "IDEARK Start": { horas: 4, cambios: 1, rondas: 2, alta: "199 €", mes: "39 €/mes" },
+  "IDEARK Business": { horas: 8, cambios: 2, rondas: 2, alta: "499 €", mes: "69 €/mes" },
+  "IDEARK Premium": { horas: 15, cambios: 3, rondas: 3, alta: "desde 899 €", mes: "99 €/mes" }
+};
+var PASOS = ["Requisitos recogidos","Material recibido","Presupuesto aceptado","Anticipo simulado","Web en revisión","Publicación simulada","Mantenimiento activo"];
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function leer(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+function guardar(xs){ localStorage.setItem(KEY, JSON.stringify(xs)); pintar(); }
+function pintar(){
+  var caja = document.getElementById("lista");
+  caja.innerHTML = "";
+  leer().forEach(function(f, i){
+    var t = TOPES[f.plan];
+    var art = document.createElement("article");
+    var horasMal = Number(f.horas) > t.horas;
+    var cambiosMal = Number(f.cambios) > t.cambios;
+    art.innerHTML = "<h2>" + esc(f.nombre) + "</h2><p class='nota'>" + esc(f.plan) + " · " + esc(f.oficio) + " · " + esc(f.ciudad) + " · alta " + esc(t.alta) + " + " + esc(t.mes) + ", sin IVA. Tope " + t.horas + " h y " + t.cambios + " cambio(s) de 15 min.</p>"
+      + "<p class='" + (horasMal ? "aviso" : "ok") + "'>" + (horasMal ? "Pasa de las horas del plan. Hay que presupuestar antes de seguir." : "Dentro del tope de horas.") + "</p>"
+      + "<p class='" + (cambiosMal ? "aviso" : "ok") + "'>" + (cambiosMal ? "El cambio de más se cobra a 60 €/hora. No se acumula." : "El cupo del mes cabe.") + "</p>"
+      + "<div class='fila'><div><label>Horas usadas</label><input type='number' min='0' step='0.25' value='" + f.horas + "' data-h='" + i + "'></div><div><label>Cambios este mes</label><input type='number' min='0' step='1' value='" + f.cambios + "' data-c='" + i + "'></div></div>"
+      + "<ul>" + PASOS.map(function(p){ return "<li><span>" + p + "</span><button type='button' class='sec' data-p='" + i + "|" + p + "'>" + (f.pasos[p] ? "Hecho" : "Pendiente") + "</button></li>"; }).join("") + "</ul>"
+      + "<p class='nota'>Anticipo: " + (f.pasos["Anticipo simulado"] ? "anotado como simulado. No se ha cobrado." : "sin anotar.") + "</p>";
+    caja.appendChild(art);
+  });
+}
+document.getElementById("lista").addEventListener("click", function(ev){
+  var b = ev.target.closest("button[data-p]");
+  if (!b) return;
+  var trozo = b.getAttribute("data-p").split("|");
+  var xs = leer();
+  var f = xs[Number(trozo[0])];
+  f.pasos[trozo[1]] = !f.pasos[trozo[1]];
+  guardar(xs);
+});
+document.getElementById("lista").addEventListener("change", function(ev){
+  var xs = leer();
+  if (ev.target.dataset.h != null) xs[Number(ev.target.dataset.h)].horas = Number(ev.target.value);
+  if (ev.target.dataset.c != null) xs[Number(ev.target.dataset.c)].cambios = Number(ev.target.value);
+  guardar(xs);
+});
+document.getElementById("alta").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var d = new FormData(ev.target);
+  var xs = leer();
+  var pasos = {};
+  PASOS.forEach(function(p){ pasos[p] = false; });
+  xs.unshift({ nombre: d.get("nombre"), ciudad: d.get("ciudad"), plan: d.get("plan"), oficio: d.get("oficio"), horas: 0, cambios: 0, pasos: pasos });
+  guardar(xs);
+  ev.target.reset();
+});
+document.getElementById("ejemplo").addEventListener("click", function(){
+  document.querySelector("[name=nombre]").value = "Obrador de prueba";
+  document.querySelector("[name=ciudad]").value = "Sagunto";
+  document.querySelector("[name=plan]").value = "IDEARK Start";
+  document.querySelector("[name=oficio]").value = "panadería";
+});
+pintar();
+</script>
+</body>
+</html>

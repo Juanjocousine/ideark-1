@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidata definitiva en feature/ideark-50-candidata, con tarifas aprobadas. Sin publicar.",
-  "actualizado": "2026-12-15",
+  "estado": "Preparación de lanzamiento en feature/ideark-50-preparacion. La candidata b7d9159 sigue intacta. Sin publicar.",
+  "actualizado": "2026-12-16",
   "historial": [
+    {
+      "fecha": "2026-12-16",
+      "hecho": [
+        "Las demos de taller, peluquería, restaurante y clínica enlazan al presupuesto. Hay una demo ficticia de reformas.",
+        "El panel local de incorporación, las plantillas Start y los escenarios de 5 a 50 clientes están en interno/.",
+        "Las tarifas aprobadas no se han cambiado. b7d9159 no se ha movido."
+      ],
+      "pendiente": [
+        "Validación jurídica y fiscal. Cobros reales y publicación siguen sin autorización.",
+        "El alta Start se rechaza si no cabe en 4 horas, sin cambiar el precio."
+      ],
+      "nota": "Sin push, sin main y sin contactar a nadie."
+    },
     {
       "fecha": "2026-12-15",
       "hecho": [
