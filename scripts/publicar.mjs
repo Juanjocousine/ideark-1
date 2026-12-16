@@ -40,6 +40,35 @@ if (forbidden.length) {
   process.exit(1);
 }
 
+function texto(file) {
+  return fs.readFileSync(file, "utf8");
+}
+
+function assertProduccion() {
+  const home = texto(path.join(dist, "index.html"));
+  const robots = texto(path.join(dist, "robots.txt"));
+  const demo = texto(path.join(dist, "demos", "taller", "index.html"));
+  const headers = fs.existsSync(path.join(dist, "_headers")) ? texto(path.join(dist, "_headers")) : "";
+  const homeRobots = (home.match(/<meta\s+name=["']robots["'][^>]*>/i) || [""])[0];
+  if (!/index,\s*follow/i.test(homeRobots) || /noindex/i.test(homeRobots)) {
+    console.error("La portada de producción no es indexable.");
+    process.exit(1);
+  }
+  if (!/Sitemap:\s*https:\/\/ideark\.es\/sitemap\.xml/.test(robots) || /Vista previa de revisión/.test(robots)) {
+    console.error("robots.txt de producción no es el de ideark.es.");
+    process.exit(1);
+  }
+  if (/X-Robots-Tag:\s*noindex/i.test(headers)) {
+    console.error("La cabecera noindex de la vista previa no puede ir a producción.");
+    process.exit(1);
+  }
+  if (!/noindex/i.test(demo)) {
+    console.error("Una demo ficticia ha perdido el noindex.");
+    process.exit(1);
+  }
+  console.log("producción indexable; demos en noindex");
+}
+
 const contexto = process.env.CONTEXT;
 if (contexto === "deploy-preview" || contexto === "branch-deploy") {
   fs.writeFileSync(
@@ -70,6 +99,8 @@ if (contexto === "deploy-preview" || contexto === "branch-deploy") {
   };
   marcar(dist);
   console.log("vista previa marcada como noindex");
+} else {
+  assertProduccion();
 }
 
 console.log("dist listo");

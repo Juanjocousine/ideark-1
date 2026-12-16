@@ -29,3 +29,11 @@ La candidata es `deacdb8` en `feature/ideark-50-salida`. ideark.es sigue publica
 Cuando Dirección la dé, el paso es fusionar esta rama en `main` y hacer push de `main`. El sitio conectado a GitHub publica solo esa rama. No hace falta otro despliegue ni otro dominio.
 
 La vista previa de revisión no es esa publicación. Lleva `noindex` y no sustituye las páginas que ya posicionan. El enlace es https://ideark-50-salida--ideark-business-preview.netlify.app/ . No es ideark.es.
+
+## Recuperación inmediata
+
+La producción vigente es el commit `6e8c0392e3f05490002f3863ffab627d77380082` de `origin/main`, también guardado en `recuperacion/publicado-6e8c039`. ideark.es publica solo `main`.
+
+Si una publicación nueva sale mal, en Netlify se vuelve a publicar el deploy anterior de producción. No se usa el directorio de la vista previa: ese directorio lleva `noindex` a propósito. La construcción de `main` usa el contexto de producción y deja la portada indexable. Las demos ficticias siguen con su `noindex`.
+
+Los presupuestos reales entran por el formulario `contacto-ideark` de ideark.es, por el WhatsApp 611 661 557 y por el teléfono. El formulario de la vista previa no es esa bandeja.

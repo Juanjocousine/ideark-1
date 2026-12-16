@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Vista previa online lista. Producción sin publicar.",
+  "estado": "Vista previa corregida. Producción sin publicar.",
   "actualizado": "2026-12-16",
   "historial": [
+    {
+      "fecha": "2026-12-16",
+      "hecho": [
+        "El dominio queda a nombre del cliente y facturado aparte. Las rondas son dos, dos y tres.",
+        "El escaparate vuelve a las demos anteriores. Las 15 siguen como base, sin enlace en la portada.",
+        "La misma vista previa está actualizada y con noindex. ideark.es sigue en 6e8c039."
+      ],
+      "pendiente": [
+        "Autorización final para fusionar feature/ideark-50-salida en main.",
+        "Los contratos siguen sin validación profesional."
+      ],
+      "nota": "Si la publicación falla, se republica el deploy anterior. No se sube la carpeta de la vista previa."
+    },
     {
       "fecha": "2026-12-16",
       "hecho": [
