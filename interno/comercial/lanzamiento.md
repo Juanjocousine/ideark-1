@@ -12,4 +12,4 @@ Canales: las páginas que ya existen, recomendaciones y contactos que ya hablan 
 
 Material reutilizable: las demos de `/demos/`, marcadas como ficticias, y los proyectos propios con el estado que figura en la portada.
 
-Search Console: el informe original no está en este repositorio. Se mantienen las prioridades ya aprobadas: Castellón, Vinaròs, Sagunto, Llíria, Borriana, Ontinyent y Vila-real. No se han creado páginas nuevas.
+Search Console: el informe original no está en este repositorio. Con las prioridades ya dichas se han ajustado las páginas existentes de Castellón (precio), Vinaròs (SEO local) y Sagunto (webs propias), sin crear URLs nuevas. Llíria, Borriana, Ontinyent y Vila-real se dejan como están.

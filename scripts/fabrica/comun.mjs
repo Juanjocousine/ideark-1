@@ -56,10 +56,12 @@ export function textoPresupuesto(ficha) {
     "Mantenimiento sin IVA: " + euros(p.mes) + "/mes o " + euros(p.ano) + " al año",
     "Páginas: " + p.paginas + ". Rondas: " + p.rondas + ". Cambios al mes: " + p.cambios + " de 15 minutos, no acumulables.",
     "Horas tope: " + p.horas + ". Si se pasan, se para y se presupuesta a 60 €/hora.",
-    "Pago: 50 % al aceptar y 50 % antes de publicar. El anticipo de este entorno es simulado.",
-    "Dominio a nombre del cliente, pagado por él.",
+    "Pago: 50 % al aceptar y 50 % antes de publicar, por transferencia. La gestoría añade el IVA en la factura.",
+    "Dominio a nombre del cliente, pagado por él. El mantenimiento empieza al activar.",
     "Margen del alta si se usan todas las horas: " + (r.margenAlta * 100).toFixed(1) + " %.",
     "No incluye puesto en Google ni asistencia de 24 horas.",
-    "Negocio ficticio. No enviar."
+    (ficha.demo || ficha.ficticio)
+      ? "Negocio ficticio. No enviar."
+      : "Este texto no es el contrato. El borrador contractual sigue pendiente de validación."
   ].join("\n");
 }

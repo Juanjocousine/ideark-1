@@ -9,7 +9,7 @@ Páginas incluidas:
 Rondas:
 Cambios al mes, 15 minutos, no acumulables:
 Horas tope. Si se pasan, se para y se presupuesta a 60 €/hora:
-Pago: 50 % al aceptar y 50 % antes de publicar. En tienda, CRM o software: 40 / 30 / 30.
+Pago: 50 % al aceptar y 50 % antes de publicar, por transferencia. La gestoría añade el IVA. En tienda, CRM o software: 40 / 30 / 30. El mantenimiento empieza al activar.
 Dominio a nombre del cliente, pagado por él.
 No incluye puesto en Google ni asistencia de 24 horas.
 Demo que se enseña:

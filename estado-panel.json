@@ -1,8 +1,20 @@
 {
   "dominio": "ideark.es",
-  "estado": "Vista previa corregida. Producción sin publicar.",
-  "actualizado": "2026-12-16",
+  "estado": "Candidata lista para vender. Producción sin publicar.",
+  "actualizado": "2026-12-17",
   "historial": [
+    {
+      "fecha": "2026-12-17",
+      "hecho": [
+        "El plazo de 14 días queda condicionado a las fotos. Se quitó la promesa de conseguir clientes.",
+        "Sagunto, Castellón y Vinaròs siguen en sus URLs. El presupuesto de la fábrica ya no dice que el cobro es simulado."
+      ],
+      "pendiente": [
+        "Autorización para publicar main.",
+        "Cuenta de la gestoría y validación del contrato. El informe de Search Console no está en el repositorio."
+      ],
+      "nota": "Tarifas sin cambios. Vista previa actualizada y con noindex."
+    },
     {
       "fecha": "2026-12-16",
       "hecho": [
