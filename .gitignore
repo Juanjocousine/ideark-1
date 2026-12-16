@@ -7,5 +7,7 @@ __pycache__/
 logo-source.jpg
 data/
 dist/
+interno/fabrica/salida/
+interno/fabrica/copias/
 PROMPT-CURSOR.md
 PROMPT-IA.md

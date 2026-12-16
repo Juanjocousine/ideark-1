@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Preparación de lanzamiento en feature/ideark-50-preparacion. La candidata b7d9159 sigue intacta. Sin publicar.",
+  "estado": "Fábrica local en feature/ideark-50-fabrica. Sin publicar y sin cambiar tarifas.",
   "actualizado": "2026-12-16",
   "historial": [
+    {
+      "fecha": "2026-12-16",
+      "hecho": [
+        "Fábrica local por ficha, catálogo de 15 sectores ficticios y simulación de 50 clientes.",
+        "El panel carga la simulación y no cobra. La bandeja de misiones rechaza una orden de terminal.",
+        "Generar 50 webs se midió en este ordenador. La cuota calculada con las tarifas aprobadas es 2.700 €/mes sin IVA."
+      ],
+      "pendiente": [
+        "Validación jurídica y fiscal. Publicación y cobros siguen sin autorización.",
+        "La bandeja no está conectada a HP SERVER02 ni a un móvil."
+      ],
+      "nota": "b7d9159 y 04e8cc3 siguen intactos. Sin push."
+    },
     {
       "fecha": "2026-12-16",
       "hecho": [

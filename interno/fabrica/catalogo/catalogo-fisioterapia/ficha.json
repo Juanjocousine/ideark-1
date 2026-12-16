@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Sagunto",
+    "Canet d'en Berenguer"
+  ],
+  "contacto": {
+    "telefono": "60010013",
+    "email": "prueba13@example.com",
+    "direccion": "Calle Ejemplo 13, Sagunto"
+  },
+  "legal": {
+    "titular": "Fisio Calma",
+    "nif": "X000000013",
+    "direccion": "Calle Ejemplo 13"
+  },
+  "seo": {
+    "titulo": "Fisio Calma · Fisioterapia",
+    "descripcion": "Fisio Calma es un negocio ficticio de Fisioterapia."
+  },
+  "id": "catalogo-fisioterapia",
+  "nombre": "Fisio Calma",
+  "sector": "fisioterapia",
+  "plan": "IDEARK Business"
+}

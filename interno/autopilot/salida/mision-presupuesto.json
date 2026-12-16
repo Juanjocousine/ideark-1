@@ -1,0 +1,8 @@
+{
+  "id": "mision-presupuesto-01",
+  "estado": "hecha",
+  "documento": "PRESUPUESTO — borrador interno, no es un contrato validado\nPara: Obrador de prueba (panaderia)\nPlan: IDEARK Start\nAlta sin IVA: 199 €\nMantenimiento sin IVA: 39 €/mes o 390 € al año\nPáginas: 4. Rondas: 2. Cambios al mes: 1 de 15 minutos, no acumulables.\nHoras tope: 4. Si se pasan, se para y se presupuesta a 60 €/hora.\nPago: 50 % al aceptar y 50 % antes de publicar. El anticipo de este entorno es simulado.\nDominio a nombre del cliente, pagado por él.\nMargen del alta si se usan todas las horas: 29.6 %.\nNo incluye puesto en Google ni asistencia de 24 horas.\nNegocio ficticio. No enviar.",
+  "margenAlta": 0.2964824120603015,
+  "desviacion": false,
+  "error": null
+}

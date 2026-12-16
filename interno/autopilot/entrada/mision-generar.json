@@ -1,0 +1,26 @@
+{
+  "id": "mision-generar-01",
+  "tipo": "generar",
+  "ficha": {
+    "id": "adaptador-01",
+    "nombre": "Obrador Adaptador",
+    "sector": "panaderia",
+    "plan": "IDEARK Start",
+    "demo": true,
+    "municipios": ["Faura"],
+    "contacto": {
+      "telefono": "600100099",
+      "email": "prueba99@example.com",
+      "direccion": "Calle Ejemplo 99, Faura"
+    },
+    "legal": {
+      "titular": "Obrador Adaptador",
+      "nif": "X000000099",
+      "direccion": "Calle Ejemplo 99"
+    },
+    "seo": {
+      "titulo": "Obrador Adaptador",
+      "descripcion": "Negocio ficticio de panadería."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cuando": "2026-12-16T16:25:17.961Z",
+  "hechos": [
+    {
+      "archivo": "mision-generar.json",
+      "estado": "hecha"
+    },
+    {
+      "archivo": "mision-presupuesto.json",
+      "estado": "hecha"
+    },
+    {
+      "archivo": "mision-rechazada.json",
+      "estado": "rechazada"
+    }
+  ]
+}

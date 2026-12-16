@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Faura",
+    "Puerto de Sagunto"
+  ],
+  "contacto": {
+    "telefono": "60010009",
+    "email": "prueba09@example.com",
+    "direccion": "Calle Ejemplo 9, Faura"
+  },
+  "legal": {
+    "titular": "Jardines Humit",
+    "nif": "X000000009",
+    "direccion": "Calle Ejemplo 9"
+  },
+  "seo": {
+    "titulo": "Jardines Humit · Jardineros",
+    "descripcion": "Jardines Humit es un negocio ficticio de Jardineros."
+  },
+  "id": "catalogo-jardinero",
+  "nombre": "Jardines Humit",
+  "sector": "jardinero",
+  "plan": "IDEARK Business"
+}

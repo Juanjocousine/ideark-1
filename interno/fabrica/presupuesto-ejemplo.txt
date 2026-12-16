@@ -1,0 +1,12 @@
+PRESUPUESTO — borrador interno, no es un contrato validado
+Para: Taller Llevant (taller)
+Plan: IDEARK Start
+Alta sin IVA: 199 €
+Mantenimiento sin IVA: 39 €/mes o 390 € al año
+Páginas: 4. Rondas: 2. Cambios al mes: 1 de 15 minutos, no acumulables.
+Horas tope: 4. Si se pasan, se para y se presupuesta a 60 €/hora.
+Pago: 50 % al aceptar y 50 % antes de publicar. El anticipo de este entorno es simulado.
+Dominio a nombre del cliente, pagado por él.
+Margen del alta si se usan todas las horas: 29.6 %.
+No incluye puesto en Google ni asistencia de 24 horas.
+Negocio ficticio. No enviar.

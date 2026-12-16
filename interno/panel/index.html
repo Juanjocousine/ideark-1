@@ -4,99 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel de incorporación · Ideark · local</title>
+<title>Panel de clientes · Ideark · local</title>
 <style>
 :root{--bg:#080c14;--card:#111927;--tx:#e8edf5;--mu:#8a96a8;--ac:#00e5ff;--ln:rgba(255,255,255,.08)}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
-main{max-width:980px;margin:0 auto;padding:24px}
-h1{font-size:1.6rem;margin:0 0 8px}p.nota{color:var(--mu)}
-form,article{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:16px 0}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:1.6rem;margin:0 0 8px}p.nota,small{color:var(--mu)}
+form,article,.resumen{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:16px 0}
 label{display:block;margin:8px 0 4px;color:var(--mu);font-size:.85rem}
 input,select,button{font:inherit}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--ln);background:#0d1422;color:var(--tx)}
-.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{background:var(--ac);color:#06121a;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;margin-top:12px}
+.fila{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+button{background:var(--ac);color:#06121a;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
 button.sec{background:transparent;color:var(--tx);border:1px solid var(--ln)}
-ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
 .aviso{color:#ffb4a8}.ok{color:#9be7c4}
-@media(max-width:700px){.fila{grid-template-columns:1fr}}
+.pasos{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:800px){.fila{grid-template-columns:1fr}table{font-size:.85rem}}
 </style>
 </head>
 <body>
 <main>
-<h1>Incorporación de clientes</h1>
-<p class="nota">Prototipo local. No cobra, no publica y no sale en ideark.es. Los nombres de prueba tienen que ser ficticios. El anticipo que se anota aquí no mueve dinero.</p>
+<h1>Clientes</h1>
+<p class="nota">Panel local. No cobra, no publica y no sale en ideark.es. Los nombres son ficticios. El anticipo no mueve dinero. Los contratos enlazados siguen sin validar.</p>
+<div class="resumen" id="resumen">Sin simulación cargada.</div>
 <form id="alta">
 <div class="fila">
 <div><label>Nombre de prueba</label><input name="nombre" required placeholder="Obrador de prueba"></div>
 <div><label>Ciudad</label><input name="ciudad" required placeholder="Sagunto"></div>
+<div><label>Oficio</label><input name="sector" required placeholder="panaderia"></div>
 </div>
 <div class="fila">
 <div><label>Plan</label><select name="plan"><option>IDEARK Start</option><option>IDEARK Business</option><option>IDEARK Premium</option></select></div>
-<div><label>Oficio</label><input name="oficio" required placeholder="taller"></div>
+<div><label>Dominio</label><input name="dominio" placeholder="ejemplo.test"></div>
+<div><label>Renovación</label><input name="renovacion" type="date"></div>
 </div>
+<div class="acciones">
 <button type="submit">Abrir ficha</button>
-<button type="button" class="sec" id="ejemplo">Cargar un ejemplo ficticio</button>
+<button type="button" class="sec" id="ejemplo">Cargar un ejemplo</button>
+<button type="button" class="sec" id="importar">Traer la simulación de 50</button>
+</div>
 </form>
 <div id="lista"></div>
+<p class="nota">Borradores, no validados: <a href="../contratos/00-condiciones-generales.md">condiciones</a>, <a href="../contratos/01-web-y-mantenimiento.md">web</a>, <a href="../contratos/10-baja-exportacion.md">baja</a>.</p>
 </main>
 <script>
-var KEY = "ideark_panel_fichas";
+var KEY = "ideark_panel_fichas_v2";
 var TOPES = {
-  "IDEARK Start": { horas: 4, cambios: 1, rondas: 2, alta: "199 €", mes: "39 €/mes" },
-  "IDEARK Business": { horas: 8, cambios: 2, rondas: 2, alta: "499 €", mes: "69 €/mes" },
-  "IDEARK Premium": { horas: 15, cambios: 3, rondas: 3, alta: "desde 899 €", mes: "99 €/mes" }
+  "IDEARK Start": { horas: 4, cambios: 1, alta: 199, mes: 39 },
+  "IDEARK Business": { horas: 8, cambios: 2, alta: 499, mes: 69 },
+  "IDEARK Premium": { horas: 15, cambios: 3, alta: 899, mes: 99 }
 };
-var PASOS = ["Requisitos recogidos","Material recibido","Presupuesto aceptado","Anticipo simulado","Web en revisión","Publicación simulada","Mantenimiento activo"];
-function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+var PASOS = ["Requisitos","Material","Presupuesto","Anticipo simulado","Revisión","Publicación simulada","Mantenimiento"];
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 function leer(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
 function guardar(xs){ localStorage.setItem(KEY, JSON.stringify(xs)); pintar(); }
+function vacia(extra){
+  var pasos = {};
+  PASOS.forEach(function(p){ pasos[p] = false; });
+  return Object.assign({ horas: 0, cambios: 0, dominio: "", renovacion: "", incidencia: "", presupuesto: "borrador", contrato: "borrador-no-validado", pasos: pasos }, extra);
+}
 function pintar(){
+  var xs = leer();
+  var cuota = xs.reduce(function(s, f){ return s + (TOPES[f.plan] ? TOPES[f.plan].mes : 0); }, 0);
+  var desv = xs.filter(function(f){ return TOPES[f.plan] && Number(f.horas) > TOPES[f.plan].horas; }).length;
+  document.getElementById("resumen").innerHTML = "<strong>" + xs.length + "</strong> fichas locales · cuota anotada <strong>" + cuota + " €/mes</strong> sin IVA · desviaciones de horas <strong>" + desv + "</strong>";
   var caja = document.getElementById("lista");
-  caja.innerHTML = "";
-  leer().forEach(function(f, i){
+  if (!xs.length) { caja.innerHTML = ""; return; }
+  caja.innerHTML = "<table><thead><tr><th>Cliente</th><th>Plan</th><th>Horas</th><th>Cuota</th><th>Margen alta</th><th>Estado</th></tr></thead><tbody>" + xs.map(function(f, i){
     var t = TOPES[f.plan];
-    var art = document.createElement("article");
-    var horasMal = Number(f.horas) > t.horas;
-    var cambiosMal = Number(f.cambios) > t.cambios;
-    art.innerHTML = "<h2>" + esc(f.nombre) + "</h2><p class='nota'>" + esc(f.plan) + " · " + esc(f.oficio) + " · " + esc(f.ciudad) + " · alta " + esc(t.alta) + " + " + esc(t.mes) + ", sin IVA. Tope " + t.horas + " h y " + t.cambios + " cambio(s) de 15 min.</p>"
-      + "<p class='" + (horasMal ? "aviso" : "ok") + "'>" + (horasMal ? "Pasa de las horas del plan. Hay que presupuestar antes de seguir." : "Dentro del tope de horas.") + "</p>"
-      + "<p class='" + (cambiosMal ? "aviso" : "ok") + "'>" + (cambiosMal ? "El cambio de más se cobra a 60 €/hora. No se acumula." : "El cupo del mes cabe.") + "</p>"
-      + "<div class='fila'><div><label>Horas usadas</label><input type='number' min='0' step='0.25' value='" + f.horas + "' data-h='" + i + "'></div><div><label>Cambios este mes</label><input type='number' min='0' step='1' value='" + f.cambios + "' data-c='" + i + "'></div></div>"
-      + "<ul>" + PASOS.map(function(p){ return "<li><span>" + p + "</span><button type='button' class='sec' data-p='" + i + "|" + p + "'>" + (f.pasos[p] ? "Hecho" : "Pendiente") + "</button></li>"; }).join("") + "</ul>"
-      + "<p class='nota'>Anticipo: " + (f.pasos["Anticipo simulado"] ? "anotado como simulado. No se ha cobrado." : "sin anotar.") + "</p>";
-    caja.appendChild(art);
-  });
+    var margen = t ? Math.round((t.alta - Number(f.horas) * 35) / t.alta * 1000) / 10 : 0;
+    var mal = t && Number(f.horas) > t.horas;
+    return "<tr><td><strong>" + esc(f.nombre) + "</strong><br><small>" + esc(f.sector) + " · " + esc(f.ciudad || "") + "</small></td><td>" + esc(f.plan) + "</td><td class='" + (mal ? "aviso" : "ok") + "'>" + esc(f.horas) + " / " + (t ? t.horas : "?") + "</td><td>" + (t ? t.mes : "?") + " €/mes</td><td>" + margen + " %</td><td><button type='button' class='sec' data-i='" + i + "'>Ficha</button></td></tr>";
+  }).join("") + "</tbody></table><div id='detalle'></div>";
 }
 document.getElementById("lista").addEventListener("click", function(ev){
-  var b = ev.target.closest("button[data-p]");
+  var b = ev.target.closest("button[data-i]");
   if (!b) return;
-  var trozo = b.getAttribute("data-p").split("|");
-  var xs = leer();
-  var f = xs[Number(trozo[0])];
-  f.pasos[trozo[1]] = !f.pasos[trozo[1]];
-  guardar(xs);
+  var i = Number(b.getAttribute("data-i"));
+  var f = leer()[i];
+  var t = TOPES[f.plan];
+  var mal = t && Number(f.horas) > t.horas;
+  document.getElementById("detalle").innerHTML = "<article><h2>" + esc(f.nombre) + "</h2><p class='nota'>" + esc(f.plan) + " · alta " + t.alta + " € · " + t.mes + " €/mes · dominio " + esc(f.dominio || "sin anotar") + " · renovación " + esc(f.renovacion || "sin fecha") + "</p><p class='" + (mal ? "aviso" : "ok") + "'>" + (mal ? "Pasa de las horas. Hay que presupuestar antes de seguir." : "Dentro del tope de horas.") + "</p><p>Presupuesto: " + esc(f.presupuesto) + ". Contrato: " + esc(f.contrato) + ". Cambios del mes: " + esc(f.cambios) + " / " + t.cambios + ".</p><p class='nota'>" + esc(f.incidencia || "Sin incidencia.") + "</p><div class='pasos'>" + PASOS.map(function(p){ return "<button type='button' class='sec' data-p='" + i + "|" + p + "'>" + p + ": " + (f.pasos[p] ? "hecho" : "pendiente") + "</button>"; }).join("") + "</div><div class='fila' style='margin-top:12px'><div><label>Horas</label><input type='number' min='0' step='0.25' value='" + esc(f.horas) + "' data-h='" + i + "'></div><div><label>Cambios</label><input type='number' min='0' step='1' value='" + esc(f.cambios) + "' data-c='" + i + "'></div><div><label>Incidencia</label><input value='" + esc(f.incidencia || "") + "' data-n='" + i + "'></div></div></article>";
 });
 document.getElementById("lista").addEventListener("change", function(ev){
   var xs = leer();
   if (ev.target.dataset.h != null) xs[Number(ev.target.dataset.h)].horas = Number(ev.target.value);
   if (ev.target.dataset.c != null) xs[Number(ev.target.dataset.c)].cambios = Number(ev.target.value);
+  if (ev.target.dataset.n != null) xs[Number(ev.target.dataset.n)].incidencia = ev.target.value;
+  guardar(xs);
+});
+document.getElementById("lista").addEventListener("click", function(ev){
+  var b = ev.target.closest("button[data-p]");
+  if (!b) return;
+  var trozo = b.getAttribute("data-p").split("|");
+  var xs = leer();
+  xs[Number(trozo[0])].pasos[trozo[1]] = !xs[Number(trozo[0])].pasos[trozo[1]];
+  if (trozo[1] === "Presupuesto" && xs[Number(trozo[0])].pasos[trozo[1]]) xs[Number(trozo[0])].presupuesto = "aceptado";
   guardar(xs);
 });
 document.getElementById("alta").addEventListener("submit", function(ev){
   ev.preventDefault();
   var d = new FormData(ev.target);
   var xs = leer();
-  var pasos = {};
-  PASOS.forEach(function(p){ pasos[p] = false; });
-  xs.unshift({ nombre: d.get("nombre"), ciudad: d.get("ciudad"), plan: d.get("plan"), oficio: d.get("oficio"), horas: 0, cambios: 0, pasos: pasos });
+  xs.unshift(vacia({ nombre: d.get("nombre"), ciudad: d.get("ciudad"), sector: d.get("sector"), plan: d.get("plan"), dominio: d.get("dominio"), renovacion: d.get("renovacion") }));
   guardar(xs);
   ev.target.reset();
 });
 document.getElementById("ejemplo").addEventListener("click", function(){
   document.querySelector("[name=nombre]").value = "Obrador de prueba";
   document.querySelector("[name=ciudad]").value = "Sagunto";
+  document.querySelector("[name=sector]").value = "panaderia";
   document.querySelector("[name=plan]").value = "IDEARK Start";
-  document.querySelector("[name=oficio]").value = "panadería";
+  document.querySelector("[name=dominio]").value = "obrador-prueba.example";
+});
+document.getElementById("importar").addEventListener("click", function(){
+  fetch("/fabrica/informe.json").then(function(r){ if (!r.ok) throw new Error("sin informe"); return r.json(); }).then(function(inf){
+    var xs = (inf.clientes || []).map(function(c){
+      return vacia({ id: c.id, nombre: c.nombre, ciudad: "Sagunto", sector: c.sector, plan: c.plan, horas: c.horas, cambios: 0, incidencia: c.incidencia || "", cuota: c.cuota });
+    });
+    guardar(xs);
+  }).catch(function(){
+    document.getElementById("resumen").textContent = "No se ha podido leer el informe local.";
+  });
 });
 pintar();
 </script>

@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Faura",
+    "Puerto de Sagunto"
+  ],
+  "contacto": {
+    "telefono": "60010003",
+    "email": "prueba03@example.com",
+    "direccion": "Calle Ejemplo 3, Faura"
+  },
+  "legal": {
+    "titular": "Casa Llum",
+    "nif": "X000000003",
+    "direccion": "Calle Ejemplo 3"
+  },
+  "seo": {
+    "titulo": "Casa Llum · Restaurantes",
+    "descripcion": "Casa Llum es un negocio ficticio de Restaurantes."
+  },
+  "id": "catalogo-restaurante",
+  "nombre": "Casa Llum",
+  "sector": "restaurante",
+  "plan": "IDEARK Start"
+}

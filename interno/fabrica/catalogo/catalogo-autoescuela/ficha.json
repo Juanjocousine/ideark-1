@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Faura",
+    "Puerto de Sagunto"
+  ],
+  "contacto": {
+    "telefono": "60010015",
+    "email": "prueba15@example.com",
+    "direccion": "Calle Ejemplo 15, Faura"
+  },
+  "legal": {
+    "titular": "Autoescuela Raval",
+    "nif": "X000000015",
+    "direccion": "Calle Ejemplo 15"
+  },
+  "seo": {
+    "titulo": "Autoescuela Raval · Autoescuelas",
+    "descripcion": "Autoescuela Raval es un negocio ficticio de Autoescuelas."
+  },
+  "id": "catalogo-autoescuela",
+  "nombre": "Autoescuela Raval",
+  "sector": "autoescuela",
+  "plan": "IDEARK Premium"
+}

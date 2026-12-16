@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Canet d'en Berenguer",
+    "Faura"
+  ],
+  "contacto": {
+    "telefono": "60010008",
+    "email": "prueba08@example.com",
+    "direccion": "Calle Ejemplo 8, Canet d'en Berenguer"
+  },
+  "legal": {
+    "titular": "Fontanería Clara",
+    "nif": "X000000008",
+    "direccion": "Calle Ejemplo 8"
+  },
+  "seo": {
+    "titulo": "Fontanería Clara · Fontaneros",
+    "descripcion": "Fontanería Clara es un negocio ficticio de Fontaneros."
+  },
+  "id": "catalogo-fontanero",
+  "nombre": "Fontanería Clara",
+  "sector": "fontanero",
+  "plan": "IDEARK Start"
+}

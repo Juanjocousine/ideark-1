@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "ficticio": true,
+  "municipios": [
+    "Gilet",
+    "Petrés"
+  ],
+  "contacto": {
+    "telefono": "60010005",
+    "email": "prueba05@example.com",
+    "direccion": "Calle Ejemplo 5, Gilet"
+  },
+  "legal": {
+    "titular": "Dental Mar Blau",
+    "nif": "X000000005",
+    "direccion": "Calle Ejemplo 5"
+  },
+  "seo": {
+    "titulo": "Dental Mar Blau · Clínicas y consultas",
+    "descripcion": "Dental Mar Blau es un negocio ficticio de Clínicas y consultas."
+  },
+  "id": "catalogo-clinica",
+  "nombre": "Dental Mar Blau",
+  "sector": "clinica",
+  "plan": "IDEARK Start"
+}

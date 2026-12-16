@@ -1,0 +1,10 @@
+{
+  "id": "mision-presupuesto-01",
+  "tipo": "presupuesto",
+  "ficha": {
+    "nombre": "Obrador de prueba",
+    "sector": "panaderia",
+    "plan": "IDEARK Start",
+    "horas": 4
+  }
+}

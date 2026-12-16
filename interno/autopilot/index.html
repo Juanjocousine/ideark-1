@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bandeja local de misiones · Ideark</title>
+<style>
+body{margin:0;font:16px/1.5 "Segoe UI",sans-serif;background:#080c14;color:#e8edf5}
+main{width:min(800px,calc(100% - 32px));margin:24px auto}
+textarea{width:100%;min-height:180px;background:#0d1422;color:inherit;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;font:14px/1.4 ui-monospace,monospace}
+.mu{color:#8a96a8}a{color:#00e5ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Bandeja local</h1>
+<p class="mu">No habla con HP SERVER02 ni con otro equipo. No abre un puerto. Una misión es un JSON en <code>interno/autopilot/entrada/</code>. El adaptador la ejecuta en este ordenador y deja el resultado en <code>salida/</code>.</p>
+<p>Tipos admitidos: <code>presupuesto</code>, <code>generar</code>, <code>validar</code>, <code>estado</code>. Cualquier otra cosa, incluida una orden de terminal, se rechaza.</p>
+<h2>Misión de ejemplo</h2>
+<textarea readonly>{
+  "id": "mision-presupuesto-01",
+  "tipo": "presupuesto",
+  "ficha": { "nombre": "Obrador de prueba", "sector": "panaderia", "plan": "IDEARK Start", "horas": 4 }
+}</textarea>
+<p class="mu">Para el móvil, más adelante y con autorización: Cursor documenta agentes en la nube por el SDK (<code>@cursor/sdk</code> o <code>cursor_sdk</code>) y por la API <code>/v1/agents</code>, con clave explícita, sin cargar la configuración ambiente, y con el permiso de revisión desactivado solo en integración continua si nadie tiene que aprobar. Las automatizaciones programadas van por el editor de Automations y el cálculo en la nube del panel de Cursor. Esta bandeja no usa ninguna de esas vías. El permiso de esta sesión sigue activo: una acción sensible se para y no se desactiva.</p>
+<p><a href="salida/indice.json">Último índice, si ya se ha ejecutado</a> · <a href="../fabrica/catalogo/">Catálogo</a> · <a href="../panel/">Panel</a></p>
+</main>
+</body>
+</html>
