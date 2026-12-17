@@ -145,7 +145,7 @@ function indiceCatalogo(fichas) {
   const cards = fichas.map((f) => `<a class="card" href="${f.id}/"><strong>${f.nombre}</strong><span>${SECTORES[f.sector].actividad}</span><span>${f.plan} · ${PLANES[f.plan].paginas} páginas</span></a>`).join("");
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Catálogo de 15 sectores · local</title>
 <style>body{margin:0;font:16px/1.5 "Segoe UI",sans-serif;background:#080c14;color:#e8edf5}main{width:min(1000px,calc(100% - 32px));margin:24px auto}a{color:inherit;text-decoration:none}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{display:grid;gap:4px;background:#111927;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px}.card span{color:#8a96a8}@media(max-width:800px){.g{grid-template-columns:1fr}}</style></head>
-<body><main><h1>Quince sectores</h1><p>Negocios ficticios. Base de fabricación, fuera del escaparate. Cada diseño cambia de composición, no solo de color.</p><div class="g">${cards}</div></main></body></html>`;
+<body><main><h1>Quince sectores</h1><p>Negocios ficticios. Cada uno enlaza al presupuesto de Ideark. Cada diseño cambia de composición, no solo de color.</p><div class="g">${cards}</div></main></body></html>`;
   fs.mkdirSync(catalogo, { recursive: true });
   fs.writeFileSync(path.join(catalogo, "index.html"), html, "utf8");
 }

@@ -1,8 +1,20 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidata lista para vender. Producción sin publicar.",
+  "estado": "Publicación autorizada de feature/ideark-50-salida en ideark.es.",
   "actualizado": "2026-12-17",
   "historial": [
+    {
+      "fecha": "2026-12-17",
+      "hecho": [
+        "Dirección autorizó publicar la candidata. La recuperación queda en el commit 6e8c039.",
+        "Las 15 demos ficticias se enlazan desde la portada y siguen en noindex."
+      ],
+      "pendiente": [
+        "La cuenta de la transferencia la da la gestoría.",
+        "Los contratos siguen sin validar y no se entregan."
+      ],
+      "nota": "Sin Stripe y sin gastos. Si falla, se vuelve al deploy de 6e8c039."
+    },
     {
       "fecha": "2026-12-17",
       "hecho": [
