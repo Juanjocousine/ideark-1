@@ -1,8 +1,25 @@
 {
   "dominio": "ideark.es",
-  "estado": "Activa",
-  "actualizado": "2026-10-02",
+  "estado": "Candidato comercial en rama de pruebas",
+  "actualizado": "2026-12-19",
   "historial": [
+    {
+      "fecha": "2026-12-19",
+      "hecho": [
+        "Auditoría de activos Ideark: web estática, GitHub, Data Hub, Comercial 0.4.4 e IDEARK-50.",
+        "Rama ops/mision-01-activacion con presupuesto, briefing, proceso, cuotas, demo y /ops.",
+        "Calculadora a tarifas publicadas, captación 14×13 sin contactar, puente Control.",
+        "Pruebas locales. Sin publicar, sin cobros y sin tocar Magnexo, Multiservicios ni OficioActivo."
+      ],
+      "pendiente": [
+        "Autorización para publicar la rama.",
+        "NIF en aviso legal e IVA en tarifas, con asesoría.",
+        "IDs de medición en js/config.js.",
+        "Pasarela de cobro cuando se autorice.",
+        "Revisión humana del Data Hub antes de cualquier outbound."
+      ],
+      "nota": "Misión 01: candidato navegable en local, no está en producción."
+    },
     {
       "fecha": "2026-10-02",
       "hecho": [

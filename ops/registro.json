@@ -1,0 +1,35 @@
+{
+  "mision": "01-activacion-comercial",
+  "fecha": "2026-12-19",
+  "rama": "ops/mision-01-activacion",
+  "avances": [
+    "Auditoría de ideark.es, GitHub JuanJoseSanchezCosin/ideark, Netlify no enlazado a esta CLI, Data Hub, Ideark Comercial y IDEARK-50.",
+    "Rama de pruebas ops/mision-01-activacion. Candidato: presupuesto, briefing, proceso, cuotas, demo, ops.",
+    "Calculadora con tarifas publicadas. Formulario briefing-ideark. Captación 14×13 sin datos de terceros.",
+    "Puente Control: estado-panel.json + ops/control-bridge.json. CRM y Hub no tocados."
+  ],
+  "decisiones": [
+    "No desplegar a ideark.es.",
+    "No inventar NIF, IVA, clientes, MRR ni testimonios.",
+    "No copiar fichas OSM ni el estudio de Maps al repo público.",
+    "Demo = landings propias de Ideark, no webs de clientes.",
+    "Recurrente = las tres cuotas ya publicadas (9 / 149 / 199)."
+  ],
+  "pruebas": [
+    "ops/_test_mision01.py: OK (47 HTML; PRO año 1 2678 €; Premium 3887 €).",
+    "http://127.0.0.1:8765: 200 en /, /presupuesto, /briefing, /demo, /mantenimiento, /como-trabajamos, /ops/, /ops/captacion.html, /contacto, /empezar, /web-para-fontaneros.",
+    "Calculadora PRO: 890 € + 149 €/mes, reserva 200 €, año 1 2678 €.",
+    "Calculadora Plan Web: 399 €, 0 €/mes, reserva 100 €, upgrade 491 €.",
+    "Briefing: form briefing-ideark y prompt Cursor sin enviar.",
+    "Captación: 182 consultas; filtro Sagunto = 13. Cero fichas de empresas.",
+    "Producción ideark.es/diseno-web-sagunto: title aún 'Desde 199€'. Local ya 399 €. No se despliega."
+  ],
+  "bloqueos": [
+    "La cuenta Netlify de la CLI (ideark-268) no es el sitio de ideark.es.",
+    "Tracking IDs vacíos: no hay medición de leads.",
+    "NIF ausente en aviso legal. IVA no indicado.",
+    "Producción indexada aún puede mostrar 199€ en Sagunto si el deploy de 399€ no está en el sitio real.",
+    "Data Hub: 0 fichas listas. Outbound jurídico abierto.",
+    "Cobros: no hay pasarela. Contratación solo WhatsApp/transferencia manual."
+  ]
+}

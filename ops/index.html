@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones Ideark — entorno de pruebas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/favicon.ico?v=20260919" sizes="any">
+    <meta name="theme-color" content="#080c14">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#080c14;--bg2:#0d1422;--bg3:#111927;--accent:#00e5ff;--text:#e8edf5;--text2:#8a96a8;--border:rgba(255,255,255,.07);--warn:#f59e0b}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+        .banner{background:#3b2a00;color:#fde68a;padding:10px 20px;font-size:.85rem;text-align:center}
+        .wrap{max-width:960px;margin:0 auto;padding:36px 24px 80px}
+        h1{font-family:'Syne',sans-serif;font-size:1.8rem;margin:12px 0}
+        h2{font-family:'Syne',sans-serif;font-size:1.1rem;margin:28px 0 10px}
+        p,li{color:var(--text2)}
+        a{color:var(--accent)}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px}
+        .card h3{font-size:1rem;margin-bottom:6px;color:#fff}
+        ul{margin:8px 0 0 18px}
+        code{font-size:.82rem;color:#fff}
+        @media(max-width:700px){.grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="banner">Entorno de pruebas · noindex · 0 € · no producción · no contactar empresas · no activar cobros</div>
+<div class="wrap">
+    <p style="color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Misión 01 · 2026-12-19</p>
+    <h1>Centro de operaciones comercial</h1>
+    <p>Candidato navegable de ideark.es. No sustituye a Ideark Comercial ni al Data Hub. No comparte datos con Magnexo, Multiservicios ni OficioActivo.</p>
+
+    <h2>Candidato público (rama, no prod)</h2>
+    <div class="grid">
+        <a class="card" href="/presupuesto"><h3>Presupuesto</h3><p>Calculadora con tarifas publicadas.</p></a>
+        <a class="card" href="/briefing"><h3>Briefing IA</h3><p>JSON + prompt de entrega.</p></a>
+        <a class="card" href="/como-trabajamos"><h3>Proceso 14 días</h3><p>Solicitud → entrega.</p></a>
+        <a class="card" href="/mantenimiento"><h3>Cuotas</h3><p>9 / 149 / 199 € mes.</p></a>
+        <a class="card" href="/demo"><h3>Demo</h3><p>Planes y oficios reales de Ideark.</p></a>
+        <a class="card" href="/empezar"><h3>Landing /empezar</h3><p>Ya existía. Formulario Netlify.</p></a>
+    </div>
+
+    <h2>Solo interno</h2>
+    <div class="grid">
+        <a class="card" href="/ops/captacion.html"><h3>Captación</h3><p>Consultas ciudad × oficio. Cero contactos.</p></a>
+        <a class="card" href="/ops/entrega.html"><h3>Entrega IA</h3><p>Checklist y prompt.</p></a>
+        <a class="card" href="/ops/control-bridge.json"><h3>Puente Control</h3><p>JSON para el panel.</p></a>
+        <a class="card" href="/ops/registro.json"><h3>Registro de misión</h3><p>Avances, pruebas, bloqueos.</p></a>
+    </div>
+
+    <h2>Inventario tocado (esta misión)</h2>
+    <ul>
+        <li>Repo: <code>JuanJoseSanchezCosin/ideark</code> — rama <code>ops/mision-01-activacion</code></li>
+        <li>Sitio estático Netlify. Producción: ideark.es. Esta rama no se publica.</li>
+        <li>CRM existente: carpeta <code>Ideark_Comercial</code> 0.4.4 — no modificado</li>
+        <li>Hub: <code>IDEARK-DATA-HUB</code> 1.0.0 — 0 fichas listas para contactar</li>
+        <li>Materiales: <code>IDEARK-50</code> — no copiados</li>
+        <li>Panel: <code>estado-panel.json</code> (Ideark Control)</li>
+    </ul>
+
+    <h2>Límites vigentes</h2>
+    <ul>
+        <li>Presupuesto 0 €. Tracking IDs vacíos a propósito.</li>
+        <li>NIF no está en aviso legal. IVA no está indicado en tarifas.</li>
+        <li>Producción aún puede mostrar precios antiguos (199 €) si no se ha desplegado el commit de 399 €. No se despliega desde aquí.</li>
+    </ul>
+</div>
+</body>
+</html>

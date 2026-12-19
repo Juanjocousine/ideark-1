@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto web en 1 minuto | Ideark</title>
+    <meta name="description" content="Calcula el presupuesto de tu web con las tarifas publicadas de Ideark. Plan Web 399€, PRO 890€ + 149€/mes, Premium 1.499€ + 199€/mes. Sin cobro en esta página.">
+    <link rel="canonical" href="https://ideark.es/presupuesto">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="/favicon.ico?v=20260919" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260919">
+    <meta name="theme-color" content="#080c14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root{--bg:#080c14;--bg2:#0d1422;--bg3:#111927;--accent:#00e5ff;--text:#e8edf5;--text2:#8a96a8;--border:rgba(255,255,255,.07)}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+        nav{padding:18px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(8,12,20,.92);z-index:20}
+        .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+        .logo img{width:40px;height:40px;border-radius:50%;margin-right:10px}
+        .logo span{color:var(--accent)}
+        .nav-links{display:flex;gap:22px;align-items:center}
+        .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;font-weight:500}
+        .nav-links a:hover{color:#fff}
+        .nav-wa{background:#25d366;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:.88rem}
+        .wrap{max-width:1040px;margin:0 auto;padding:48px 24px 100px}
+        .tag{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+        h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin:12px 0 10px;letter-spacing:-.5px}
+        .lead{color:var(--text2);max-width:640px;margin-bottom:28px}
+        .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+        form, .result{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:28px}
+        label{display:block;font-size:.78rem;font-weight:600;color:var(--text2);margin:0 0 8px;text-transform:uppercase;letter-spacing:.4px}
+        input,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text);font:inherit;margin-bottom:16px}
+        .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
+        .num{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+        .num b{display:block;font-family:'Syne',sans-serif;font-size:1.35rem;color:#fff}
+        .num span{font-size:.78rem;color:var(--text2)}
+        .nota{font-size:.82rem;color:var(--text2);margin:12px 0 18px}
+        .btns{display:flex;gap:10px;flex-wrap:wrap}
+        .btn-p,.btn-s{border:none;border-radius:10px;padding:13px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font:inherit}
+        .btn-p{background:var(--accent);color:#080c14}
+        .btn-s{background:transparent;color:var(--text);border:1px solid var(--border)}
+        pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:.82rem;color:var(--text2);margin-top:16px}
+        footer{border-top:1px solid var(--border);padding:22px 30px;color:var(--text2);font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+        footer a{color:var(--text2);text-decoration:none}
+        footer a:hover{color:var(--accent)}
+        @media(max-width:800px){.grid{grid-template-columns:1fr}.nav-links a:not(.nav-wa){display:none}}
+        @media print{nav,.btns,footer{display:none}body{background:#fff;color:#000}form,.result{border:1px solid #ccc;background:#fff}}
+    </style>
+    <meta property="og:title" content="Presupuesto web | Ideark">
+    <meta property="og:description" content="Calcula el presupuesto con las tarifas publicadas. Sin cobro en esta página.">
+    <meta property="og:image" content="https://ideark.es/og-image.png">
+</head>
+<body>
+<nav>
+    <a href="/" class="logo" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="40" height="40">ide<span>ark</span></a>
+    <div class="nav-links">
+        <a href="/demo">Demo</a>
+        <a href="/como-trabajamos">Cómo</a>
+        <a href="/mantenimiento">Cuotas</a>
+        <a href="/briefing">Briefing</a>
+        <a class="nav-wa" href="https://wa.me/34611661557?text=Hola,%20quiero%20un%20presupuesto%20de%20web" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+</nav>
+<div class="wrap">
+    <p class="tag">Tarifas publicadas · sin cobro aquí</p>
+    <h1>Presupuesto cerrado con los precios de la web</h1>
+    <p class="lead">Elige plan y ciudad. Sale el alta, la reserva y el total del primer año. No hay pasarela de pago. El siguiente paso es WhatsApp o el formulario.</p>
+    <div class="grid">
+        <form id="calc" autocomplete="on">
+            <label for="negocio">Nombre del negocio</label>
+            <input id="negocio" name="negocio" placeholder="Ej. tu oficio y pueblo">
+            <label for="oficio">Oficio</label>
+            <select id="oficio" name="oficio"></select>
+            <label for="ciudad">Ciudad</label>
+            <select id="ciudad" name="ciudad"></select>
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan">
+                <option value="web">Plan Web — 399€ una vez</option>
+                <option value="pro" selected>PRO — 890€ + 149€/mes</option>
+                <option value="premium">Premium — 1.499€ + 199€/mes</option>
+            </select>
+            <label for="paginas">Páginas que necesitas</label>
+            <input id="paginas" name="paginas" type="number" min="1" max="40" value="8">
+            <p class="nota">Si pides más páginas que las del plan, el total no suma extras automáticos: hay que cotizarlas. Esta pantalla no inventa precios.</p>
+            <div class="btns">
+                <button type="button" class="btn-p" id="btnWa"><i class="fab fa-whatsapp"></i> Enviar por WhatsApp</button>
+                <button type="button" class="btn-s" id="btnPrint">Imprimir / PDF</button>
+                <a class="btn-s" href="/briefing">Seguir al briefing</a>
+            </div>
+        </form>
+        <div class="result">
+            <p class="tag">Resultado</p>
+            <div class="nums">
+                <div class="num"><b id="rAlta">—</b><span>Alta</span></div>
+                <div class="num"><b id="rMes">—</b><span>Cuota mensual</span></div>
+                <div class="num"><b id="rReserva">—</b><span>Reserva</span></div>
+                <div class="num"><b id="rAnio">—</b><span>Año 1 a tarifa publicada</span></div>
+            </div>
+            <pre id="rTexto"></pre>
+        </div>
+    </div>
+</div>
+<footer>
+    <p>© 2026 Ideark · Faura, junto a Sagunto</p>
+    <p><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></p>
+</footer>
+<script src="/js/comercial.js"></script>
+<script>
+(function(){
+  var C = IDEARK_COMERCIAL;
+  var oficio = document.getElementById("oficio");
+  var ciudad = document.getElementById("ciudad");
+  C.SECTORES.forEach(function(s){ oficio.appendChild(new Option(s.nombre, s.nombre)); });
+  C.CIUDADES.forEach(function(s){ ciudad.appendChild(new Option(s.nombre, s.nombre)); });
+  function datos(){
+    return { negocio: document.getElementById("negocio").value, oficio: oficio.value, ciudad: ciudad.value };
+  }
+  function pintar(){
+    var c = C.calcular({ plan: document.getElementById("plan").value, paginas: document.getElementById("paginas").value });
+    document.getElementById("rAlta").textContent = C.euros(c.alta);
+    document.getElementById("rMes").textContent = c.mensual ? C.euros(c.mensual) + "/mes" : "0€";
+    document.getElementById("rReserva").textContent = C.euros(c.reserva);
+    document.getElementById("rAnio").textContent = C.euros(c.anio1);
+    document.getElementById("rTexto").textContent = C.textoPresupuesto(c, datos());
+    return c;
+  }
+  document.getElementById("calc").addEventListener("input", pintar);
+  document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
+  document.getElementById("btnWa").addEventListener("click", function(){
+    var c = pintar();
+    window.open(C.waUrl("Hola, vengo del presupuesto de ideark.es.\n\n" + C.textoPresupuesto(c, datos())), "_blank", "noopener");
+  });
+  pintar();
+})();
+</script>
+<script src="/js/config.js"></script>
+<script src="/js/consent.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+</body>
+</html>

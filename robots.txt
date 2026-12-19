@@ -3,5 +3,6 @@ User-agent: *
 Allow: /
 
 Disallow: /gracias
+Disallow: /ops/
 
 Sitemap: https://ideark.es/sitemap.xml

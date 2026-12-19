@@ -1,0 +1,42 @@
+{
+  "origen": "ideark.es",
+  "sistema_panel": "estado-panel.json",
+  "mision": "01-activacion-comercial",
+  "fecha": "2026-12-19",
+  "produccion": false,
+  "rama": "ops/mision-01-activacion",
+  "presupuesto_autorizado_eur": 0,
+  "candidato_local": true,
+  "urls_candidatas": [
+    "/presupuesto",
+    "/briefing",
+    "/como-trabajamos",
+    "/mantenimiento",
+    "/demo",
+    "/ops/"
+  ],
+  "crm": {
+    "nombre": "Ideark_Comercial",
+    "version_documentada": "0.4.4",
+    "modificado_en_esta_mision": false,
+    "nota": "La web no escribe en Supabase. El puente es este JSON más estado-panel.json."
+  },
+  "hub": {
+    "nombre": "IDEARK-DATA-HUB",
+    "version_documentada": "1.0.0",
+    "fichas_listas_para_contactar": 0,
+    "modificado_en_esta_mision": false
+  },
+  "tracking": {
+    "ga4": false,
+    "gtm": false,
+    "meta_pixel": false,
+    "google_ads": false
+  },
+  "limites": [
+    "No publicar en producción",
+    "No contactar empresas reales",
+    "No activar cobros",
+    "No modificar Magnexo, Multiservicios ni OficioActivo"
+  ]
+}

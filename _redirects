@@ -137,5 +137,11 @@
 /aviso-legal    /aviso-legal.html   200
 /privacidad     /privacidad.html    200
 /cookies        /cookies.html       200
+/presupuesto    /presupuesto.html   200
+/briefing       /briefing.html      200
+/como-trabajamos /como-trabajamos.html 200
+/mantenimiento  /mantenimiento.html 200
+/demo           /demo.html          200
+/ops            /ops/index.html     200
 
 /estado-panel.json  /404.html  404!

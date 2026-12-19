@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captación — pruebas Ideark</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/favicon.ico?v=20260919" sizes="any">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--accent:#00e5ff;--text:#e8edf5;--text2:#8a96a8;--border:rgba(255,255,255,.07)}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+        .banner{background:#3b2a00;color:#fde68a;padding:10px 20px;font-size:.85rem;text-align:center}
+        .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+        h1{font-family:'Syne',sans-serif;font-size:1.6rem;margin:10px 0}
+        p,li{color:var(--text2)}
+        a{color:var(--accent)}
+        select{background:#0d1422;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:0 8px 16px 0}
+        table{width:100%;border-collapse:collapse;font-size:.85rem}
+        th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left}
+        th{color:var(--text2);font-weight:600}
+        .ok{color:var(--accent);font-size:.85rem;margin:12px 0}
+    </style>
+</head>
+<body>
+<div class="banner">No contactar. No abrir campañas. Solo consultas de investigación manual. Data Hub: 0 fichas revisadas.</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a></p>
+    <h1>Sistema de captación (sin envío)</h1>
+    <p>Genera las 182 combinaciones de las 14 ciudades y 13 oficios que ya tienen landing en ideark.es. Sirve para inbound (la empresa llega sola) y para investigación posterior. No hay nombres, teléfonos ni emails de terceros.</p>
+    <ul>
+        <li>Inbound ya vivo: formulario Netlify <code>contacto-ideark</code>, WhatsApp 611 661 557, Facebook ideark.dev, GBP como SAB.</li>
+        <li>Outbound: bloqueado. El Hub no entrega fichas hasta revisión humana, Lista Robinson y criterio jurídico.</li>
+        <li>Contrato Radar↔CRM: diseño en Data Hub. No activado.</li>
+        <li>No se usa el estudio de Google Maps (38.262 fichas) como base propia.</li>
+    </ul>
+    <p class="ok" id="resumen"></p>
+    <label>Ciudad <select id="ciudad"><option value="">Todas</option></select></label>
+    <label>Oficio <select id="sector"><option value="">Todos</option></select></label>
+    <table>
+        <thead><tr><th>Oficio</th><th>Ciudad</th><th>Consulta</th><th>Landing</th></tr></thead>
+        <tbody id="tbody"></tbody>
+    </table>
+</div>
+<script src="/js/comercial.js"></script>
+<script>
+(function(){
+  var C = IDEARK_COMERCIAL;
+  var cSel = document.getElementById("ciudad");
+  var sSel = document.getElementById("sector");
+  C.CIUDADES.forEach(function(c){ cSel.appendChild(new Option(c.nombre, c.slug)); });
+  C.SECTORES.forEach(function(s){ sSel.appendChild(new Option(s.nombre, s.slug)); });
+  function pintar(){
+    var rows = C.consultasCaptacion(cSel.value, sSel.value);
+    document.getElementById("resumen").textContent = rows.length + " consultas. Cero destinos de contacto.";
+    document.getElementById("tbody").innerHTML = rows.map(function(r){
+      return "<tr><td>"+r.sector+"</td><td>"+r.ciudad+"</td><td>"+r.consulta+"</td><td><a href='"+r.landing+"'>"+r.landing+"</a></td></tr>";
+    }).join("");
+  }
+  cSel.onchange = sSel.onchange = pintar;
+  pintar();
+})();
+</script>
+</body>
+</html>
