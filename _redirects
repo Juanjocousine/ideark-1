@@ -143,5 +143,8 @@
 /mantenimiento  /mantenimiento.html 200
 /demo           /demo.html          200
 /ops            /ops/index.html     200
+/ops/flujo      /ops/flujo/index.html 200
+/ops/fabrica    /ops/fabrica/index.html 200
+/demo-ficticio/taller-el-palmar /demo-ficticio/taller-el-palmar.html 200
 
 /estado-panel.json  /404.html  404!

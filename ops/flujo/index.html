@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recorrido comercial de pruebas | Ideark</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/favicon.ico?v=20260919" sizes="any">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--a:#00e5ff;--t:#e8edf5;--m:#8a96a8;--bd:rgba(255,255,255,.08);--warn:#f59e0b}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+        .banner{background:#3b2a00;color:#fde68a;padding:10px 16px;font-size:.85rem;text-align:center}
+        .wrap{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+        h1{font-size:1.5rem;margin:8px 0}
+        h2{font-size:1.15rem;margin:0 0 10px}
+        p,li{color:var(--m)}
+        a{color:var(--a)}
+        .steps{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+        .steps button{background:var(--bg3);border:1px solid var(--bd);color:var(--m);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:.75rem}
+        .steps button.on{background:var(--a);color:#080c14;border-color:var(--a)}
+        .card{background:var(--bg3);border:1px solid var(--bd);border-radius:16px;padding:22px}
+        label{display:block;font-size:.78rem;color:var(--m);margin:10px 0 6px;text-transform:uppercase}
+        input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:#0d1422;color:var(--t)}
+        textarea{min-height:80px}
+        .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+        button.p,button.s,a.p,a.s{padding:12px 16px;border-radius:10px;font-weight:700;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+        button.p,a.p{background:var(--a);color:#080c14}
+        button.s,a.s{background:transparent;color:var(--t);border:1px solid var(--bd)}
+        pre{white-space:pre-wrap;background:#0d1422;border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:.8rem;color:var(--m);max-height:280px;overflow:auto}
+        .ok{color:var(--a);font-size:.9rem;margin-top:8px}
+        .warn{color:var(--warn);font-size:.85rem}
+        @media(max-width:700px){.row{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="banner">SIMULACIÓN · 0 € · no hay TPV · no se escribe en Ideark Comercial ni en Netlify Forms · empresa demo = ficticia</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a> · <a href="/ops/control.html">Control</a></p>
+    <h1>Recorrido comercial automatizado</h1>
+    <p>Diez pasos. El estado vive en este navegador. Dirección General lo ve en Control.</p>
+    <div class="steps" id="steps"></div>
+    <div class="card" id="panel"></div>
+</div>
+<script src="/js/comercial.js"></script>
+<script src="/js/pipeline.js"></script>
+<script src="/js/fabrica.js?v=m02"></script>
+<script>
+(function(){
+  var P = IDEARK_PIPELINE, C = IDEARK_COMERCIAL, F = IDEARK_FABRICA;
+  var panel = document.getElementById("panel");
+  var stepsEl = document.getElementById("steps");
+
+  function exp(){ return P.leer(); }
+  function go(id){ var e = P.marcar(exp(), id); render(); return e; }
+
+  function nav(){
+    var e = exp();
+    stepsEl.innerHTML = P.STEPS.map(function(s){
+      return "<button data-id=\""+s.id+"\" class=\""+(e.paso===s.id?"on":"")+"\">"+s.n+". "+s.titulo+"</button>";
+    }).join("");
+    stepsEl.querySelectorAll("button").forEach(function(b){
+      b.onclick = function(){ e.paso = b.getAttribute("data-id"); P.guardar(e); render(); };
+    });
+  }
+
+  function htmlDescubrir(){
+    return "<h2>1. El cliente descubre Ideark</h2><p>Entrada inbound: Google, landings de oficio, WhatsApp o /empezar. Esta simulación no abre producción.</p><p>Siguiente: elegir plan. Las tarifas públicas no cambian.</p><div class=\"btns\"><button class=\"p\" id=\"n\">Elegir servicio</button><button class=\"s\" id=\"demo\">Cargar empresa ficticia</button><button class=\"s\" id=\"rst\">Reiniciar expediente</button></div>";
+  }
+  function htmlServicio(){
+    return "<h2>2. Selecciona el servicio</h2><p class=\"warn\">La cuota 59 €/mes es escenario interno. No está a la venta.</p><label>Plan</label><select id=\"plan\"><option value=\"web\">Plan Web — 399€ (publicado)</option><option value=\"pro\" selected>PRO — 890€ + 149€/mes (publicado)</option><option value=\"premium\">Premium — 1.499€ + 199€/mes (publicado)</option><option value=\"c59\">Escenario 59€/mes — NO PUBLICADO</option></select><div class=\"btns\"><button class=\"p\" id=\"n\">Solicitar información</button></div>";
+  }
+  function htmlSolicitud(){
+    var d = exp().datos || {};
+    return "<h2>3. Solicita información</h2><p>No se envía a Netlify. Queda en el expediente local.</p><div class=\"row\"><div><label>Nombre comercial</label><input id=\"negocio\" value=\""+(d.negocio||"")+"\"></div><div><label>Persona</label><input id=\"persona\" value=\""+(d.persona||"")+"\"></div></div><div class=\"row\"><div><label>Teléfono</label><input id=\"telefono\" value=\""+(d.telefono||"")+"\"></div><div><label>Email</label><input id=\"email\" value=\""+(d.email||"")+"\"></div></div><div class=\"row\"><div><label>Oficio</label><input id=\"oficio\" value=\""+(d.oficio||"")+"\"></div><div><label>Ciudad</label><input id=\"ciudad\" value=\""+(d.ciudad||"")+"\"></div></div><label><input type=\"checkbox\" id=\"priv\" required> Privacidad aceptada (prueba)</label><div class=\"btns\"><button class=\"p\" id=\"n\">Registrar en CRM de pruebas</button></div>";
+  }
+  function htmlCRM(){
+    var e = exp();
+    return "<h2>4. Registro automático (sandbox)</h2><p>CSV compatible con el importador de Ideark Comercial 0.4.4. <strong>No se importa solo.</strong> Dirección General puede descargarlo. El CRM real no se modifica.</p><pre>"+P.csvCRM(e).replace(/</g,"&lt;")+"</pre><p class=\"ok\">Expediente "+e.id+(e.crm?" · registrado "+e.crm.t:"")+"</p><div class=\"btns\"><button class=\"p\" id=\"n\">Ver propuesta</button><button class=\"s\" id=\"csv\">Descargar CSV</button></div>";
+  }
+  function htmlPropuesta(){
+    var e = exp();
+    var plan = (e.datos||{}).plan || "pro";
+    var map = {web:"web",pro:"pro",premium:"premium",c59:"web"};
+    var c = C.calcular({plan: map[plan]||"pro", paginas:5});
+    var extra = plan==="c59" ? "\nESCENARIO INTERNO 59€/mes, alta 0. No es tarifa pública." : "";
+    return "<h2>5. Propuesta comercial simulada</h2><pre>"+C.textoPresupuesto(c, e.datos)+extra+"</pre><div class=\"btns\"><button class=\"p\" id=\"n\">Aceptar condiciones</button></div>";
+  }
+  function htmlCond(){
+    return "<h2>6. Acepta las condiciones</h2><p>Borrador. No sustituye contrato revisado por un abogado.</p><label><input type=\"checkbox\" id=\"c1\"> He leído el aviso legal de prueba</label><label><input type=\"checkbox\" id=\"c2\"> Entiendo que el pago de este recorrido es simulado</label><label><input type=\"checkbox\" id=\"c3\"> No hay permanencia en las cuotas publicadas</label><p class=\"warn\" id=\"err\"></p><div class=\"btns\"><button class=\"p\" id=\"n\">Ir al pago simulado</button></div>";
+  }
+  function htmlPago(){
+    return "<h2>7. Pago simulado</h2><p class=\"warn\">No hay Redsys ni Stripe. Cualquier número vale si tiene 16 dígitos. No sale dinero.</p><label>Titular</label><input id=\"tit\" placeholder=\"María Demo\"><label>Tarjeta (simulación)</label><input id=\"card\" placeholder=\"4242424242424242\" maxlength=\"19\"><label>Caducidad</label><input id=\"cad\" placeholder=\"12/28\"><div class=\"btns\"><button class=\"p\" id=\"n\">Simular cobro</button></div><p class=\"ok\" id=\"msg\"></p>";
+  }
+  function htmlBrief(){
+    var d = Object.assign({}, P.DEMO, exp().datos);
+    return "<h2>8. Briefing</h2><p>Se rellena con el expediente. Puedes ajustar. Luego se genera la web demo.</p><label>Servicios</label><textarea id=\"servicios\">"+(d.servicios||"")+"</textarea><label>Zona</label><input id=\"zona\" value=\""+(d.zona||"")+"\"><label>Horario</label><input id=\"horario\" value=\""+(d.horario||"")+"\"><label>Notas / identidad</label><textarea id=\"notas\">"+(d.notas||"")+"</textarea><div class=\"btns\"><button class=\"p\" id=\"n\">Crear tarea de producción</button></div>";
+  }
+  function htmlProd(){
+    var e = exp();
+    var html = (e.produccion_tarea && e.produccion_tarea.html) || "";
+    var checks = html ? F.qa(html, e.briefing || {}) : [];
+    var lista = checks.map(function(c){ return "<li>"+(c.ok?"OK":"FALLO")+" — "+c.msg+"</li>"; }).join("");
+    return "<h2>9. Tarea de producción</h2><p>Prototipo de fábrica: HTML generado en el navegador + prompt para Cursor.</p><ul>"+lista+"</ul><div class=\"btns\"><button class=\"p\" id=\"n\">Abrir Control</button><a class=\"s\" href=\"/ops/fabrica/\">Fábrica</a><a class=\"s\" href=\"/demo-ficticio/taller-el-palmar.html\" target=\"_blank\" rel=\"noopener\">Web demo ficticia</a></div>";
+  }
+  function htmlControl(){
+    return "<h2>10. Dirección General supervisa</h2><p>El expediente está en localStorage y en Control. No hay que estar en el WhatsApp para ver el estado.</p><div class=\"btns\"><a class=\"p\" href=\"/ops/control.html\">Abrir IDEARK Control (pruebas)</a><button class=\"s\" id=\"rst\">Nuevo expediente</button></div>";
+  }
+
+  function bindDescubrir(){
+    document.getElementById("n").onclick = function(){ go("servicio"); };
+    document.getElementById("demo").onclick = function(){
+      var e = exp(); e.datos = Object.assign({}, P.DEMO, {plan:"pro", ficticio:true}); P.guardar(e); go("servicio");
+    };
+    document.getElementById("rst").onclick = function(){ P.reset(); render(); };
+  }
+  function bindServicio(){
+    document.getElementById("n").onclick = function(){
+      var e = exp(); e.datos = e.datos || {}; e.datos.plan = document.getElementById("plan").value; P.guardar(e); go("solicitud");
+    };
+  }
+  function bindSolicitud(){
+    document.getElementById("n").onclick = function(){
+      var e = exp(); e.datos = e.datos || {};
+      ["negocio","persona","telefono","email","oficio","ciudad"].forEach(function(k){ e.datos[k] = document.getElementById(k).value.trim(); });
+      if(!e.datos.negocio || !e.datos.telefono){ alert("Faltan nombre y teléfono (prueba)."); return; }
+      P.guardar(e); go("crm");
+    };
+  }
+  function bindCRM(){
+    var e = exp();
+    if(!e.crm){ e.crm = { t: new Date().toISOString(), sandbox: true, destino: "localStorage + CSV, no Supabase" }; P.guardar(e); }
+    document.getElementById("n").onclick = function(){
+      e = exp();
+      var plan = (e.datos||{}).plan || "pro";
+      e.propuesta = { plan: plan, t: new Date().toISOString(), simulada: true };
+      P.guardar(e); go("propuesta");
+    };
+    document.getElementById("csv").onclick = function(){ P.descargar("ideark-crm-prueba.csv", P.csvCRM(exp()), "text/csv"); };
+  }
+  function bindPropuesta(){ document.getElementById("n").onclick = function(){ go("condiciones"); }; }
+  function bindCond(){
+    document.getElementById("n").onclick = function(){
+      if(!document.getElementById("c1").checked || !document.getElementById("c2").checked || !document.getElementById("c3").checked){
+        document.getElementById("err").textContent = "Marca las tres casillas."; return;
+      }
+      var e = exp(); e.condiciones = true; P.guardar(e); go("pago");
+    };
+  }
+  function bindPago(){
+    document.getElementById("n").onclick = function(){
+      var card = (document.getElementById("card").value||"").replace(/\s/g,"");
+      if(!/^\d{16}$/.test(card)){ document.getElementById("msg").textContent = "Pon 16 dígitos de juguete (p. ej. 4242424242424242)."; return; }
+      var e = exp();
+      e.pago = { simulado: true, importe_no_cobrado: true, t: new Date().toISOString(), ultimos4: card.slice(-4) };
+      P.guardar(e); go("briefing");
+    };
+  }
+  function bindBrief(){
+    document.getElementById("n").onclick = function(){
+      var e = exp();
+      e.briefing = Object.assign({}, e.datos, {
+        servicios: document.getElementById("servicios").value,
+        zona: document.getElementById("zona").value,
+        horario: document.getElementById("horario").value,
+        notas: document.getElementById("notas").value,
+        ficticio: true
+      });
+      var html = F.generar(e.briefing);
+      e.produccion_tarea = {
+        t: new Date().toISOString(),
+        estado: "preview",
+        html: html,
+        prompt: C.promptIA(e.briefing),
+        qa: F.qa(html, e.briefing)
+      };
+      P.guardar(e); go("produccion");
+    };
+  }
+  function bindProd(){ document.getElementById("n").onclick = function(){ go("control"); }; }
+  function bindControl(){ var b = document.getElementById("rst"); if(b) b.onclick = function(){ P.reset(); go("descubrir"); }; }
+
+  var VIEWS = {
+    descubrir: [htmlDescubrir, bindDescubrir],
+    servicio: [htmlServicio, bindServicio],
+    solicitud: [htmlSolicitud, bindSolicitud],
+    crm: [htmlCRM, bindCRM],
+    propuesta: [htmlPropuesta, bindPropuesta],
+    condiciones: [htmlCond, bindCond],
+    pago: [htmlPago, bindPago],
+    briefing: [htmlBrief, bindBrief],
+    produccion: [htmlProd, bindProd],
+    control: [htmlControl, bindControl]
+  };
+
+  function render(){
+    nav();
+    var e = exp();
+    var pair = VIEWS[e.paso] || VIEWS.descubrir;
+    panel.innerHTML = pair[0]();
+    pair[1]();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

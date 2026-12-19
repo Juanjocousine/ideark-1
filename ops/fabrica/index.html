@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fábrica IA de pruebas | Ideark</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--a:#00e5ff;--t:#e8edf5;--m:#8a96a8;--bd:rgba(255,255,255,.08)}
+        *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
+        .banner{background:#7c2d12;color:#ffedd5;padding:10px;text-align:center;font-size:.85rem}
+        .wrap{max-width:1100px;margin:0 auto;padding:20px} a{color:var(--a)}
+        .grid{display:grid;grid-template-columns:340px 1fr;gap:16px}
+        label{display:block;font-size:.75rem;color:var(--m);margin:8px 0 4px}
+        input,textarea{width:100%;padding:10px;background:#0d1422;color:#fff;border:1px solid var(--bd);border-radius:8px}
+        textarea{min-height:70px} button{margin-top:10px;padding:10px 14px;border:0;border-radius:8px;background:var(--a);font-weight:700;cursor:pointer}
+        iframe{width:100%;height:70vh;border:1px solid var(--bd);border-radius:12px;background:#fff}
+        ul{margin:8px 0 0 18px;color:var(--m);font-size:.85rem}
+        @media(max-width:800px){.grid{grid-template-columns:1fr}iframe{height:50vh}}
+    </style>
+</head>
+<body>
+<div class="banner">PREVIEW PRIVADA · noindex · si usas la ficha demo es empresa ficticia · sin fotos de trabajos reales</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a> · <a href="/demo-ficticio/taller-el-palmar.html">Demo fija Taller El Palmar</a></p>
+    <h1 style="margin:8px 0 14px">Fábrica de páginas (prototipo 0 €)</h1>
+    <div class="grid">
+        <form id="f">
+            <label>Nombre</label><input name="negocio" required>
+            <label>Oficio</label><input name="oficio">
+            <label>Ciudad</label><input name="ciudad">
+            <label>Teléfono</label><input name="telefono">
+            <label>Email</label><input name="email">
+            <label>Servicios</label><textarea name="servicios"></textarea>
+            <label>Zona</label><input name="zona">
+            <label>Horario</label><input name="horario">
+            <label>Color acento (#hex)</label><input name="acento" value="#e85d04">
+            <label>Notas identidad</label><textarea name="notas"></textarea>
+            <button type="button" id="demo">Cargar Taller El Palmar (ficticio)</button>
+            <button type="button" id="gen">Generar preview</button>
+            <button type="button" id="dl">Descargar HTML</button>
+            <ul id="qa"></ul>
+        </form>
+        <iframe id="pv" title="Vista previa privada" sandbox="allow-scripts allow-forms"></iframe>
+    </div>
+</div>
+<script src="/js/pipeline.js"></script>
+<script src="/js/fabrica.js"></script>
+<script src="/js/comercial.js"></script>
+<script>
+(function(){
+  var form = document.getElementById("f");
+  function datos(){
+    var d = {ficticio:true};
+    new FormData(form).forEach(function(v,k){ d[k]=String(v).trim(); });
+    return d;
+  }
+  function pintar(){
+    var d = datos();
+    var html = IDEARK_FABRICA.generar(d);
+    document.getElementById("pv").srcdoc = html;
+    document.getElementById("qa").innerHTML = IDEARK_FABRICA.qa(html,d).map(function(c){
+      return "<li>"+(c.ok?"OK":"FALLO")+" — "+c.msg+"</li>";
+    }).join("");
+    window._html = html;
+  }
+  document.getElementById("demo").onclick = function(){
+    var D = IDEARK_PIPELINE.DEMO;
+    Object.keys(D).forEach(function(k){ if(form[k]) form[k].value = D[k]; });
+    pintar();
+  };
+  document.getElementById("gen").onclick = pintar;
+  document.getElementById("dl").onclick = function(){
+    if(!window._html) pintar();
+    var blob = new Blob([window._html], {type:"text/html"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "preview-ficticio.html"; a.click();
+  };
+})();
+</script>
+</body>
+</html>

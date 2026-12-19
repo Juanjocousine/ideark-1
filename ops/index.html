@@ -29,9 +29,20 @@
 <body>
 <div class="banner">Entorno de pruebas · noindex · 0 € · no producción · no contactar empresas · no activar cobros</div>
 <div class="wrap">
-    <p style="color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Misión 01 · 2026-12-19</p>
+    <p style="color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Misión 02 · 2026-12-19 · rama ops/mision-02-automatizacion</p>
     <h1>Centro de operaciones comercial</h1>
-    <p>Candidato navegable de ideark.es. No sustituye a Ideark Comercial ni al Data Hub. No comparte datos con Magnexo, Multiservicios ni OficioActivo.</p>
+    <p>Candidato de pruebas. No sustituye a Ideark Comercial ni al Data Hub. No comparte datos con Magnexo, Multiservicios ni OficioActivo.</p>
+
+    <h2>Misión 02 — recorrido y fábrica</h2>
+    <div class="grid">
+        <a class="card" href="/ops/flujo/"><h3>Recorrido 10 pasos</h3><p>Descubrir → Control. Pago simulado. CRM sandbox.</p></a>
+        <a class="card" href="/ops/control.html"><h3>IDEARK Control</h3><p>Supervisión DG del expediente local.</p></a>
+        <a class="card" href="/ops/fabrica/"><h3>Fábrica IA</h3><p>Preview privada + QA automático.</p></a>
+        <a class="card" href="/demo-ficticio/taller-el-palmar.html"><h3>Demo ficticia</h3><p>Taller El Palmar. No existe.</p></a>
+        <a class="card" href="/ops/economia.html"><h3>Modelo 59 €/mes</h3><p>Comparativa y carga a 5–100 clientes.</p></a>
+        <a class="card" href="/ops/legal.html"><h3>Protección 360°</h3><p>Huecos jurídicos y fiscales.</p></a>
+        <a class="card" href="/ops/auditoria.json"><h3>Auditoría infra</h3><p>Repos, Netlify, costes.</p></a>
+    </div>
 
     <h2>Candidato público (rama, no prod)</h2>
     <div class="grid">
@@ -53,7 +64,7 @@
 
     <h2>Inventario tocado (esta misión)</h2>
     <ul>
-        <li>Repo: <code>JuanJoseSanchezCosin/ideark</code> — rama <code>ops/mision-01-activacion</code></li>
+        <li>Repo: <code>JuanJoseSanchezCosin/ideark</code> — rama <code>ops/mision-02-automatizacion</code></li>
         <li>Sitio estático Netlify. Producción: ideark.es. Esta rama no se publica.</li>
         <li>CRM existente: carpeta <code>Ideark_Comercial</code> 0.4.4 — no modificado</li>
         <li>Hub: <code>IDEARK-DATA-HUB</code> 1.0.0 — 0 fichas listas para contactar</li>
@@ -70,7 +81,7 @@
     <h2>Cómo abrir el candidato</h2>
     <ul>
         <li><code>python ops/serve.py</code> → http://127.0.0.1:8765/ops/</li>
-        <li><code>python ops/test_mision01.py</code></li>
+        <li><code>python ops/test_mision01.py</code> y <code>python ops/test_mision02.py</code></li>
     </ul>
 </div>
 </body>

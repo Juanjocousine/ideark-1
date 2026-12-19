@@ -1,0 +1,31 @@
+{
+  "mision": "02",
+  "fecha": "2026-12-19",
+  "repositorio_oficial_observado": {
+    "origin_local": "https://github.com/JuanJoseSanchezCosin/ideark.git",
+    "aviso_github_moved": "https://github.com/Juanjocousine/ideark-1.git",
+    "ecosistema_crm_cita": "https://github.com/Juanjocousine/ideark",
+    "conclusion": "Hay tres nombres. El origin que empuja este workspace es JuanJoseSanchezCosin/ideark y GitHub responde que el repo se movió a Juanjocousine/ideark-1. No se cambia el remote. No se fusiona main."
+  },
+  "netlify": {
+    "cli_esta_maquina": "ideark-268 (ecc3c707-6f5b-4afb-8f3b-febe9e3c6fe4), sin custom_domain, última nota 2026-09-13",
+    "produccion_dns": "www.ideark.es → ideark.netlify.app; apex 75.2.60.5",
+    "cuenta_cli": "no es el sitio de ideark.es",
+    "despliegue": "no se publica desde esta misión"
+  },
+  "control": {
+    "pieza_en_este_repo": ["estado-panel.json", "ops/control.html", "ops/control-bridge.json"],
+    "crm": "Ideark_Comercial 0.4.4 — no modificado; conector ideark.es→CRM es manual según ECOSISTEMA.md",
+    "central": "local puerto 8787 habitual, no tocado",
+    "radar": "paquete, no alojado verificado"
+  },
+  "costes_y_dependencias": {
+    "presupuesto_mision_eur": 0,
+    "netlify_free": "sí para estático; 300 créditos/ciclo en docs del CRM",
+    "supabase_crm": "Free, no conectado a ideark.es",
+    "tracking": "IDs vacíos",
+    "cursor": "ya usado, no se contrata nada nuevo",
+    "dominio": "ideark.es ya existe; coste anual no está en el repo"
+  },
+  "no_tocado": ["Magnexo", "Multiservicios", "OficioActivo", "producción ideark.es", "DNS"]
+}

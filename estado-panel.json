@@ -1,8 +1,24 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidato comercial en rama de pruebas",
+  "estado": "Candidato Misión 02 en rama de pruebas",
   "actualizado": "2026-12-19",
   "historial": [
+    {
+      "fecha": "2026-12-19",
+      "hecho": [
+        "Misión 02: rama ops/mision-02-automatizacion sobre la 01.",
+        "Recorrido comercial de 10 pasos con CRM sandbox, pago simulado y Control DG.",
+        "Fábrica IA y web demo ficticia Taller El Palmar. Modelo 59 €/mes solo interno.",
+        "Auditoría de repos/Netlify y huecos legales. Sin prod, sin cobros reales, sin outbound."
+      ],
+      "pendiente": [
+        "Autorización para publicar (main sigue en 199 € en Sagunto).",
+        "NIF, IVA, contrato y TPV con asesoría.",
+        "Conector Forms→CRM cuando haya Supabase propio.",
+        "Techo de clientes si se aprueba una cuota baja."
+      ],
+      "nota": "Misión 02 completada en local. No fusionar con main."
+    },
     {
       "fecha": "2026-12-19",
       "hecho": [

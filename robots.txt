@@ -4,5 +4,6 @@ Allow: /
 
 Disallow: /gracias
 Disallow: /ops/
+Disallow: /demo-ficticio/
 
 Sitemap: https://ideark.es/sitemap.xml

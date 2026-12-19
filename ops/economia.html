@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo económico comparativo | Ideark pruebas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--a:#00e5ff;--t:#e8edf5;--m:#8a96a8;--bd:rgba(255,255,255,.08)}
+        *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+        .banner{background:#3b2a00;color:#fde68a;padding:10px 16px;font-size:.85rem;text-align:center}
+        .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+        h1{font-size:1.5rem;margin:8px 0}h2{font-size:1.1rem;margin:22px 0 8px}p,li{color:var(--m)}a{color:var(--a)}
+        label{font-size:.8rem;color:var(--m)} select{margin:0 12px 16px 8px;padding:8px;background:#0d1422;color:#fff;border:1px solid var(--bd);border-radius:8px}
+        table{width:100%;border-collapse:collapse;font-size:.82rem} th,td{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:right} th:first-child,td:first-child{text-align:left}
+        .nota{font-size:.82rem;margin-top:10px}
+    </style>
+</head>
+<body>
+<div class="banner">Hipótesis de horas · no hay partes reales · tarifas 59 € y 590 € NO están publicadas · 0 € de infra nueva</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a></p>
+    <h1>Modelo económico comparativo</h1>
+    <p>Coste de plataforma en esta misión: 0 € (Netlify free, dominio ya propio no medido). El recurso escaso es tiempo de Dirección General.</p>
+    <p id="hip"></p>
+    <label>Valor hora (sensibilidad, no salario)
+        <select id="vh"><option value="20">20 €/h</option><option value="30" selected>30 €/h</option><option value="40">40 €/h</option></select>
+    </label>
+    <h2>Un cliente, año 1</h2>
+    <table id="u"></table>
+    <h2>Punto de carga (horas/mes de DG) a N clientes en régimen</h2>
+    <table id="e"></table>
+    <p class="nota" id="lectura"></p>
+    <h2>Lectura de la cuota 59 €/mes</h2>
+    <ul>
+        <li>Ingreso año 1 por cliente: 708 €, frente a 399 € del Plan Web. Gana si el cliente se queda más de ~7 meses, con las horas de hipótesis.</li>
+        <li>Sin alta, el riesgo de impago y de churn recae en Ideark. Hace falta domiciliación real (no está).</li>
+        <li>A 100 clientes × 0,5 h/mes = 50 h/mes: un DG no da abasto. La cuota baja solo es autónomo si la fábrica IA deja el mantenimiento cerca de 10–15 min.</li>
+        <li>Alternativa anual 590 €: cobra el año y reduce impagos; sigue sin estar publicada.</li>
+        <li>PRO 149 €/mes ya cubre SEO y páginas nuevas. 59 € no puede incluir lo mismo.</li>
+    </ul>
+</div>
+<script src="/js/pipeline.js"></script>
+<script>
+(function(){
+  var P = IDEARK_PIPELINE;
+  document.getElementById("hip").textContent = P.HIPOTESIS.nota + " Alta IA "+P.HIPOTESIS.alta_ia_h+" h. Mes 59 €: "+P.HIPOTESIS.mes_59_h+" h.";
+  function euros(n){ return Math.round(n).toLocaleString("es-ES")+" €"; }
+  function pintar(){
+    var vh = +document.getElementById("vh").value;
+    var keys = Object.keys(P.ESCENARIOS);
+    document.getElementById("u").innerHTML = "<tr><th>Modalidad</th><th>Ingreso año 1</th><th>Horas año</th><th>Coste tiempo</th><th>Margen vs tiempo</th></tr>" +
+      keys.map(function(k){
+        var esc = P.ESCENARIOS[k], u = P.unitario(esc, vh);
+        return "<tr><td>"+esc.etiqueta+"</td><td>"+euros(u.ingreso_anio)+"</td><td>"+u.horas_anio+"</td><td>"+euros(u.coste_tiempo)+"</td><td>"+euros(u.margen)+"</td></tr>";
+      }).join("");
+    var ns = [5,10,25,50,100];
+    var head = "<tr><th>Modalidad</th>"+ns.map(function(n){return "<th>"+n+" cl. h/mes</th>";}).join("")+"</tr>";
+    document.getElementById("e").innerHTML = head + keys.map(function(k){
+      var esc = P.ESCENARIOS[k];
+      return "<tr><td>"+esc.etiqueta+"</td>"+ns.map(function(n){ return "<td>"+P.escala(esc,n,vh).horas_mes+" h</td>"; }).join("")+"</tr>";
+    }).join("");
+    var p50 = P.escala(P.ESCENARIOS.cuota_59, 50, vh);
+    var p100 = P.escala(P.ESCENARIOS.cuota_59, 100, vh);
+    document.getElementById("lectura").textContent = "A "+vh+" €/h, 50 clientes a 59 €/mes piden "+p50.horas_mes+" h/mes ("+p50.fte_mes+" FTE de 160 h). A 100 clientes: "+p100.horas_mes+" h/mes ("+p100.fte_mes+" FTE). Margen de tiempo a 50: "+euros(p50.margen_anio)+" /año (hipótesis).";
+  }
+  document.getElementById("vh").onchange = pintar; pintar();
+})();
+</script>
+</body>
+</html>

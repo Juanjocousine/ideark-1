@@ -1,35 +1,41 @@
 {
-  "mision": "01-activacion-comercial",
+  "mision": "02-automatizacion-comercial",
   "fecha": "2026-12-19",
-  "rama": "ops/mision-01-activacion",
+  "rama": "ops/mision-02-automatizacion",
+  "base": "ops/mision-01-activacion (tests M01 OK)",
   "avances": [
-    "Auditoría de ideark.es, GitHub JuanJoseSanchezCosin/ideark, Netlify no enlazado a esta CLI, Data Hub, Ideark Comercial y IDEARK-50.",
-    "Rama de pruebas ops/mision-01-activacion. Candidato: presupuesto, briefing, proceso, cuotas, demo, ops.",
-    "Calculadora con tarifas publicadas. Formulario briefing-ideark. Captación 14×13 sin datos de terceros.",
-    "Puente Control: estado-panel.json + ops/control-bridge.json. CRM y Hub no tocados."
+    "Rama independiente. Recorrido 10 pasos en /ops/flujo/ con CRM sandbox y pago simulado.",
+    "Fábrica IA en el navegador + demo Taller El Palmar (ficticia, noindex).",
+    "Control DG lee localStorage. CSV compatible con importador Comercial, sin escribir en Supabase.",
+    "Modelo 59 €/mes y anual 590 € solo interno. Tarifas públicas no cambiadas.",
+    "Auditoría de repos/Netlify y protección 360 documentadas."
   ],
   "decisiones": [
-    "No desplegar a ideark.es.",
-    "No inventar NIF, IVA, clientes, MRR ni testimonios.",
-    "No copiar fichas OSM ni el estudio de Maps al repo público.",
-    "Demo = landings propias de Ideark, no webs de clientes.",
-    "Recurrente = las tres cuotas ya publicadas (9 / 149 / 199)."
+    "No conectar ideark.es al CRM real: el ecosistema ya dice que el paso es manual.",
+    "59 €/mes no se publica. A 100 clientes las horas de hipótesis superan a un DG.",
+    "OSM usable en interno con ODbL; Maps no. Robinson no autoriza envíos.",
+    "Pago 16 dígitos de juguete. Ningún TPV."
   ],
   "pruebas": [
-    "ops/_test_mision01.py: OK (47 HTML; PRO año 1 2678 €; Premium 3887 €).",
-    "http://127.0.0.1:8765: 200 en /, /presupuesto, /briefing, /demo, /mantenimiento, /como-trabajamos, /ops/, /ops/captacion.html, /contacto, /empezar, /web-para-fontaneros.",
-    "Calculadora PRO: 890 € + 149 €/mes, reserva 200 €, año 1 2678 €.",
-    "Calculadora Plan Web: 399 €, 0 €/mes, reserva 100 €, upgrade 491 €.",
-    "Briefing: form briefing-ideark y prompt Cursor sin enviar.",
-    "Captación: 182 consultas; filtro Sagunto = 13. Cero fichas de empresas.",
-    "Producción ideark.es/diseno-web-sagunto: title aún 'Desde 199€'. Local ya 399 €. No se despliega."
+    "test_mision01.py OK (50 HTML).",
+    "test_mision02.py OK.",
+    "HTTP 200: /ops/flujo/, control, economia, legal, fabrica, demo-ficticio, presupuesto.",
+    "Recorrido Taller El Palmar: pasos 1–9 con CSV sandbox y pago simulado 0000…0. QA fábrica 11/11 OK tras escapar paréntesis del nombre.",
+    "Control DG muestra historial servicio→produccion. CRM real no escrito.",
+    "59 €/mes no aparece en index/plan-web/plan-pro/mantenimiento."
   ],
   "bloqueos": [
-    "La cuenta Netlify de la CLI (ideark-268) no es el sitio de ideark.es.",
-    "Tracking IDs vacíos: no hay medición de leads.",
-    "NIF ausente en aviso legal. IVA no indicado.",
-    "Producción indexada aún puede mostrar 199€ en Sagunto si el deploy de 399€ no está en el sitio real.",
-    "Data Hub: 0 fichas listas. Outbound jurídico abierto.",
-    "Cobros: no hay pasarela. Contratación solo WhatsApp/transferencia manual."
+    "Tres URLs de GitHub (SanchezCosin/ideark, Juanjocousine/ideark-1, cita Ecosistema ideark).",
+    "CLI Netlify = ideark-268 ≠ ideark.es. Producción Sagunto aún 199 €.",
+    "NIF, IVA, contrato electrónico y TPV pendientes de asesoría.",
+    "Repo privado ideark-comercial pendiente según ECOSISTEMA.md.",
+    "Copia C:\\Users\\juanj\\proyectos\\ideark-1 en otra rama: no se toca."
+  ],
+  "recomendaciones_mision_03": [
+    "Autorizar merge solo si se quiere alinear producción a 399 €.",
+    "Cerrar NIF e IVA con asesoría antes de cualquier cobro.",
+    "Si se aprueba 59 €, definir qué incluye (no puede ser el PRO) y un techo de clientes por DG.",
+    "Conector Netlify Forms → CSV/cola, no Supabase directo, hasta RLS auditado.",
+    "Fábrica: pasar el HTML generado a una carpeta de preview por expediente, con aprobación humana obligatoria."
   ]
 }
