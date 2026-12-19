@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de solicitudes | Ideark pruebas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--a:#00e5ff;--t:#e8edf5;--m:#8a96a8;--bd:rgba(255,255,255,.08)}
+        *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+        .banner{background:#7c2d12;color:#ffedd5;padding:10px 16px;font-size:.85rem;text-align:center}
+        .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+        h1{font-size:1.45rem;margin:8px 0}h2{font-size:1.05rem;margin:20px 0 8px}p,li{color:var(--m)}a{color:var(--a)}
+        label{display:block;font-size:.75rem;color:var(--m);margin:8px 0 4px}
+        input,textarea{width:100%;padding:10px;background:#0d1422;color:#fff;border:1px solid var(--bd);border-radius:8px}
+        button{margin-top:10px;padding:10px 14px;border:0;border-radius:8px;background:var(--a);font-weight:700;cursor:pointer}
+        pre{white-space:pre-wrap;background:#0d1422;border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:.82rem;color:var(--m)}
+        table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left}
+    </style>
+</head>
+<body>
+<div class="banner">NO ENVIAR. Plantillas de respuesta. Los datos de este formulario son de prueba y deben ser ficticios.</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a> · <a href="/ops/mesa.html">Mesa</a></p>
+    <h1>Automatización del seguimiento (sin envío)</h1>
+    <p>SLA propuesto: 24 h en horario laboral para una solicitud inbound. No hay conector al buzón Netlify de ideark.es (bloqueo de cuenta). Esta cola vive en el navegador.</p>
+    <form id="f">
+        <label>Negocio (ficticio)</label><input name="negocio" required placeholder="Ej. Panadería Ensayo (DEMO FICTICIO)">
+        <label>Oficio</label><input name="oficio" placeholder="Panaderos">
+        <label>Municipio</label><input name="ciudad" placeholder="Faura">
+        <label>Canal</label><input name="canal" value="formulario web (simulado)">
+        <label>Mensaje</label><textarea name="mensaje" placeholder="Quiero una web… (texto de prueba)"></textarea>
+        <button type="submit">Registrar en cola (no envía)</button>
+    </form>
+    <h2>Plantilla WhatsApp (copiar, no mandar)</h2>
+    <pre id="wa"></pre>
+    <button type="button" id="copy">Copiar plantilla</button>
+    <h2>Cola</h2>
+    <table><thead><tr><th>Cuándo</th><th>Negocio</th><th>Estado</th><th>SLA</th></tr></thead><tbody id="tb"></tbody></table>
+    <h2>Recomendación (plantilla, no campaña)</h2>
+    <pre>Hola [nombre], si alguien de tu oficio te pregunta por la web, puedes pasarle ideark.es. No hay programa de referidos activo ni descuento publicado.</pre>
+</div>
+<script src="/js/mesa.js"></script>
+<script>
+(function(){
+  var f = document.getElementById("f");
+  function plantilla(d){
+    return "Hola, soy Juan José de Ideark. He recibido tu solicitud para "+(d.negocio||"tu negocio")+" en "+(d.ciudad||"tu zona")+". En 24 h te paso precio por escrito (catálogo vivo Start/Business/Premium, sin IVA indicado en la web). Hasta que confirmes, no hay compromiso. Este mensaje es un borrador: no se ha enviado.";
+  }
+  function pintar(){
+    var m = IDEARK_MESA.leer();
+    document.getElementById("tb").innerHTML = (m.solicitudes||[]).map(function(s){
+      return "<tr><td>"+(s.creado||"").slice(0,16)+"</td><td>"+(s.datos&&s.datos.negocio||"—")+"</td><td>"+s.estado+"</td><td>"+s.sla_h+" h</td></tr>";
+    }).join("") || "<tr><td colspan='4'>Vacía</td></tr>";
+  }
+  f.onsubmit = function(ev){
+    ev.preventDefault();
+    var d = {};
+    new FormData(f).forEach(function(v,k){ d[k]=String(v).trim(); });
+    if (!/ficticio|demo|prueba|ensayo/i.test(d.negocio||"")) {
+      alert("Usa un nombre claramente ficticio (p. ej. DEMO FICTICIO). No se registra.");
+      return;
+    }
+    IDEARK_MESA.altaSolicitud(d);
+    document.getElementById("wa").textContent = plantilla(d);
+    pintar();
+  };
+  document.getElementById("copy").onclick = function(){
+    var t = document.getElementById("wa").textContent;
+    if (t) navigator.clipboard.writeText(t);
+  };
+  pintar();
+})();
+</script>
+</body>
+</html>

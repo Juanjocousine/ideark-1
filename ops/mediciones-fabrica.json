@@ -1,0 +1,330 @@
+{
+  "fecha": "2026-12-19",
+  "mision": "03",
+  "n": 5,
+  "ms_lote": 12.86,
+  "ms_media": 0.05,
+  "humano_min_por_web": 12,
+  "humano_min_cinco": 60,
+  "modificacion_posterior_min": 8,
+  "alojamiento_eur": 0,
+  "herramientas_eur": 0,
+  "demos": [
+    {
+      "slug": "fontaneria-riu-sec",
+      "oficio": "Fontaneros",
+      "layout": "urgencia",
+      "ms_generacion": 0.07,
+      "bytes": 3870,
+      "qa_ok": true,
+      "qa": [
+        {
+          "id": "sello",
+          "ok": true
+        },
+        {
+          "id": "nombre",
+          "ok": true
+        },
+        {
+          "id": "ciudad",
+          "ok": true
+        },
+        {
+          "id": "cta",
+          "ok": true
+        },
+        {
+          "id": "robots",
+          "ok": true
+        },
+        {
+          "id": "reseñas",
+          "ok": true
+        },
+        {
+          "id": "fotos",
+          "ok": true
+        },
+        {
+          "id": "privacidad",
+          "ok": true
+        },
+        {
+          "id": "honeypot",
+          "ok": true
+        },
+        {
+          "id": "cuerpo",
+          "ok": true
+        },
+        {
+          "id": "movil",
+          "ok": true
+        },
+        {
+          "id": "layout",
+          "ok": true
+        }
+      ],
+      "intervencion_humana_min_estimada": 12,
+      "nota_humana": "Revisión de textos, acento y móvil. Las fotos las pondría el cliente (no inventadas).",
+      "coste_eur": 0
+    },
+    {
+      "slug": "salon-bruma",
+      "oficio": "Peluquerías",
+      "layout": "cita",
+      "ms_generacion": 0.05,
+      "bytes": 3853,
+      "qa_ok": true,
+      "qa": [
+        {
+          "id": "sello",
+          "ok": true
+        },
+        {
+          "id": "nombre",
+          "ok": true
+        },
+        {
+          "id": "ciudad",
+          "ok": true
+        },
+        {
+          "id": "cta",
+          "ok": true
+        },
+        {
+          "id": "robots",
+          "ok": true
+        },
+        {
+          "id": "reseñas",
+          "ok": true
+        },
+        {
+          "id": "fotos",
+          "ok": true
+        },
+        {
+          "id": "privacidad",
+          "ok": true
+        },
+        {
+          "id": "honeypot",
+          "ok": true
+        },
+        {
+          "id": "cuerpo",
+          "ok": true
+        },
+        {
+          "id": "movil",
+          "ok": true
+        },
+        {
+          "id": "layout",
+          "ok": true
+        }
+      ],
+      "intervencion_humana_min_estimada": 12,
+      "nota_humana": "Revisión de textos, acento y móvil. Las fotos las pondría el cliente (no inventadas).",
+      "coste_eur": 0
+    },
+    {
+      "slug": "casa-ensayo",
+      "oficio": "Restaurantes",
+      "layout": "carta",
+      "ms_generacion": 0.05,
+      "bytes": 3853,
+      "qa_ok": true,
+      "qa": [
+        {
+          "id": "sello",
+          "ok": true
+        },
+        {
+          "id": "nombre",
+          "ok": true
+        },
+        {
+          "id": "ciudad",
+          "ok": true
+        },
+        {
+          "id": "cta",
+          "ok": true
+        },
+        {
+          "id": "robots",
+          "ok": true
+        },
+        {
+          "id": "reseñas",
+          "ok": true
+        },
+        {
+          "id": "fotos",
+          "ok": true
+        },
+        {
+          "id": "privacidad",
+          "ok": true
+        },
+        {
+          "id": "honeypot",
+          "ok": true
+        },
+        {
+          "id": "cuerpo",
+          "ok": true
+        },
+        {
+          "id": "movil",
+          "ok": true
+        },
+        {
+          "id": "layout",
+          "ok": true
+        }
+      ],
+      "intervencion_humana_min_estimada": 12,
+      "nota_humana": "Revisión de textos, acento y móvil. Las fotos las pondría el cliente (no inventadas).",
+      "coste_eur": 0
+    },
+    {
+      "slug": "jardines-ensayo",
+      "oficio": "Jardineros",
+      "layout": "verde",
+      "ms_generacion": 0.03,
+      "bytes": 3830,
+      "qa_ok": true,
+      "qa": [
+        {
+          "id": "sello",
+          "ok": true
+        },
+        {
+          "id": "nombre",
+          "ok": true
+        },
+        {
+          "id": "ciudad",
+          "ok": true
+        },
+        {
+          "id": "cta",
+          "ok": true
+        },
+        {
+          "id": "robots",
+          "ok": true
+        },
+        {
+          "id": "reseñas",
+          "ok": true
+        },
+        {
+          "id": "fotos",
+          "ok": true
+        },
+        {
+          "id": "privacidad",
+          "ok": true
+        },
+        {
+          "id": "honeypot",
+          "ok": true
+        },
+        {
+          "id": "cuerpo",
+          "ok": true
+        },
+        {
+          "id": "movil",
+          "ok": true
+        },
+        {
+          "id": "layout",
+          "ok": true
+        }
+      ],
+      "intervencion_humana_min_estimada": 12,
+      "nota_humana": "Revisión de textos, acento y móvil. Las fotos las pondría el cliente (no inventadas).",
+      "coste_eur": 0
+    },
+    {
+      "slug": "taller-el-palmar",
+      "oficio": "Talleres",
+      "layout": "taller",
+      "ms_generacion": 0.04,
+      "bytes": 3854,
+      "qa_ok": true,
+      "qa": [
+        {
+          "id": "sello",
+          "ok": true
+        },
+        {
+          "id": "nombre",
+          "ok": true
+        },
+        {
+          "id": "ciudad",
+          "ok": true
+        },
+        {
+          "id": "cta",
+          "ok": true
+        },
+        {
+          "id": "robots",
+          "ok": true
+        },
+        {
+          "id": "reseñas",
+          "ok": true
+        },
+        {
+          "id": "fotos",
+          "ok": true
+        },
+        {
+          "id": "privacidad",
+          "ok": true
+        },
+        {
+          "id": "honeypot",
+          "ok": true
+        },
+        {
+          "id": "cuerpo",
+          "ok": true
+        },
+        {
+          "id": "movil",
+          "ok": true
+        },
+        {
+          "id": "layout",
+          "ok": true
+        }
+      ],
+      "intervencion_humana_min_estimada": 12,
+      "nota_humana": "Revisión de textos, acento y móvil. Las fotos las pondría el cliente (no inventadas).",
+      "coste_eur": 0
+    }
+  ],
+  "calidad_visual_navegador": {
+    "metodo": "Revisión local 127.0.0.1:8765 el 2026-12-19. Escala 1–10, juicio de agente, no de cliente.",
+    "fontaneria_riu_sec": {"visual": 6, "personalizacion": 7, "seo_estructura": 8, "rendimiento": 9, "movil": 8, "nota": "CTA visible, sello ficticio, hueco de fotos. Azul urgencia."},
+    "salon_bruma": {"visual": 7, "personalizacion": 7, "seo_estructura": 8, "rendimiento": 9, "movil": 8, "nota": "Georgia + rosa. Distinta a la de fontanero."},
+    "casa_ensayo": {"visual": 7, "personalizacion": 7, "seo_estructura": 8, "rendimiento": 9, "movil": 8, "nota": "Palatino + ocre. Carta de demo, no platos reales."},
+    "jardines_ensayo": {"visual": 6, "personalizacion": 7, "seo_estructura": 8, "rendimiento": 9, "movil": 8, "nota": "Verde. En 390px el grid de 3 pasa a 1 columna."},
+    "taller_el_palmar": {"visual": 6, "personalizacion": 7, "seo_estructura": 8, "rendimiento": 9, "movil": 8, "nota": "Naranja. QA fábrica 11/11 en /ops/fabrica/."},
+    "trabajo_real_por_cliente": "HTML <1 s. Humano: ~12 min de revisión + espera de fotos/dominio del cliente (4 h hipótesis de alta completa). Cambio posterior: 8 min (tope Start vivo 15 min)."
+  },
+  "ms_modificacion_posterior_mecanica": 20.52,
+  "nota_modificacion": "Cambio de una frase en Fontanería Riu Sec. Lo mecánico es milisegundos; la revisión humana de un cambio menor se estima en 8 min (alineado al tope de 15 min del plan Start vivo)."
+}

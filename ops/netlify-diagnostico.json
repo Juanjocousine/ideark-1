@@ -1,0 +1,102 @@
+{
+  "mision": "03",
+  "fecha": "2026-12-19",
+  "metodo": "Lectura de DNS, GitHub, ideark.es, API Netlify de las 3 cuentas CLI. Sin vincular, desvincular ni modificar proyectos.",
+  "proyecto_indicado_por_dg": {
+    "url_app": "https://app.netlify.com/projects/ideark/overview",
+    "web_oficial": "https://ideark.es",
+    "slug_esperado": "ideark",
+    "repo_indicado": "https://github.com/Juanjocousine/ideark-1"
+  },
+  "dns_observado": {
+    "www.ideark.es": "CNAME a ideark.netlify.app",
+    "apex": "coincide en contenido con ideark.netlify.app el 2026-12-19"
+  },
+  "identificador_sitio": {
+    "slug": "ideark (inferido de ideark.netlify.app y de la URL /projects/ideark/)",
+    "id_uuid": "NO DISPONIBLE: el sitio no está en las cuentas CLI de esta máquina",
+    "custom_domain": "ideark.es (observado en DNS y en el sitio publicado)"
+  },
+  "cuentas_cli_leidas": [
+    {
+      "email": "pruebas.cousine@gmail.com",
+      "sitios": 29,
+      "sitio_slug_ideark": false,
+      "dominio_ideark.es": false,
+      "sitios_con_nombre_ideark": [
+        "ideark-comercial-stripe-test",
+        "ideark-business-preview",
+        "ideark-comercial-validacion",
+        "ideark-experience",
+        "ideark-268"
+      ],
+      "nota": "ideark-268 es el único enlazado por Netlify CLI en este workspace. Sin custom_domain. No es ideark.es."
+    },
+    {
+      "email": "cousinebusiness@gmail.com",
+      "sitios": 1,
+      "sitio": "iflxi",
+      "sitio_slug_ideark": false
+    },
+    {
+      "email": "comecerca@gmail.com",
+      "sitios": 1,
+      "sitio": "comecerca",
+      "sitio_slug_ideark": false
+    }
+  ],
+  "cuenta_y_equipo_propietario": {
+    "estado": "BLOQUEO",
+    "hallazgo": "El proyecto Netlify llamado ideark no aparece en ninguna de las tres cuentas CLI. Dirección General localizó la URL /projects/ideark/overview: pertenece a otra cuenta o equipo.",
+    "peticion_a_dg": "Invitación de solo lectura (Viewer) al proyecto https://app.netlify.com/projects/ideark/overview para pruebas.cousine@gmail.com, o indicar el email de la cuenta propietaria. No se pide permiso de deploy ni de DNS."
+  },
+  "repositorio_conectado": {
+    "confirmado_en_netlify": false,
+    "candidato": "https://github.com/Juanjocousine/ideark-1",
+    "origin_local": "https://github.com/JuanJoseSanchezCosin/ideark.git (GitHub redirige a Juanjocousine/ideark-1)",
+    "rama_por_defecto_github": "main"
+  },
+  "rama_de_produccion": {
+    "confirmada_en_netlify": false,
+    "inferida": "main",
+    "motivo": "origin/main cd50310 (2026-12-17) coincide con el catálogo publicado en ideark.es el 2026-12-19"
+  },
+  "ultimo_despliegue": {
+    "netlify_published_at": "NO DISPONIBLE sin acceso al proyecto",
+    "github_main": {
+      "sha": "cd50310",
+      "fecha": "2026-12-17T05:32:47Z",
+      "mensaje": "Enlaza las 15 demos desde la portada y deja publicada la candidata autorizada."
+    },
+    "push_posterior_en_ramas": "2026-12-19T22:09:07Z (Misión 02, no main)"
+  },
+  "publicado_vs_misiones": {
+    "produccion_2026-12-19": {
+      "planes": "Start 199+39/mes o 390/año; Business 499+69 o 690/año; Premium desde 899+99 o 990/año; precios sin IVA",
+      "demos": "15 demos ficticias enlazadas en portada",
+      "rutas_m01": "/presupuesto /briefing /como-trabajamos /mantenimiento /demo AUSENTES en prod",
+      "telefono": "611 661 557",
+      "formulario": "Netlify name=contacto-ideark (observado en misiones anteriores; no se ha reenviado)"
+    },
+    "esta_rama_m01_m03": {
+      "planes": "Plan Web 399, PRO 890+149, Premium 1499+199 (no publicados)",
+      "ops": "/ops recorrido, fábrica, Control, mesa",
+      "59_mes": "solo interno"
+    }
+  },
+  "formularios_y_funciones_en_prod": [
+    "WhatsApp y teléfono 611 661 557",
+    "Formulario Netlify contacto-ideark (producción)",
+    "Enlaces a planes Start/Business/Premium",
+    "15 demos de oficios ficticios",
+    "Enlaces a proyectos propios (no se tocan: Multiservicios, OficioActivo, etc.)",
+    "Sin TPV visible",
+    "Sin /ops en producción (robots y headers de esta rama no están en main)"
+  ],
+  "acciones_prohibidas_cumplidas": [
+    "No se ha vinculado este folder al sitio ideark",
+    "No se ha desvinculado ideark-268",
+    "No hay netlify deploy",
+    "No se ha fusionado main"
+  ]
+}

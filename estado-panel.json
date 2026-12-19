@@ -1,8 +1,24 @@
 {
   "dominio": "ideark.es",
-  "estado": "Candidato Misión 02 en rama de pruebas",
+  "estado": "Candidato Misión 03 en rama de pruebas. Prod sigue en Start 199.",
   "actualizado": "2026-12-19",
   "historial": [
+    {
+      "fecha": "2026-12-19",
+      "hecho": [
+        "Misión 03: rama ops/mision-03-cinco-clientes. Diagnóstico Netlify: el sitio ideark no está en las 3 cuentas CLI.",
+        "Cinco demos ficticias medidas. Mesa de mantenimiento y seguimiento inbound sin envío.",
+        "Modelo económico vivo 199 vs rama 399 vs 59 € interno. Borradores legales sin NIF inventado.",
+        "Plan de cinco clientes: inbound. Sin prod, sin main, sin cobros, sin contactar empresas."
+      ],
+      "pendiente": [
+        "Invitación Viewer al proyecto Netlify ideark.",
+        "NIF, IVA, contrato y TPV con asesoría.",
+        "Un solo catálogo cuando DG lo autorice.",
+        "Conector Forms→mesa cuando haya acceso de lectura."
+      ],
+      "nota": "Misión 03 lista en local. Pedir a DG solo lectura de Netlify. No fusionar."
+    },
     {
       "fecha": "2026-12-19",
       "hecho": [

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de mantenimiento | Ideark pruebas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--a:#00e5ff;--t:#e8edf5;--m:#8a96a8;--bd:rgba(255,255,255,.08)}
+        *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+        .banner{background:#3b2a00;color:#fde68a;padding:10px 16px;font-size:.85rem;text-align:center}
+        .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+        h1{font-size:1.5rem;margin:8px 0}h2{font-size:1.05rem;margin:22px 0 8px}p,li{color:var(--m)}a{color:var(--a)}
+        .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:14px}
+        .stat b{display:block;font-size:1.15rem;color:#fff}
+        table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left}
+        input,select{padding:8px;background:#0d1422;color:#fff;border:1px solid var(--bd);border-radius:8px;margin:0 6px 8px 0}
+        button{padding:9px 12px;border:0;border-radius:8px;background:var(--a);font-weight:700;cursor:pointer}
+        .bloqueado{color:#f59e0b}
+        @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+    </style>
+</head>
+<body>
+<div class="banner">Mesa local · 0 clientes de pago · no es Magnexo ni Multiservicios ni OficioActivo · noindex</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a> · <a href="/ops/control.html">Control expediente</a> · <a href="/ops/seguimiento.html">Seguimiento inbound</a></p>
+    <h1>Mesa centralizada de mantenimiento</h1>
+    <p>Reutiliza IDEARK Control (expediente M02) y esta cola en el mismo navegador. Git es la copia de seguridad de las HTML. Netlify Forms de ideark.es: sin acceso al proyecto.</p>
+    <div class="grid" id="stats"></div>
+    <h2>Cartera de demostración (no son clientes)</h2>
+    <table><thead><tr><th>Sitio</th><th>Oficio</th><th>Ciudad</th><th>Pago</th></tr></thead><tbody id="cartera"></tbody></table>
+    <h2>Nueva tarea</h2>
+    <p>
+        <select id="tipo"></select>
+        <select id="sitio"></select>
+        <input id="titulo" placeholder="Descripción" size="40">
+        <button id="add">Añadir</button>
+        <button id="csv" type="button">CSV</button>
+        <button id="reset" type="button">Reset semilla</button>
+    </p>
+    <h2>Cola</h2>
+    <table><thead><tr><th>Tipo</th><th>Sitio</th><th>Título</th><th>Estado</th><th>SLA h</th></tr></thead><tbody id="tb"></tbody></table>
+    <h2>Qué cubre cada tipo</h2>
+    <ul>
+        <li>Modificaciones: cambios de 15 min del plan vivo, o extra presupuestado.</li>
+        <li>Incidencias: web caída, formulario mudo, SSL. SLA interno 8 h (propuesta, no contrato).</li>
+        <li>Renovaciones: cuotas Start/Business/Premium. Hoy 0.</li>
+        <li>Copias: el HTML vive en git de esta rama; prod no se toca.</li>
+        <li>Supervisión: abrir la demo y anotar roturas.</li>
+        <li>Formularios: cola inbound. El buzón real de Netlify del sitio ideark no es accesible.</li>
+        <li>Informes: resumen mensual para DG cuando haya clientes de pago.</li>
+        <li>Comercial: SLA 24 h sobre solicitudes; no envía mensajes.</li>
+    </ul>
+</div>
+<script src="/js/mesa.js"></script>
+<script>
+(function(){
+  var M = IDEARK_MESA;
+  var tipo = document.getElementById("tipo");
+  var sitio = document.getElementById("sitio");
+  M.TIPOS.forEach(function(t){ var o=document.createElement("option"); o.value=t.id; o.textContent=t.etiqueta; tipo.appendChild(o); });
+  var opt0=document.createElement("option"); opt0.value="—"; opt0.textContent="(sin sitio)"; sitio.appendChild(opt0);
+  M.CARTERA_DEMO.forEach(function(c){ var o=document.createElement("option"); o.value=c.id; o.textContent=c.nombre; sitio.appendChild(o); });
+  function pintar(){
+    var m = M.leer();
+    var abiertos = (m.tickets||[]).filter(function(t){ return t.estado==="abierto"; }).length;
+    var bloq = (m.tickets||[]).filter(function(t){ return t.estado==="bloqueado"; }).length;
+    document.getElementById("stats").innerHTML = [
+      ["Clientes de pago", m.clientes_pago],
+      ["Demos en cartera", (m.cartera||[]).length],
+      ["Tickets abiertos", abiertos],
+      ["Bloqueados", bloq]
+    ].map(function(x){ return "<div class=\"stat\"><b>"+x[1]+"</b>"+x[0]+"</div>"; }).join("");
+    document.getElementById("cartera").innerHTML = (m.cartera||[]).map(function(c){
+      return "<tr><td><a href=\"/demo-ficticio/"+c.slug+"\">"+c.nombre+"</a></td><td>"+c.oficio+"</td><td>"+c.ciudad+"</td><td>no</td></tr>";
+    }).join("");
+    document.getElementById("tb").innerHTML = (m.tickets||[]).map(function(t){
+      var cls = t.estado==="bloqueado" ? " class=\"bloqueado\"" : "";
+      return "<tr"+cls+"><td>"+t.tipo+"</td><td>"+t.sitio+"</td><td>"+t.titulo+"</td><td>"+t.estado+"</td><td>"+t.sla_h+"</td></tr>";
+    }).join("");
+  }
+  document.getElementById("add").onclick = function(){
+    M.altaTicket(tipo.value, sitio.value, document.getElementById("titulo").value);
+    pintar();
+  };
+  document.getElementById("csv").onclick = function(){
+    var blob = new Blob([M.csvTickets(M.leer())], {type:"text/csv"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="mesa-m03.csv"; a.click();
+  };
+  document.getElementById("reset").onclick = function(){ M.reset(); pintar(); };
+  pintar();
+})();
+</script>
+</body>
+</html>

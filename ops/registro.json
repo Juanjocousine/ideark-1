@@ -1,41 +1,33 @@
 {
-  "mision": "02-automatizacion-comercial",
+  "mision": "03-cinco-clientes",
   "fecha": "2026-12-19",
-  "rama": "ops/mision-02-automatizacion",
-  "base": "ops/mision-01-activacion (tests M01 OK)",
+  "rama": "ops/mision-03-cinco-clientes",
+  "base": "ops/mision-02-automatizacion (tests M01 y M02 OK)",
   "avances": [
-    "Rama independiente. Recorrido 10 pasos en /ops/flujo/ con CRM sandbox y pago simulado.",
-    "Fábrica IA en el navegador + demo Taller El Palmar (ficticia, noindex).",
-    "Control DG lee localStorage. CSV compatible con importador Comercial, sin escribir en Supabase.",
-    "Modelo 59 €/mes y anual 590 € solo interno. Tarifas públicas no cambiadas.",
-    "Auditoría de repos/Netlify y protección 360 documentadas."
+    "Diagnóstico Netlify de lectura: 3 cuentas CLI, 31 sitios. Ninguno es el slug ideark ni ideark.es.",
+    "Fábrica con 5 layouts. Cinco demos ficticias generadas y medidas (lote 12,86 ms).",
+    "Mesa de mantenimiento + seguimiento inbound (localStorage, no envía).",
+    "Modelo económico con catálogo vivo 199/499/899 y rama 399/890/1499. 59 € interno.",
+    "Borradores legales/fiscales/RGPD sin NIF inventado.",
+    "Plan de primeros cinco clientes: inbound, cero cold call."
   ],
   "decisiones": [
-    "No conectar ideark.es al CRM real: el ecosistema ya dice que el paso es manual.",
-    "59 €/mes no se publica. A 100 clientes las horas de hipótesis superan a un DG.",
-    "OSM usable en interno con ODbL; Maps no. Robinson no autoriza envíos.",
-    "Pago 16 dígitos de juguete. Ningún TPV."
+    "Vender el catálogo de producción hasta autorización. No alinear esta rama a 199 € en páginas públicas (evitar un segundo catálogo más).",
+    "No vincular ni desvincular Netlify.",
+    "DATA HUB solo investigación OSM; 0 contactos.",
+    "Las cinco webs son EMPRESA FICTICIA, noindex."
   ],
   "pruebas": [
-    "test_mision01.py OK (50 HTML).",
-    "test_mision02.py OK.",
-    "HTTP 200: /ops/flujo/, control, economia, legal, fabrica, demo-ficticio, presupuesto.",
-    "Recorrido Taller El Palmar: pasos 1–9 con CSV sandbox y pago simulado 0000…0. QA fábrica 11/11 OK tras escapar paréntesis del nombre.",
-    "Control DG muestra historial servicio→produccion. CRM real no escrito.",
-    "59 €/mes no aparece en index/plan-web/plan-pro/mantenimiento."
+    "test_mision01.py OK",
+    "test_mision02.py OK",
+    "test_mision03.py OK",
+    "HTTP local: ver ops/pruebas-m03.md"
   ],
   "bloqueos": [
-    "Tres URLs de GitHub (SanchezCosin/ideark, Juanjocousine/ideark-1, cita Ecosistema ideark).",
-    "CLI Netlify = ideark-268 ≠ ideark.es. Producción Sagunto aún 199 €.",
-    "NIF, IVA, contrato electrónico y TPV pendientes de asesoría.",
-    "Repo privado ideark-comercial pendiente según ECOSISTEMA.md.",
+    "Proyecto Netlify ideark en otra cuenta. Petición: Viewer para pruebas.cousine@gmail.com.",
+    "NIF, régimen de IVA, TPV y contrato: pendientes de asesoría.",
+    "Dos catálogos (prod 199 vs rama 399).",
     "Copia C:\\Users\\juanj\\proyectos\\ideark-1 en otra rama: no se toca."
   ],
-  "recomendaciones_mision_03": [
-    "Autorizar merge solo si se quiere alinear producción a 399 €.",
-    "Cerrar NIF e IVA con asesoría antes de cualquier cobro.",
-    "Si se aprueba 59 €, definir qué incluye (no puede ser el PRO) y un techo de clientes por DG.",
-    "Conector Netlify Forms → CSV/cola, no Supabase directo, hasta RLS auditado.",
-    "Fábrica: pasar el HTML generado a una carpeta de preview por expediente, con aprobación humana obligatoria."
-  ]
+  "peticion_dg": "Invitación de solo lectura al proyecto https://app.netlify.com/projects/ideark/overview."
 }

@@ -109,34 +109,56 @@
     a.click();
   }
 
-  /* Hipótesis de horas — no cronometradas. Valor hora: sensibilidad, no salario. */
+  /* Hipótesis de horas. Alta IA: medición M03 de generación es milisegundos; 4 h cubre briefing, fotos, dominio y revisión. Valor hora: sensibilidad, no salario. */
   var HIPOTESIS = {
     alta_ia_h: 4,
     mes_59_h: 0.5,
     mes_pro_h: 1.5,
     mes_premium_h: 2.5,
     mes_web_h: 0.15,
-    nota: "Horas de hipótesis Misión 02. No hay parte de horas real. Valor hora = sensibilidad, no nómina."
+    mes_start_h: 0.25,
+    incidencia_anio_h: 0.5,
+    iva_escenario: 0.21,
+    nota: "Horas de hipótesis. Generación HTML cronometrada en ops/mediciones-fabrica.json. Valor hora = sensibilidad, no nómina. IVA 21 % solo escenario, no dato fiscal de Ideark."
+  };
+
+  var CATALOGO_VIVO = {
+    fuente: "https://ideark.es 2026-12-19",
+    iva_en_web: "Precios sin IVA (indicado en producción)",
+    start: { alta: 199, mensual: 39, anual_cuota: 390 },
+    business: { alta: 499, mensual: 69, anual_cuota: 690 },
+    premium: { alta: 899, mensual: 99, anual_cuota: 990 }
   };
 
   var ESCENARIOS = {
-    publicado_web: { id: "web", etiqueta: "Plan Web publicado", alta: 399, mensual: 0, horasAlta: 4, horasMes: 0.15 },
-    publicado_pro: { id: "pro", etiqueta: "PRO publicado", alta: 890, mensual: 149, horasAlta: 6, horasMes: 1.5 },
-    publicado_premium: { id: "premium", etiqueta: "Premium publicado", alta: 1499, mensual: 199, horasAlta: 8, horasMes: 2.5 },
-    cuota_59: { id: "c59", etiqueta: "Cuota 59 €/mes (no publicada)", alta: 0, mensual: 59, horasAlta: 4, horasMes: 0.5 },
-    anual_590: { id: "a590", etiqueta: "Anual 590 € (no publicada)", alta: 590, mensual: 0, horasAlta: 4, horasMes: 0.4 }
+    vivo_start_mes: { id: "vs", etiqueta: "Start vivo 199+39/mes", alta: 199, mensual: 39, horasAlta: 4, horasMes: 0.25, publicado: "ideark.es" },
+    vivo_start_anual: { id: "vsa", etiqueta: "Start vivo 199+390/año", alta: 199, mensual: 390 / 12, horasAlta: 4, horasMes: 0.25, publicado: "ideark.es" },
+    vivo_business: { id: "vb", etiqueta: "Business vivo 499+69/mes", alta: 499, mensual: 69, horasAlta: 5, horasMes: 0.5, publicado: "ideark.es" },
+    vivo_premium: { id: "vp", etiqueta: "Premium vivo desde 899+99/mes", alta: 899, mensual: 99, horasAlta: 8, horasMes: 0.75, publicado: "ideark.es" },
+    rama_web: { id: "web", etiqueta: "Plan Web rama 399 (no en prod)", alta: 399, mensual: 0, horasAlta: 4, horasMes: 0.15, publicado: "rama M01-M03" },
+    rama_pro: { id: "pro", etiqueta: "PRO rama 890+149 (no en prod)", alta: 890, mensual: 149, horasAlta: 6, horasMes: 1.5, publicado: "rama M01-M03" },
+    rama_premium: { id: "premium", etiqueta: "Premium rama 1499+199 (no en prod)", alta: 1499, mensual: 199, horasAlta: 8, horasMes: 2.5, publicado: "rama M01-M03" },
+    cuota_59: { id: "c59", etiqueta: "Cuota 59 €/mes (no publicada)", alta: 0, mensual: 59, horasAlta: 4, horasMes: 0.5, publicado: "interno" },
+    anual_590: { id: "a590", etiqueta: "Anual 590 € (no publicada)", alta: 590, mensual: 0, horasAlta: 4, horasMes: 0.4, publicado: "interno" }
   };
 
   function unitario(esc, valorHora) {
     var ingAnio = esc.alta + esc.mensual * 12;
-    var horasAnio = esc.horasAlta + esc.horasMes * 12;
+    var horasAnio = esc.horasAlta + esc.horasMes * 12 + (HIPOTESIS.incidencia_anio_h || 0);
     var costeTiempo = horasAnio * valorHora;
+    var ivaRecaudar = Math.round(ingAnio * (HIPOTESIS.iva_escenario || 0));
+    var herramientas = 0;
+    var alojamiento = 0;
     return {
-      ingreso_anio: ingAnio,
+      ingreso_anio: Math.round(ingAnio * 100) / 100,
       horas_anio: Math.round(horasAnio * 10) / 10,
       coste_tiempo: Math.round(costeTiempo),
-      margen: Math.round(ingAnio - costeTiempo),
-      horas_mes_en_regimen: esc.horasMes
+      herramientas: herramientas,
+      alojamiento: alojamiento,
+      iva_escenario_recaudar: ivaRecaudar,
+      margen: Math.round(ingAnio - costeTiempo - herramientas - alojamiento),
+      horas_mes_en_regimen: esc.horasMes,
+      nota_iva: "El IVA 21 % es escenario de recaudación, no un dato fiscal de Ideark. No está confirmado el régimen."
     };
   }
 
@@ -157,6 +179,7 @@
     STEPS: STEPS,
     DEMO: DEMO,
     HIPOTESIS: HIPOTESIS,
+    CATALOGO_VIVO: CATALOGO_VIVO,
     ESCENARIOS: ESCENARIOS,
     leer: leer,
     guardar: guardar,

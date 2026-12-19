@@ -145,6 +145,17 @@
 /ops            /ops/index.html     200
 /ops/flujo      /ops/flujo/index.html 200
 /ops/fabrica    /ops/fabrica/index.html 200
+/demo-ficticio /demo-ficticio/index.html 200
 /demo-ficticio/taller-el-palmar /demo-ficticio/taller-el-palmar.html 200
+/demo-ficticio/fontaneria-riu-sec /demo-ficticio/fontaneria-riu-sec.html 200
+/demo-ficticio/salon-bruma /demo-ficticio/salon-bruma.html 200
+/demo-ficticio/casa-ensayo /demo-ficticio/casa-ensayo.html 200
+/demo-ficticio/jardines-ensayo /demo-ficticio/jardines-ensayo.html 200
+/ops/economia /ops/economia.html 200
+/ops/legal /ops/legal.html 200
+/ops/control /ops/control.html 200
+/ops/mesa /ops/mesa.html 200
+/ops/seguimiento /ops/seguimiento.html 200
+/ops/plan-cinco-clientes /ops/plan-cinco-clientes.html 200
 
 /estado-panel.json  /404.html  404!

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan primeros cinco clientes | Ideark pruebas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root{--bg:#080c14;--bg3:#111927;--a:#00e5ff;--t:#e8edf5;--m:#8a96a8;--bd:rgba(255,255,255,.08)}
+        *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+        .banner{background:#3b2a00;color:#fde68a;padding:10px 16px;font-size:.85rem;text-align:center}
+        .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+        h1{font-size:1.45rem;margin:8px 0}h2{font-size:1.05rem;margin:20px 0 8px}p,li{color:var(--m)}a{color:var(--a)}
+        table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left;vertical-align:top}
+        .ok{color:#34d399}.no{color:#f59e0b}
+    </style>
+</head>
+<body>
+<div class="banner">Plan operativo · 0 € · no contactar empresas reales · catálogo vivo = el de ideark.es · noindex</div>
+<div class="wrap">
+    <p><a href="/ops/">← Operaciones</a></p>
+    <h1>Cómo conseguir los primeros cinco clientes de pago</h1>
+    <p>Objetivo: cinco cobros reales con poco tiempo de Dirección General. Oferta que hay que vender: la de <strong>ideark.es</strong> (Start 199+39, Business 499+69, Premium desde 899+99, sin IVA). El catálogo 399 de esta rama no está en producción.</p>
+
+    <h2>Actuaciones gratuitas (autorizadas a preparar, no a ejecutar outbound)</h2>
+    <table>
+        <thead><tr><th>Palanca</th><th>Estado</th><th>Qué hacer (sin gastar)</th></tr></thead>
+        <tbody>
+            <tr><td>Orgánico</td><td class="ok">Vivo: 14 ciudades + 13 oficios</td><td>No crear más ciudades. Mejorar 1 oficio × 1 pueblo cuando haya un inbound real. GSC ya existe.</td></tr>
+            <tr><td>Páginas sector/municipio</td><td class="ok">Publicadas en prod</td><td>La fábrica M03 genera una demo por briefing en minutos; no indexar demos.</td></tr>
+            <tr><td>Demos personalizadas</td><td class="ok">5 ficticias en /demo-ficticio/</td><td>Cuando entre un lead, clonar briefing → HTML noindex y enviarla (cuando DG autorice el envío).</td></tr>
+            <tr><td>Inbound</td><td class="ok">Form + WA + Facebook + GBP SAB</td><td>SLA 24 h. Mesa + plantilla. Falta acceso al buzón Netlify del sitio ideark.</td></tr>
+            <tr><td>Recomendaciones</td><td>Plantilla lista</td><td>Sin programa de descuentos. Pedir el boca-oreja solo a clientes de pago (hoy 0).</td></tr>
+            <tr><td>Propuestas</td><td>/presupuesto en rama; WhatsApp 24 h en prod</td><td>Usar cifras vivas. No prometer ranking.</td></tr>
+            <tr><td>DATA HUB</td><td class="no">0 fichas contactables</td><td>Uso legal interno OSM+ODbL para priorizar oficios. No extraer teléfonos. Maps no reutilizable. Robinson no autoriza envíos.</td></tr>
+            <tr><td>Seguimiento</td><td class="ok">/ops/seguimiento.html</td><td>Cola local. Conector Forms→CSV cuando haya Viewer en Netlify.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Secuencia de 30 días (DG ~30–45 min/día laborable)</h2>
+    <ol>
+        <li>Día 0: DG invita Viewer al proyecto Netlify ideark. Sin eso no se ven formularios reales.</li>
+        <li>Cada mañana: 5 min mesa (formularios, WA, Facebook). Responder con la plantilla si hay lead real (eso sí lo hace DG; esta misión no envía).</li>
+        <li>Si hay lead: 20 min briefing + fábrica (medido: HTML en &lt;1 s; revisión humana ~12 min) → demo noindex → precio Start/Business por escrito.</li>
+        <li>Cierre: 50/50 según texto vivo. Cobro aún no está en esta rama (TPV pendiente de autorización).</li>
+        <li>Tras el 1.º pago: alta en mesa (renovación, backup git, 1 cambio de 15 min/mes si es Start).</li>
+        <li>No cold call. No listas del Hub. No Ads (gasto).</li>
+    </ol>
+
+    <h2>De dónde pueden salir los cinco (sin inventar nombres)</h2>
+    <ul>
+        <li>Canal 1 — Inbound web/WhatsApp/GBP: el único canal ya vivo. Es el camino principal.</li>
+        <li>Canal 2 — Red propia ya publicada (Multiservicios, OficioActivo, Viviaro): no se interfiere. Un aviso interno de DG a contactos que ya tratan con Juan José no es outbound a extraños; esta misión no lo ejecuta.</li>
+        <li>Canal 3 — Recomendación cuando exista el cliente 1. No hay incentivo publicado.</li>
+        <li>Canal 4 — DATA HUB: investigación de qué oficios tienen más fichas OSM, para escribir mejor la landing. Cero emails.</li>
+    </ul>
+
+    <h2>Techo de tiempo con fábrica medida</h2>
+    <p>Cinco Start: ~20 h de alta (4 h hipótesis × 5, incluye fotos y dominio del cliente) + 1,25 h/mes de mantenimiento (0,25 h × 5) + incidencias 0,5 h/año. La generación de HTML no es el cuello: lo es el material del cliente y el cierre comercial. Un DG puede sostener 5 Start; 50 a 59 €/mes no, si cada uno pide 30 min.</p>
+
+    <h2>Bloqueos que impiden el cobro nº 1</h2>
+    <ul>
+        <li>Sin Viewer Netlify: ciego a formularios de ideark.es.</li>
+        <li>Sin NIF / criterio de IVA: facturas no serias.</li>
+        <li>Sin TPV ni autorización de cobro: el 50/50 del texto vivo no se puede ejecutar aquí.</li>
+        <li>Dos catálogos (199 vivo vs 399 rama): vender el de producción hasta que DG autorice un cambio.</li>
+    </ul>
+</div>
+</body>
+</html>

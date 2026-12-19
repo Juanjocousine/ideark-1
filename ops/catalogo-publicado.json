@@ -1,0 +1,23 @@
+{
+  "fecha_observacion": "2026-12-19",
+  "fuente": "https://ideark.es (y https://ideark.netlify.app, mismo contenido)",
+  "aviso": "Precios observados en producción. Esta rama NO los cambia. No son precios definitivos nuevos. No hay autorización para publicar el catálogo 399/890/1499.",
+  "iva": "La web viva indica «Precios sin IVA». El régimen de IVA de Ideark no está confirmado en el repo (falta NIF).",
+  "vivo": {
+    "start": { "alta": 199, "mensual": 39, "anual_cuota": 390, "paginas": 4, "cambios_mes": "1 × 15 min" },
+    "business": { "alta": 499, "mensual": 69, "anual_cuota": 690, "paginas": 7, "cambios_mes": "2 × 15 min" },
+    "premium": { "alta": 899, "mensual": 99, "anual_cuota": 990, "paginas": 10, "cambios_mes": "3 × 15 min", "desde": true }
+  },
+  "rama_misiones": {
+    "web": { "alta": 399, "mensual": 0, "hosting_y2": 9 },
+    "pro": { "alta": 890, "mensual": 149 },
+    "premium": { "alta": 1499, "mensual": 199 }
+  },
+  "interno_no_publicado": {
+    "cuota_59": 59,
+    "anual_590": 590
+  },
+  "pago_publicado": "50 % al contratar y 50 % antes de publicar",
+  "sin_permanencia": true,
+  "no_puesto_google": true
+}

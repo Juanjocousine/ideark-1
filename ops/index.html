@@ -29,9 +29,21 @@
 <body>
 <div class="banner">Entorno de pruebas · noindex · 0 € · no producción · no contactar empresas · no activar cobros</div>
 <div class="wrap">
-    <p style="color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Misión 02 · 2026-12-19 · rama ops/mision-02-automatizacion</p>
+    <p style="color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Misión 03 · 2026-12-19 · rama ops/mision-03-cinco-clientes</p>
     <h1>Centro de operaciones comercial</h1>
-    <p>Candidato de pruebas. No sustituye a Ideark Comercial ni al Data Hub. No comparte datos con Magnexo, Multiservicios ni OficioActivo.</p>
+    <p>Candidato de pruebas. No sustituye a Ideark Comercial ni al Data Hub. No comparte datos con Magnexo, Multiservicios ni OficioActivo. Catálogo a vender: el de ideark.es (Start/Business/Premium). Esta rama no se publica.</p>
+
+    <h2>Misión 03 — cinco clientes</h2>
+    <div class="grid">
+        <a class="card" href="/ops/netlify-diagnostico.json"><h3>Diagnóstico Netlify</h3><p>Proyecto ideark no está en las 3 cuentas CLI. Petición Viewer.</p></a>
+        <a class="card" href="/demo-ficticio/"><h3>Cinco demos ficticias</h3><p>Fontanero, peluquería, restaurante, jardinero, taller.</p></a>
+        <a class="card" href="/ops/mesa.html"><h3>Mesa de mantenimiento</h3><p>Tickets, backups git, 0 clientes de pago.</p></a>
+        <a class="card" href="/ops/seguimiento.html"><h3>Seguimiento inbound</h3><p>SLA 24 h. Plantillas. No envía.</p></a>
+        <a class="card" href="/ops/plan-cinco-clientes.html"><h3>Plan 5 clientes</h3><p>Orgánico, demos, Hub legal, cero outbound.</p></a>
+        <a class="card" href="/ops/economia.html"><h3>Modelo económico</h3><p>Vivo 199 vs rama 399 vs 59 €. No precios definitivos.</p></a>
+        <a class="card" href="/ops/continuidad-m03.md"><h3>Continuidad</h3><p>Cómo seguir sin fusionar main.</p></a>
+        <a class="card" href="/ops/borradores/condiciones-encargo.md"><h3>Borradores 360°</h3><p>Contrato, fiscal, encargo RGPD. Huecos de NIF.</p></a>
+    </div>
 
     <h2>Misión 02 — recorrido y fábrica</h2>
     <div class="grid">
@@ -64,7 +76,7 @@
 
     <h2>Inventario tocado (esta misión)</h2>
     <ul>
-        <li>Repo: <code>JuanJoseSanchezCosin/ideark</code> — rama <code>ops/mision-02-automatizacion</code></li>
+        <li>Repo: <code>Juanjocousine/ideark-1</code> (origin local aún SanchezCosin/ideark) — rama <code>ops/mision-03-cinco-clientes</code></li>
         <li>Sitio estático Netlify. Producción: ideark.es. Esta rama no se publica.</li>
         <li>CRM existente: carpeta <code>Ideark_Comercial</code> 0.4.4 — no modificado</li>
         <li>Hub: <code>IDEARK-DATA-HUB</code> 1.0.0 — 0 fichas listas para contactar</li>
@@ -75,13 +87,13 @@
     <h2>Límites vigentes</h2>
     <ul>
         <li>Presupuesto 0 €. Tracking IDs vacíos a propósito.</li>
-        <li>NIF no está en aviso legal. IVA no está indicado en tarifas.</li>
-        <li>Producción aún puede mostrar precios antiguos (199 €) si no se ha desplegado el commit de 399 €. No se despliega desde aquí.</li>
+        <li>NIF no está en aviso legal. Producción indica precios sin IVA; el régimen no está confirmado.</li>
+        <li>Producción = Start 199 € (main cd50310). Esta rama sigue en 399 € experimental. No se despliega ni se fusiona.</li>
     </ul>
     <h2>Cómo abrir el candidato</h2>
     <ul>
         <li><code>python ops/serve.py</code> → http://127.0.0.1:8765/ops/</li>
-        <li><code>python ops/test_mision01.py</code> y <code>python ops/test_mision02.py</code></li>
+        <li><code>python ops/test_mision01.py</code>, <code>test_mision02.py</code> y <code>test_mision03.py</code></li>
     </ul>
 </div>
 </body>

@@ -2,6 +2,7 @@
 .DS_Store
 _*.py
 *.zip
+!ops/entrega-m03.zip
 __pycache__/
 *.pyc
 logo-source.jpg

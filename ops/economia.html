@@ -17,11 +17,12 @@
     </style>
 </head>
 <body>
-<div class="banner">Hipótesis de horas · no hay partes reales · tarifas 59 € y 590 € NO están publicadas · 0 € de infra nueva</div>
+    <div class="banner">Hipótesis · no precios definitivos · catálogo vivo ≠ catálogo de esta rama · 59/590 no publicados · 0 € de infra nueva</div>
 <div class="wrap">
     <p><a href="/ops/">← Operaciones</a></p>
     <h1>Modelo económico comparativo</h1>
-    <p>Coste de plataforma en esta misión: 0 € (Netlify free, dominio ya propio no medido). El recurso escaso es tiempo de Dirección General.</p>
+    <p>Coste de plataforma en esta misión: 0 € (Netlify free, dominio ya propio no medido). Herramientas nuevas: 0 €. El recurso escaso es tiempo de Dirección General. <strong>No se fijan precios definitivos.</strong> Hay que vender el catálogo vivo de ideark.es hasta que DG autorice otro.</p>
+    <p>IVA 21 %: escenario de recaudación, no un dato fiscal de Ideark (falta NIF y criterio de asesoría). El IVA no es margen. Incidencias: +0,5 h/año por cliente (hipótesis).</p>
     <p id="hip"></p>
     <label>Valor hora (sensibilidad, no salario)
         <select id="vh"><option value="20">20 €/h</option><option value="30" selected>30 €/h</option><option value="40">40 €/h</option></select>
@@ -37,7 +38,9 @@
         <li>Sin alta, el riesgo de impago y de churn recae en Ideark. Hace falta domiciliación real (no está).</li>
         <li>A 100 clientes × 0,5 h/mes = 50 h/mes: un DG no da abasto. La cuota baja solo es autónomo si la fábrica IA deja el mantenimiento cerca de 10–15 min.</li>
         <li>Alternativa anual 590 €: cobra el año y reduce impagos; sigue sin estar publicada.</li>
-        <li>PRO 149 €/mes ya cubre SEO y páginas nuevas. 59 € no puede incluir lo mismo.</li>
+        <li>PRO 149 €/mes de esta rama ya cubre SEO y páginas nuevas. 59 € no puede incluir lo mismo.</li>
+        <li>Start vivo (199+39): ingreso año 1 = 667 € sin IVA. Cabe en un DG a 5 clientes (~1,25 h/mes). Es la oferta real de cierre hasta autorización contraria.</li>
+        <li>* IVA escenario se recauda o se omite según asesoría; no se resta del margen en esta tabla.</li>
     </ul>
 </div>
 <script src="/js/pipeline.js"></script>
@@ -49,10 +52,10 @@
   function pintar(){
     var vh = +document.getElementById("vh").value;
     var keys = Object.keys(P.ESCENARIOS);
-    document.getElementById("u").innerHTML = "<tr><th>Modalidad</th><th>Ingreso año 1</th><th>Horas año</th><th>Coste tiempo</th><th>Margen vs tiempo</th></tr>" +
+    document.getElementById("u").innerHTML = "<tr><th>Modalidad</th><th>Ingreso año 1</th><th>Horas año</th><th>Tiempo</th><th>Herramientas</th><th>Alojamiento</th><th>IVA escenario</th><th>Margen vs tiempo</th></tr>" +
       keys.map(function(k){
         var esc = P.ESCENARIOS[k], u = P.unitario(esc, vh);
-        return "<tr><td>"+esc.etiqueta+"</td><td>"+euros(u.ingreso_anio)+"</td><td>"+u.horas_anio+"</td><td>"+euros(u.coste_tiempo)+"</td><td>"+euros(u.margen)+"</td></tr>";
+        return "<tr><td>"+esc.etiqueta+"</td><td>"+euros(u.ingreso_anio)+"</td><td>"+u.horas_anio+"</td><td>"+euros(u.coste_tiempo)+"</td><td>"+euros(u.herramientas)+"</td><td>"+euros(u.alojamiento)+"</td><td>"+euros(u.iva_escenario_recaudar)+" *</td><td>"+euros(u.margen)+"</td></tr>";
       }).join("");
     var ns = [5,10,25,50,100];
     var head = "<tr><th>Modalidad</th>"+ns.map(function(n){return "<th>"+n+" cl. h/mes</th>";}).join("")+"</tr>";
