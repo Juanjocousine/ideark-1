@@ -7,17 +7,37 @@ import { SECTORES } from "../fabrica/sectores.mjs";
 
 // IVA general del 21 % (art. 90 de la Ley 37/1992). Los precios publicados son sin IVA.
 export const IVA = 0.21;
-// Publicado en plan-premium.html: «La automatización sencilla parte de 299 €»
-export const AUTOMATIZACION_DESDE = 299;
+// Servicios sin cuota fija: precio «desde», publicado en index.html (nota de precios y desplegable
+// del formulario) y en plan-premium.html. Sin IVA. El importe exacto se presupuesta aparte.
+export const DESDE = {
+  automatizacion: { nombre: "Automatización sencilla", desde: 299, falta: "qué quiere automatizar" },
+  tienda: { nombre: "Tienda online", desde: 1490, falta: "cuántos productos y cómo quiere cobrar" },
+  crm: { nombre: "CRM empresarial", desde: 1990, falta: "cuántas personas lo usarán y qué quiere controlar" },
+};
+export const AUTOMATIZACION_DESDE = DESDE.automatizacion.desde;
 
-// Valor del desplegable «plan» del formulario → plan de la oferta
-const PLAN_FORM = {
+// Valor del campo «plan» de cualquier formulario contacto-ideark → plan de la oferta.
+// index.html y contacto.html usan los nombres actuales; empezar, plan-web, plan-pro y
+// web-y-ecommerce siguen enviando los antiguos. La prueba «formularios reales» lo vigila.
+export const PLAN_FORM = {
+  "IDEARK Start": "IDEARK Start",
   "Web básica": "IDEARK Start",
+  "IDEARK Business": "IDEARK Business",
   "Web a medida": "IDEARK Business",
+  "IDEARK Premium": "IDEARK Premium",
+  "Automatización": "automatizacion",
   "Chatbot y automatizaciones": "automatizacion",
+  "Tienda online": "tienda",
+  "CRM empresarial": "crm",
 };
 
-const dinero = (n) => n.toLocaleString("es-ES", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
+// Páginas de división sin desplegable de plan (campo oculto «division»).
+// «Web y ecommerce» sin plan → se propone Start; «Automation» → automatización;
+// el resto se publica «bajo presupuesto» (index.html), así que no se da cifra.
+const DIVISION = { "Web y ecommerce": "", Automation: "automatizacion", AI: "medida", "Apps y software": "medida", "Cloud y SaaS": "medida", Growth: "medida" };
+const PRIVACIDAD_OK = new Set(["aceptada", "on", "si", "sí", "true"]);
+
+const dinero = (n) => n.toLocaleString("es-ES", { useGrouping: "always", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
 const conIva = (n) => Math.round(n * (1 + IVA) * 100) / 100;
 const limpio = (s, max = 120) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 const slug = (s) => limpio(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
@@ -39,7 +59,8 @@ export function prepararAlta(s, op = {}) {
   const hoy = op.hoy || new Date().toISOString().slice(0, 10);
   const nombre = limpio(s.nombre, 80);
   const ciudad = limpio(s.ciudad, 60);
-  const elegido = PLAN_FORM[limpio(s.plan)] || "";
+  const division = limpio(s.division);
+  const elegido = PLAN_FORM[limpio(s.plan)] || DIVISION[division] || "";
   const sector = SECTORES[limpio(s.sector)] ? limpio(s.sector) : sectorProbable([s.mensaje, s.negocio, s.origen].join(" "));
   const faltan = [];
   if (!nombre) faltan.push("nombre del negocio");
@@ -47,23 +68,29 @@ export function prepararAlta(s, op = {}) {
   if (!ciudad) faltan.push("municipio donde trabaja");
   if (!sector) faltan.push("a qué se dedica");
   const avisos = [];
-  if (limpio(s.privacidad).toLowerCase() !== "on" && limpio(s.privacidad).toLowerCase() !== "si" && s.privacidad !== true) avisos.push("No consta la aceptación de privacidad: no contestar hasta confirmarla");
+  if (s.privacidad !== true && !PRIVACIDAD_OK.has(limpio(s.privacidad).toLowerCase())) avisos.push("No consta la aceptación de privacidad: no contestar hasta confirmarla");
 
   // Sin plan elegido se propone Start: es el que menos trabajo exige y el más barato
-  const plan = elegido === "automatizacion" ? "automatizacion" : elegido || "IDEARK Start";
+  const plan = elegido || "IDEARK Start";
+  if (limpio(s.plan) && !PLAN_FORM[limpio(s.plan)]) avisos.push(`Plan «${limpio(s.plan)}» no reconocido: revisar el presupuesto antes de enviarlo`);
   const lineas = [];
   let alta = 0, mes = 0, cerrado = true;
-  if (plan === "automatizacion") {
-    alta = AUTOMATIZACION_DESDE; cerrado = false;
-    lineas.push(`Automatización sencilla: desde ${dinero(alta)} + IVA. El importe exacto depende de qué se automatiza.`);
-    faltan.push("qué quiere automatizar");
+  if (DESDE[plan]) {
+    const d = DESDE[plan];
+    alta = d.desde; cerrado = false;
+    lineas.push(`${d.nombre}: desde ${dinero(alta)} + IVA (${dinero(conIva(alta))} con IVA). El importe exacto depende de lo que necesites y se confirma por escrito antes de empezar.`);
+    faltan.push(d.falta);
+  } else if (plan === "medida") {
+    cerrado = false;
+    lineas.push(`${division || "Proyecto a medida"}: bajo presupuesto. Te pasamos el importe cerrado por escrito cuando sepamos qué necesitas.`);
+    faltan.push("qué necesita exactamente y para cuándo");
   } else {
     const p = PLANES[plan];
     alta = p.alta; mes = p.mes; cerrado = plan === "IDEARK Start";
     lineas.push(`${plan}: ${cerrado ? "" : "desde "}${dinero(alta)} de alta + ${dinero(mes)} al mes (o ${dinero(p.ano)} al año), sin IVA.`);
     lineas.push(`Con IVA: ${dinero(conIva(alta))} de alta y ${dinero(conIva(mes))} al mes.`);
     lineas.push(`Incluye hasta ${p.paginas} páginas, ${p.rondas} rondas de revisión y ${p.cambios === 1 ? "un cambio menor" : `${p.cambios} cambios menores`} al mes de 15 minutos, no acumulables.`);
-    if (plan === "IDEARK Business") { lineas.push("El precio cerrado depende de las zonas y oficios: se confirma por escrito antes de empezar."); faltan.push("municipios y oficios que quiere posicionar"); }
+    if (plan !== "IDEARK Start") { lineas.push("El precio cerrado depende de las zonas y oficios: se confirma por escrito antes de empezar."); faltan.push("municipios y oficios que quiere posicionar"); }
     if (plan !== "IDEARK Start") lineas.push("Pago del alta: 50 % al contratar y 50 % antes de publicar.");
     lineas.push("El dominio se registra a nombre del cliente y se factura aparte. Sin permanencia y sin puesto garantizado en Google.");
     lineas.push("Plazo: unos 14 días desde que tengamos fotos, teléfono y zona.");
@@ -85,9 +112,9 @@ export function prepararAlta(s, op = {}) {
     faltan,
     avisos,
     listo: faltan.length === 0 && avisos.length === 0,
-    presupuesto: { asunto: `Presupuesto Ideark · ${plan === "automatizacion" ? "Automatización" : plan}${nombre ? ` · ${nombre}` : ""}`, texto, validoHasta: sumarDias(hoy, 30) },
+    presupuesto: { asunto: `Presupuesto Ideark · ${DESDE[plan]?.nombre || (plan === "medida" ? division || "Proyecto a medida" : plan)}${nombre ? ` · ${nombre}` : ""}`, texto, validoHasta: sumarDias(hoy, 30) },
     // Mismo formato que las fichas de scripts/fabrica/encargos.mjs, para generar la primera versión
-    ficha: plan === "automatizacion" ? null : { id, nombre, sector, plan, demo: false, municipios: ciudad ? [ciudad] : [], servicios: [], seo: { titulo: [nombre, sector && SECTORES[sector]?.actividad, ciudad].filter(Boolean).join(" · "), descripcion: "" } },
+    ficha: !PLANES[plan] ? null : { id, nombre, sector, plan, demo: false, municipios: ciudad ? [ciudad] : [], servicios: [], seo: { titulo: [nombre, sector && SECTORES[sector]?.actividad, ciudad].filter(Boolean).join(" · "), descripcion: "" } },
   };
 }
 

@@ -16,6 +16,9 @@ export function procesar(envios, carpeta, hoy) {
     const datos = e && typeof e === "object" && e.data && typeof e.data === "object" ? e.data : e;
     if (!datos || typeof datos !== "object" || String(datos["bot-field"] || "").trim()) continue;
     const alta = prepararAlta(datos, { hoy: hoy || (e.created_at ? String(e.created_at).slice(0, 10) : undefined) });
+    // Dos solicitudes con el mismo nombre el mismo día no se pisan
+    for (let n = 2, raiz = alta.id; fs.existsSync(path.join(carpeta, `${alta.id}.json`)); n++) alta.id = `${raiz}-${n}`;
+    if (alta.ficha) alta.ficha.id = alta.id;
     fs.writeFileSync(path.join(carpeta, `${alta.id}.txt`), `${alta.presupuesto.asunto}\n\n${alta.presupuesto.texto}\n`);
     fs.writeFileSync(path.join(carpeta, `${alta.id}.json`), JSON.stringify(alta, null, 2) + "\n");
     resumen.push({ id: alta.id, plan: alta.plan, listo: alta.listo, faltan: alta.faltan.length });

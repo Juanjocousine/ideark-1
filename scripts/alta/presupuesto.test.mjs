@@ -83,3 +83,98 @@ test("el lote de Netlify deja un .txt y un .json por solicitud e ignora el spam"
   assert.match(fs.readFileSync(path.join(dir, "alta-taller-inventado-20270110.txt"), "utf8"), /^Presupuesto Ideark · IDEARK Start · Taller Inventado/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "alta-peluqueria-ficticia-20270110.json"), "utf8")).ficha.sector, "peluqueria");
 });
+
+// ── Revisión 25/12: valores reales de los formularios ───────────────────────────
+import { PLAN_FORM, DESDE } from "./presupuesto.mjs";
+import { fileURLToPath } from "node:url";
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+function formulariosReales() {
+  const out = [];
+  for (const f of fs.readdirSync(raiz).filter((x) => x.endsWith(".html"))) {
+    const html = fs.readFileSync(path.join(raiz, f), "utf8");
+    for (const m of html.matchAll(/<form[^>]*name="contacto-ideark"[\s\S]*?<\/form>/g)) out.push({ f, html: m[0] });
+  }
+  return out;
+}
+
+test("formularios reales: cada valor de «plan» y de «privacidad» se reconoce", () => {
+  const forms = formulariosReales();
+  assert.ok(forms.length >= 10, `solo ${forms.length} formularios`);
+  for (const { f, html } of forms) {
+    const valores = [...html.matchAll(/<option value="([^"]*)"/g), ...html.matchAll(/name="plan" value="([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
+    for (const v of valores) assert.ok(PLAN_FORM[v], `${f}: plan «${v}» sin traducir`);
+    const priv = html.match(/name="privacidad"[^>]*value="([^"]*)"/)?.[1];
+    assert.ok(priv, `${f}: sin casilla de privacidad`);
+    const a = prepararAlta({ ...base, plan: valores[0] || "", privacidad: priv }, { hoy: "2027-01-10" });
+    assert.deepEqual(a.avisos, [], `${f}: avisos ${a.avisos}`);
+  }
+});
+
+test("formularios reales: los «desde» del desplegable coinciden con el código", () => {
+  for (const { f, html } of formulariosReales()) {
+    for (const m of html.matchAll(/<option value="([^"]+)">[^<]*?(?:desde )?([\d.]+) €/g)) {
+      const plan = PLAN_FORM[m[1]];
+      const publicado = Number(m[2].replace(/\./g, ""));
+      const codigo = DESDE[plan]?.desde ?? PLANES[plan]?.alta;
+      assert.equal(codigo, publicado, `${f}: ${m[1]} publica ${publicado} € y el código ${codigo} €`);
+    }
+  }
+});
+
+test("la casilla real envía «aceptada»: no debe avisar", () => {
+  const a = prepararAlta({ ...base, privacidad: "aceptada" }, { hoy: "2027-01-10" });
+  assert.deepEqual(a.avisos, []);
+  assert.equal(a.listo, true);
+});
+
+test("nombres actuales del desplegable: Business y Premium no caen en Start", () => {
+  const b = prepararAlta({ ...base, plan: "IDEARK Business" }, { hoy: "2027-01-10" });
+  assert.equal(b.plan, "IDEARK Business");
+  assert.equal(b.importes.alta, 499);
+  const p = prepararAlta({ ...base, plan: "IDEARK Premium" }, { hoy: "2027-01-10" });
+  assert.equal(p.plan, "IDEARK Premium");
+  assert.equal(p.importes.alta, 899);
+  assert.equal(p.importes.mes, 99);
+  assert.match(p.presupuesto.texto, /IDEARK Premium: desde 899 € de alta \+ 99 € al mes \(o 990 € al año\)/);
+  assert.match(p.presupuesto.texto, /50 % al contratar/);
+  assert.equal(p.ficha.plan, "IDEARK Premium");
+});
+
+test("tienda online y CRM: orientativo con el «desde» publicado y sin ficha de web", () => {
+  const t = prepararAlta({ ...base, plan: "Tienda online" }, { hoy: "2027-01-10" });
+  assert.equal(t.plan, "tienda");
+  assert.deepEqual([t.importes.alta, t.importes.altaConIva, t.importes.cerrado], [1490, 1802.9, false]);
+  assert.match(t.presupuesto.texto, /Tienda online: desde 1\.490 € \+ IVA \(1\.802,90 € con IVA\)/);
+  assert.match(t.presupuesto.asunto, /Presupuesto Ideark · Tienda online · Taller Inventado/);
+  assert.equal(t.ficha, null);
+  const c = prepararAlta({ ...base, plan: "CRM empresarial" }, { hoy: "2027-01-10" });
+  assert.equal(c.importes.alta, 1990);
+  assert.equal(c.listo, false);
+});
+
+test("páginas de división sin plan: no se propone Start a quien pide IA o apps", () => {
+  const ia = prepararAlta({ ...base, plan: undefined, division: "AI" }, { hoy: "2027-01-10" });
+  assert.equal(ia.plan, "medida");
+  assert.equal(ia.importes.alta, 0);
+  assert.equal(ia.ficha, null);
+  assert.match(ia.presupuesto.texto, /AI: bajo presupuesto/);
+  assert.ok(!/199 €/.test(ia.presupuesto.texto));
+  assert.equal(prepararAlta({ ...base, plan: undefined, division: "Automation" }).plan, "automatizacion");
+  assert.equal(prepararAlta({ ...base, plan: "", division: "Web y ecommerce" }).plan, "IDEARK Start");
+  assert.equal(prepararAlta({ ...base, plan: "Tienda online", division: "Web y ecommerce" }).plan, "tienda");
+});
+
+test("un plan desconocido avisa en vez de presupuestar Start en silencio", () => {
+  const a = prepararAlta({ ...base, plan: "Plan Galáctico" }, { hoy: "2027-01-10" });
+  assert.equal(a.listo, false);
+  assert.match(a.avisos.join(" "), /no reconocido/);
+});
+
+test("dos solicitudes con el mismo nombre el mismo día no se sobrescriben", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altas-"));
+  const r = procesar([base, { ...base, plan: "IDEARK Premium" }], dir, "2027-01-10");
+  assert.deepEqual(r.map((x) => x.id), ["alta-taller-inventado-20270110", "alta-taller-inventado-20270110-2"]);
+  assert.equal(fs.readdirSync(dir).length, 4);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "alta-taller-inventado-20270110-2.json"), "utf8")).ficha.id, "alta-taller-inventado-20270110-2");
+});
