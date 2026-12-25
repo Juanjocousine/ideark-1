@@ -221,3 +221,68 @@ test("privacidad: solo cuenta un sí claro", () => {
   for (const v of ["", "no", "sin aceptar", "onda", undefined]) assert.equal(prepararAlta({ ...base, privacidad: v }).avisos.length, 1, `«${v}»`);
   for (const v of ["aceptada", "on", "Sí, otorgado en el chat", "si", true]) assert.deepEqual(prepararAlta({ ...base, privacidad: v }).avisos, [], `«${v}»`);
 });
+
+// ── Revisión de ChatGPT del 25/12: reimportación, consentimiento y fechas ──────
+import { privacidadAceptada } from "./presupuesto.mjs";
+const envio = (id, datos = base, extra = {}) => ({ id, form_name: "contacto-ideark", created_at: "2027-01-10T09:00:00Z", data: datos, ...extra });
+
+test("importar dos veces el mismo envío deja una sola solicitud", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altas-"));
+  const a = procesar([envio("5f0a1b2c3d4e")], dir);
+  const b = procesar([envio("5f0a1b2c3d4e")], dir);
+  assert.equal(a.length, 1);
+  assert.equal(b.length, 0);
+  assert.equal(b.repetidas.length, 1);
+  assert.equal(b.repetidas[0].id, a[0].id);
+  assert.equal(fs.readdirSync(dir).length, 2);
+});
+
+test("dos envíos distintos del mismo negocio son dos solicitudes", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altas-"));
+  const r = procesar([envio("aaaaaa111111"), envio("bbbbbb222222")], dir);
+  assert.equal(r.length, 2);
+  assert.notEqual(r[0].id, r[1].id);
+  assert.equal(fs.readdirSync(dir).length, 4);
+});
+
+test("sin id de Netlify: el mismo contenido no se repite y queda marcado para revisar", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altas-"));
+  const r = procesar([base, base, { ...base, mensaje: "Otro mensaje de taller" }], dir, "2027-01-10");
+  assert.equal(r.length, 2);
+  assert.equal(r.repetidas.length, 1);
+  const j = JSON.parse(fs.readFileSync(path.join(dir, `${r[0].id}.json`), "utf8"));
+  assert.equal(j.listo, false);
+  assert.match(j.avisos.join(" "), /Sin identificador de envío/);
+});
+
+test("privacidad: solo valores cerrados; negativos o ambiguos bloquean", () => {
+  for (const v of ["aceptada", "on", "true", "Sí", "si", true, "Sí, otorgado en el chat el 10/1/2027, 9:00:00"]) assert.equal(privacidadAceptada(v), true, `«${v}»`);
+  for (const v of ["aceptada: no", "true false", "sí, no acepto", "no", "", undefined, false, "aceptada no", "on off"]) {
+    assert.equal(privacidadAceptada(v), false, `«${v}»`);
+    const a = prepararAlta({ ...base, privacidad: v }, { hoy: "2027-01-10" });
+    assert.equal(a.listo, false, `«${v}» no debe quedar lista`);
+  }
+});
+
+test("un registro con fecha no válida no para el lote", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altas-"));
+  const r = procesar([envio("cccccc333333"), envio("dddddd444444", base, { created_at: "fecha-no-valida" }), envio("eeeeee555555", { ...base, nombre: "Otro Negocio Ficticio" })], dir);
+  assert.equal(r.length, 2);
+  assert.equal(r.errores.length, 1);
+  assert.deepEqual(r.errores[0], { indice: 1, envio: "netlify:contacto-ideark:dddddd444444", motivo: "fecha de envío no válida" });
+  assert.equal(fs.readdirSync(dir).filter((f) => f.endsWith(".json")).length, 2);
+});
+
+test("repetir un lote cortado a medias termina el trabajo sin duplicar", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altas-"));
+  const lote = [envio("ffffff666666"), envio("gggggg777777", { ...base, nombre: "Segundo Ficticio" })];
+  const primero = procesar([lote[0]], dir);
+  // Corte simulado: del segundo solo llegó a escribirse el .txt
+  fs.writeFileSync(path.join(dir, "alta-segundo-ficticio-20270110.txt"), "a medias\n");
+  const r = procesar(lote, dir);
+  assert.equal(primero.length, 1);
+  assert.equal(r.repetidas.length, 1);
+  assert.deepEqual(r.map((x) => x.id), ["alta-segundo-ficticio-20270110"]);
+  assert.match(fs.readFileSync(path.join(dir, "alta-segundo-ficticio-20270110.txt"), "utf8"), /^Presupuesto Ideark/);
+  assert.equal(fs.readdirSync(dir).length, 4);
+});

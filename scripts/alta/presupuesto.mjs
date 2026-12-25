@@ -35,7 +35,15 @@ export const PLAN_FORM = {
 // «Web y ecommerce» sin plan → se propone Start; «Automation» → automatización;
 // el resto se publica «bajo presupuesto» (index.html), así que no se da cifra.
 const DIVISION = { "Web y ecommerce": "", Automation: "automatizacion", AI: "medida", "Apps y software": "medida", "Cloud y SaaS": "medida", Growth: "medida" };
-const PRIVACIDAD_OK = /^(aceptada|on|true|s[ií])(?!\p{L})/iu;
+// Lista cerrada: el valor de la casilla de las páginas («aceptada»), los de una casilla sin value
+// («on», true) y el texto fijo del chatbot. Cualquier otro valor, negativo o ambiguo, bloquea.
+const PRIVACIDAD_SI = new Set(["aceptada", "on", "true", "si", "sí"]);
+const PRIVACIDAD_CHAT = /^s[ií], otorgado en el chat(?: el [\d/.:, ]+)?$/i;
+export function privacidadAceptada(v) {
+  if (v === true) return true;
+  const t = limpio(v).toLowerCase();
+  return PRIVACIDAD_SI.has(t) || PRIVACIDAD_CHAT.test(t);
+}
 
 // Formulario «chatbot» (js/chatbot-oficio.js + js/chatbot-config-ideark.js): otros nombres de campo.
 // servicio → plan; el plan concreto va en «detalles» («¿Qué plan te encaja? Business»).
@@ -94,7 +102,7 @@ export function prepararAlta(entrada, op = {}) {
   if (!ciudad) faltan.push("municipio donde trabaja");
   if (!sector) faltan.push("a qué se dedica");
   const avisos = [];
-  if (s.privacidad !== true && !PRIVACIDAD_OK.test(limpio(s.privacidad))) avisos.push("No consta la aceptación de privacidad: no contestar hasta confirmarla");
+  if (!privacidadAceptada(s.privacidad)) avisos.push("No consta la aceptación de privacidad: no contestar hasta confirmarla");
 
   // Sin plan elegido se propone Start: es el que menos trabajo exige y el más barato
   const plan = elegido || "IDEARK Start";
