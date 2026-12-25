@@ -35,7 +35,32 @@ export const PLAN_FORM = {
 // «Web y ecommerce» sin plan → se propone Start; «Automation» → automatización;
 // el resto se publica «bajo presupuesto» (index.html), así que no se da cifra.
 const DIVISION = { "Web y ecommerce": "", Automation: "automatizacion", AI: "medida", "Apps y software": "medida", "Cloud y SaaS": "medida", Growth: "medida" };
-const PRIVACIDAD_OK = new Set(["aceptada", "on", "si", "sí", "true"]);
+const PRIVACIDAD_OK = /^(aceptada|on|true|s[ií])(?!\p{L})/iu;
+
+// Formulario «chatbot» (js/chatbot-oficio.js + js/chatbot-config-ideark.js): otros nombres de campo.
+// servicio → plan; el plan concreto va en «detalles» («¿Qué plan te encaja? Business»).
+export const CHAT_SERVICIO = {
+  "Una web para mi negocio": "",
+  "Chatbot o automatización": "Automatización",
+  "Aparecer en Google (SEO local)": "medida",
+  "Arreglar o renovar mi web": "",
+};
+function desdeChatbot(e) {
+  if (e["form-name"] !== "chatbot" && !("servicio" in e) && !("detalles" in e)) return e;
+  const servicio = limpio(e.servicio);
+  const detalles = String(e.detalles ?? "");
+  const elegido = detalles.match(/plan te encaja\?\s*(Start|Business|Premium)\b/i)?.[1];
+  const plan = elegido ? `IDEARK ${elegido[0].toUpperCase()}${elegido.slice(1).toLowerCase()}` : CHAT_SERVICIO[servicio] === "medida" ? "" : (CHAT_SERVICIO[servicio] ?? "");
+  return {
+    ...e,
+    ciudad: e.ciudad ?? e.zona,
+    mensaje: e.mensaje ?? detalles,
+    privacidad: e.privacidad ?? e.consentimiento,
+    plan: e.plan ?? plan,
+    division: e.division ?? (CHAT_SERVICIO[servicio] === "medida" ? servicio : undefined),
+    _noReconocido: servicio && !(servicio in CHAT_SERVICIO) ? servicio : "",
+  };
+}
 
 const dinero = (n) => n.toLocaleString("es-ES", { useGrouping: "always", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
 const conIva = (n) => Math.round(n * (1 + IVA) * 100) / 100;
@@ -55,12 +80,13 @@ export function sectorProbable(texto) {
  * @param {Record<string,string>} s  Campos del formulario «contacto-ideark» (nombre, telefono, email, ciudad, plan, origen, mensaje…)
  * @param {{ hoy?: string }} [op]
  */
-export function prepararAlta(s, op = {}) {
+export function prepararAlta(entrada, op = {}) {
+  const s = desdeChatbot(entrada || {});
   const hoy = op.hoy || new Date().toISOString().slice(0, 10);
   const nombre = limpio(s.nombre, 80);
   const ciudad = limpio(s.ciudad, 60);
   const division = limpio(s.division);
-  const elegido = PLAN_FORM[limpio(s.plan)] || DIVISION[division] || "";
+  const elegido = PLAN_FORM[limpio(s.plan)] || DIVISION[division] || (division && CHAT_SERVICIO[division] === "medida" ? "medida" : "");
   const sector = SECTORES[limpio(s.sector)] ? limpio(s.sector) : sectorProbable([s.mensaje, s.negocio, s.origen].join(" "));
   const faltan = [];
   if (!nombre) faltan.push("nombre del negocio");
@@ -68,11 +94,12 @@ export function prepararAlta(s, op = {}) {
   if (!ciudad) faltan.push("municipio donde trabaja");
   if (!sector) faltan.push("a qué se dedica");
   const avisos = [];
-  if (s.privacidad !== true && !PRIVACIDAD_OK.has(limpio(s.privacidad).toLowerCase())) avisos.push("No consta la aceptación de privacidad: no contestar hasta confirmarla");
+  if (s.privacidad !== true && !PRIVACIDAD_OK.test(limpio(s.privacidad))) avisos.push("No consta la aceptación de privacidad: no contestar hasta confirmarla");
 
   // Sin plan elegido se propone Start: es el que menos trabajo exige y el más barato
   const plan = elegido || "IDEARK Start";
   if (limpio(s.plan) && !PLAN_FORM[limpio(s.plan)]) avisos.push(`Plan «${limpio(s.plan)}» no reconocido: revisar el presupuesto antes de enviarlo`);
+  if (s._noReconocido) avisos.push(`Servicio del chat «${s._noReconocido}» no reconocido: revisar el presupuesto antes de enviarlo`);
   const lineas = [];
   let alta = 0, mes = 0, cerrado = true;
   if (DESDE[plan]) {

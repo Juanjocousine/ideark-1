@@ -178,3 +178,46 @@ test("dos solicitudes con el mismo nombre el mismo día no se sobrescriben", () 
   assert.equal(fs.readdirSync(dir).length, 4);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "alta-taller-inventado-20270110-2.json"), "utf8")).ficha.id, "alta-taller-inventado-20270110-2");
 });
+
+// ── Formulario del chatbot (otros nombres de campo) ─────────────────────────────
+import { CHAT_SERVICIO } from "./presupuesto.mjs";
+const chat = (servicio, detalles, extra = {}) => ({ "form-name": "chatbot", origen: "ideark.es", servicio, detalles, zona: "Gandia", nombre: "Bar Ficticio", telefono: "600000004", email: "", consentimiento: "Sí, otorgado en el chat el 10/1/2027, 9:00:00", ...extra });
+
+test("chatbot: lee zona, consentimiento, sector y el plan elegido en el chat", () => {
+  const a = prepararAlta(chat("Una web para mi negocio", "Servicio: Una web para mi negocio\n¿A qué se dedica tu negocio? Restaurante / bar\n¿Tienes web ahora? No\n¿Qué plan te encaja? Business\nZona: Gandia"), { hoy: "2027-01-10" });
+  assert.equal(a.plan, "IDEARK Business");
+  assert.deepEqual(a.avisos, []);
+  assert.deepEqual(a.ficha.municipios, ["Gandia"]);
+  assert.equal(a.ficha.sector, "restaurante");
+  assert.ok(!a.faltan.includes("municipio donde trabaja"));
+});
+
+test("chatbot: «Aún no lo sé» propone Start; automatización y SEO no dan cifra de web", () => {
+  assert.equal(prepararAlta(chat("Una web para mi negocio", "¿Qué plan te encaja? Aún no lo sé")).plan, "IDEARK Start");
+  const auto = prepararAlta(chat("Chatbot o automatización", "¿Qué quieres automatizar? Pedir citas"));
+  assert.equal(auto.plan, "automatizacion");
+  const seo = prepararAlta(chat("Aparecer en Google (SEO local)", "¿Tienes web? Sí"));
+  assert.equal(seo.plan, "medida");
+  assert.match(seo.presupuesto.texto, /Aparecer en Google \(SEO local\): bajo presupuesto/);
+  assert.equal(seo.ficha, null);
+});
+
+test("chatbot: un servicio nuevo en la configuración no pasa en silencio", () => {
+  const a = prepararAlta(chat("Tienda de mascotas", ""));
+  assert.match(a.avisos.join(" "), /no reconocido/);
+});
+
+test("chatbot real: cada servicio de js/chatbot-config-ideark.js está traducido", () => {
+  const cfg = fs.readFileSync(path.join(raiz, "js", "chatbot-config-ideark.js"), "utf8");
+  const bloque = cfg.slice(cfg.indexOf("servicios:"));
+  const nombres = [...bloque.matchAll(/\{\s*nombre:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(nombres.length >= 4, "no encuentro los servicios del chat");
+  for (const n of nombres) assert.ok(n in CHAT_SERVICIO, `servicio del chat «${n}» sin traducir`);
+  const planes = [...cfg.matchAll(/plan te encaja\?'.*?botones:\s*\[([^\]]+)\]/g)].flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]));
+  for (const p of planes.filter((x) => x !== "Aún no lo sé")) assert.ok(PLANES[`IDEARK ${p}`], `botón de plan «${p}» sin plan`);
+});
+
+test("privacidad: solo cuenta un sí claro", () => {
+  for (const v of ["", "no", "sin aceptar", "onda", undefined]) assert.equal(prepararAlta({ ...base, privacidad: v }).avisos.length, 1, `«${v}»`);
+  for (const v of ["aceptada", "on", "Sí, otorgado en el chat", "si", true]) assert.deepEqual(prepararAlta({ ...base, privacidad: v }).avisos, [], `«${v}»`);
+});

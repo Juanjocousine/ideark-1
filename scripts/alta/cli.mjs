@@ -1,5 +1,6 @@
 // Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA]
-// ENVIOS.json: exportación de envíos del formulario de Netlify (lista de objetos o de { data: {...} }).
+// ENVIOS.json: exportación de envíos de Netlify (lista de objetos o de { data: {...} }) del formulario
+// «contacto-ideark» o del «chatbot»; se pueden mezclar.
 // Escribe en CARPETA (por defecto interno/altas/, fuera de git y de la web) un .txt con el presupuesto
 // y un .json con la ficha para la fábrica por cada solicitud. No envía nada.
 import fs from "node:fs";
