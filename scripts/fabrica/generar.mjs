@@ -92,6 +92,8 @@ body.c-curso .fila{display:grid;grid-template-columns:140px 1fr auto}
 }
 
 function demoBar(ficha) {
+  // Primera versión para un cliente real (scripts/alta/borrador.mjs): no es una demo ni su web final
+  if (ficha.borrador) return `<div class="demo">Borrador de Ideark para revisar con ${esc(ficha.nombre)}. Los textos y precios son de muestra del oficio: aún no es su web.</div>`;
   if (ficha.demo === false) return "";
   const plan = encodeURIComponent(ficha.plan);
   const oficio = encodeURIComponent(ficha.sector);
@@ -104,7 +106,7 @@ function cabecera(ficha, sector, actual, paginas) {
 }
 
 function pie(ficha) {
-  return `<footer><div class="w"><strong>${esc(ficha.nombre)}</strong> · ${esc((ficha.municipios || []).join(" · "))} · <a href="legal.html">Aviso legal</a><p>Negocio ficticio. Los precios del oficio son ejemplos, + IVA. No se ha enviado ningún dato desde esta web.</p></div></footer>`;
+  return `<footer><div class="w"><strong>${esc(ficha.nombre)}</strong> · ${esc((ficha.municipios || []).join(" · "))} · <a href="legal.html">Aviso legal</a><p>${ficha.borrador ? "Borrador sin publicar. Textos y precios de muestra" : "Negocio ficticio. Los precios del oficio son ejemplos"}, + IVA. No se ha enviado ningún dato desde esta web.</p></div></footer>`;
 }
 
 function formulario(ficha) {
@@ -119,7 +121,7 @@ function layout(ficha, sector, actual, paginas, h1, cuerpo) {
   const p = paletaDe(ficha, sector);
   const seo = ficha.seo || {};
   const titulo = seo.titulo || `${ficha.nombre} · ${sector.actividad}`;
-  const desc = seo.descripcion || `${ficha.nombre}, ${sector.actividad} en ${(ficha.municipios || []).join(", ")}. Negocio ficticio.`;
+  const desc = seo.descripcion || `${ficha.nombre}, ${sector.actividad} en ${(ficha.municipios || []).join(", ")}.${ficha.borrador ? "" : " Negocio ficticio."}`;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(actual === "index" ? titulo : ficha.nombre + " · " + ETIQUETA[actual])}</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="noindex, nofollow">
@@ -194,7 +196,8 @@ function pagina(ficha, sector, id, paginas) {
   } else if (id === "legal") {
     h1 = "Aviso legal";
     const L = ficha.legal || {};
-    cuerpo = `<section><div class="w" style="max-width:760px"><h1>Aviso legal de ejemplo</h1><p>Titular ficticio: ${esc(L.titular || ficha.nombre)}. Identificador de ejemplo: ${esc(L.nif || "no consta")}. Dirección de ejemplo: ${esc(L.direccion || ficha.contacto?.direccion || "")}.</p><p>Esta página no es un texto jurídico validado. No hay clientes reales ni datos de terceros. El formulario no envía nada y no se usa para medir visitas.</p><p>Los contenidos de marca de este nombre de ejemplo se han escrito para la demostración. La plantilla reutilizable es de Ideark mientras el mantenimiento de una web real estuviera pagado. Eso no se aplica a un negocio que no existe.</p></div></section>`;
+    if (ficha.borrador) cuerpo = `<section><div class="w" style="max-width:760px"><h1>Aviso legal pendiente</h1><p>Faltan los datos del titular de la web (nombre o razón social, NIF y dirección), que pide Ideark antes de publicar. Esta página no es un texto jurídico validado.</p><p>El formulario de este borrador no envía nada y no se usa para medir visitas.</p></div></section>`;
+    else cuerpo = `<section><div class="w" style="max-width:760px"><h1>Aviso legal de ejemplo</h1><p>Titular ficticio: ${esc(L.titular || ficha.nombre)}. Identificador de ejemplo: ${esc(L.nif || "no consta")}. Dirección de ejemplo: ${esc(L.direccion || ficha.contacto?.direccion || "")}.</p><p>Esta página no es un texto jurídico validado. No hay clientes reales ni datos de terceros. El formulario no envía nada y no se usa para medir visitas.</p><p>Los contenidos de marca de este nombre de ejemplo se han escrito para la demostración. La plantilla reutilizable es de Ideark mientras el mantenimiento de una web real estuviera pagado. Eso no se aplica a un negocio que no existe.</p></div></section>`;
   } else if (id === "municipios") {
     h1 = "Zona";
     cuerpo = `<section><div class="w"><h1>Dónde sale ${esc(ficha.nombre)}</h1><div class="g3" style="margin-top:16px">${pueblos.map((m) => `<article class="card"><h2>${esc(m)}</h2><p>El servicio es el mismo: ${esc(servicios[0].nombre)}. ${esc(servicios[0].detalle)}</p></article>`).join("")}</div></div></section>`;

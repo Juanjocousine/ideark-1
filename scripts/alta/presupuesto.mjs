@@ -139,7 +139,8 @@ export function prepararAlta(entrada, op = {}) {
     "Si te encaja, contesta a este mensaje y te enviamos las condiciones para firmar. Presupuesto válido 30 días.",
   ].join("\n");
 
-  const id = `alta-${slug(nombre) || "sin-nombre"}-${hoy.replace(/-/g, "")}`;
+  // La fábrica solo acepta id de hasta 40 caracteres: «alta-» + 22 + «-AAAAMMDD» + «-NN» si se repite
+  const id = `alta-${slug(nombre).slice(0, 22).replace(/-+$/, "") || "sin-nombre"}-${hoy.replace(/-/g, "")}`;
   return {
     id,
     plan,
@@ -149,7 +150,8 @@ export function prepararAlta(entrada, op = {}) {
     listo: faltan.length === 0 && avisos.length === 0,
     presupuesto: { asunto: `Presupuesto Ideark · ${DESDE[plan]?.nombre || (plan === "medida" ? division || "Proyecto a medida" : plan)}${nombre ? ` · ${nombre}` : ""}`, texto, validoHasta: sumarDias(hoy, 30) },
     // Mismo formato que las fichas de scripts/fabrica/encargos.mjs, para generar la primera versión
-    ficha: !PLANES[plan] ? null : { id, nombre, sector, plan, demo: false, municipios: ciudad ? [ciudad] : [], servicios: [], seo: { titulo: [nombre, sector && SECTORES[sector]?.actividad, ciudad].filter(Boolean).join(" · "), descripcion: "" } },
+    // contacto y legal son obligatorios para generarSitio; el titular y el NIF se piden al cliente
+    ficha: !PLANES[plan] ? null : { id, nombre, sector, plan, demo: false, municipios: ciudad ? [ciudad] : [], servicios: [], contacto: { telefono: limpio(s.telefono, 30), email: limpio(s.email, 120), direccion: "" }, legal: { titular: "", nif: "", direccion: "" }, seo: { titulo: [nombre, sector && SECTORES[sector]?.actividad, ciudad].filter(Boolean).join(" · "), descripcion: "" } },
   };
 }
 

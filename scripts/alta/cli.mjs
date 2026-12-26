@@ -1,4 +1,6 @@
-// Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA]
+// Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA] [--borradores]
+//      --borradores: además, primera versión de la web de cada solicitud con web (CARPETA/<id>-web/,
+//      noindex, hecha con la fábrica); no se publica.
 //      node scripts/alta/cli.mjs --netlify [CARPETA]   (descarga los envíos de Netlify, solo lectura;
 //      necesita NETLIFY_AUTH_TOKEN y NETLIFY_SITE_ID en el entorno, ver netlify.mjs)
 // ENVIOS.json: exportación de envíos de Netlify (lista de objetos o de { data: {...} }) del formulario
@@ -11,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { prepararAlta } from "./presupuesto.mjs";
 import { descargarEnvios } from "./netlify.mjs";
+import { prepararBorrador } from "./borrador.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -39,7 +42,7 @@ function yaProcesados(carpeta) {
  * Prepara cada envío una sola vez. Devuelve la lista de solicitudes nuevas, con
  * `.repetidas` (ya procesadas antes) y `.errores` (registros que no se han podido leer).
  */
-export function procesar(envios, carpeta, hoy) {
+export function procesar(envios, carpeta, hoy, op = {}) {
   fs.mkdirSync(carpeta, { recursive: true });
   const vistos = yaProcesados(carpeta);
   const resumen = [];
@@ -71,7 +74,11 @@ export function procesar(envios, carpeta, hoy) {
       fs.writeFileSync(tmp, JSON.stringify(alta, null, 2) + "\n");
       fs.renameSync(tmp, path.join(carpeta, `${alta.id}.json`));
       vistos.set(quien.envio, alta.id);
-      resumen.push({ id: alta.id, envio: quien.envio, plan: alta.plan, listo: alta.listo, faltan: alta.faltan.length });
+      const fila = { id: alta.id, envio: quien.envio, plan: alta.plan, listo: alta.listo, faltan: alta.faltan.length };
+      if (op.borradores) {
+        try { fila.borrador = prepararBorrador(alta, carpeta); } catch (err) { fila.borrador = { hecho: false, motivo: err.message }; }
+      }
+      resumen.push(fila);
     } catch (err) {
       resumen.errores.push({ indice, envio: quien.envio, motivo: err.message });
     }
@@ -81,17 +88,22 @@ export function procesar(envios, carpeta, hoy) {
 
 export function informe(r) {
   const l = [];
-  for (const x of r) l.push(`${x.listo ? "LISTO " : "FALTAN"} ${x.id} · ${x.plan}${x.faltan ? ` · ${x.faltan} datos por pedir` : ""}`);
+  for (const x of r) {
+    l.push(`${x.listo ? "LISTO " : "FALTAN"} ${x.id} · ${x.plan}${x.faltan ? ` · ${x.faltan} datos por pedir` : ""}`);
+    if (x.borrador) l.push(x.borrador.hecho ? `       web de prueba: ${x.borrador.dir}` : `       sin web de prueba: ${x.borrador.motivo}`);
+  }
   for (const x of r.repetidas) l.push(`YA ESTABA ${x.id} (${x.envio})`);
   for (const x of r.errores) l.push(`ERROR registro ${x.indice + 1}${x.envio ? ` (${x.envio})` : ""}: ${x.motivo}`);
   l.push(`${r.length} nuevas, ${r.repetidas.length} ya procesadas, ${r.errores.length} con error. Revisa y envía a mano: este programa no envía nada.`);
   return l.join("\n");
 }
 
-const USO = "Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA]\n     node scripts/alta/cli.mjs --netlify [CARPETA]  (con NETLIFY_AUTH_TOKEN y NETLIFY_SITE_ID)";
+const USO = "Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA] [--borradores]\n     node scripts/alta/cli.mjs --netlify [CARPETA] [--borradores]  (con NETLIFY_AUTH_TOKEN y NETLIFY_SITE_ID)";
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [entrada, salida] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const borradores = args.includes("--borradores");
+  const [entrada, salida] = args.filter((a) => a !== "--borradores");
   if (!entrada || entrada === "--help") { console.log(USO); process.exit(entrada ? 0 : 1); }
   const carpeta = salida || path.join(root, "interno", "altas");
   try {
@@ -103,7 +115,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     } else {
       envios = JSON.parse(fs.readFileSync(entrada, "utf8"));
     }
-    console.log(informe(procesar(Array.isArray(envios) ? envios : [envios], carpeta)));
+    console.log(informe(procesar(Array.isArray(envios) ? envios : [envios], carpeta, undefined, { borradores })));
   } catch (err) {
     console.error(`No se ha podido preparar el lote: ${err.message}`);
     process.exit(2);
