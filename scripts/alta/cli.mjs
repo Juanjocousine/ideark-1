@@ -1,4 +1,6 @@
 // Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA]
+//      node scripts/alta/cli.mjs --netlify [CARPETA]   (descarga los envíos de Netlify, solo lectura;
+//      necesita NETLIFY_AUTH_TOKEN y NETLIFY_SITE_ID en el entorno, ver netlify.mjs)
 // ENVIOS.json: exportación de envíos de Netlify (lista de objetos o de { data: {...} }) del formulario
 // «contacto-ideark» o del «chatbot»; se pueden mezclar.
 // Escribe en CARPETA (por defecto interno/altas/, fuera de git y de la web) un .txt con el presupuesto
@@ -8,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { prepararAlta } from "./presupuesto.mjs";
+import { descargarEnvios } from "./netlify.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -76,13 +79,33 @@ export function procesar(envios, carpeta, hoy) {
   return resumen;
 }
 
+export function informe(r) {
+  const l = [];
+  for (const x of r) l.push(`${x.listo ? "LISTO " : "FALTAN"} ${x.id} · ${x.plan}${x.faltan ? ` · ${x.faltan} datos por pedir` : ""}`);
+  for (const x of r.repetidas) l.push(`YA ESTABA ${x.id} (${x.envio})`);
+  for (const x of r.errores) l.push(`ERROR registro ${x.indice + 1}${x.envio ? ` (${x.envio})` : ""}: ${x.motivo}`);
+  l.push(`${r.length} nuevas, ${r.repetidas.length} ya procesadas, ${r.errores.length} con error. Revisa y envía a mano: este programa no envía nada.`);
+  return l.join("\n");
+}
+
+const USO = "Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA]\n     node scripts/alta/cli.mjs --netlify [CARPETA]  (con NETLIFY_AUTH_TOKEN y NETLIFY_SITE_ID)";
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [entrada, salida] = process.argv.slice(2);
-  if (!entrada || entrada === "--help") { console.log("Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA]"); process.exit(entrada ? 0 : 1); }
-  const envios = JSON.parse(fs.readFileSync(entrada, "utf8"));
-  const r = procesar(Array.isArray(envios) ? envios : [envios], salida || path.join(root, "interno", "altas"));
-  for (const x of r) console.log(`${x.listo ? "LISTO " : "FALTAN"} ${x.id} · ${x.plan}${x.faltan ? ` · ${x.faltan} datos por pedir` : ""}`);
-  for (const x of r.repetidas) console.log(`YA ESTABA ${x.id} (${x.envio})`);
-  for (const x of r.errores) console.log(`ERROR registro ${x.indice + 1}${x.envio ? ` (${x.envio})` : ""}: ${x.motivo}`);
-  console.log(`${r.length} nuevas, ${r.repetidas.length} ya procesadas, ${r.errores.length} con error. Revisa y envía a mano: este programa no envía nada.`);
+  if (!entrada || entrada === "--help") { console.log(USO); process.exit(entrada ? 0 : 1); }
+  const carpeta = salida || path.join(root, "interno", "altas");
+  try {
+    let envios;
+    if (entrada === "--netlify") {
+      envios = await descargarEnvios({ token: process.env.NETLIFY_AUTH_TOKEN, siteId: process.env.NETLIFY_SITE_ID });
+      for (const f of envios.formulariosSinEncontrar) console.log(`AVISO: el sitio no tiene el formulario «${f}»`);
+      console.log(`${envios.length} envíos descargados de Netlify.`);
+    } else {
+      envios = JSON.parse(fs.readFileSync(entrada, "utf8"));
+    }
+    console.log(informe(procesar(Array.isArray(envios) ? envios : [envios], carpeta)));
+  } catch (err) {
+    console.error(`No se ha podido preparar el lote: ${err.message}`);
+    process.exit(2);
+  }
 }
