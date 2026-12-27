@@ -95,6 +95,7 @@ export function informe(r) {
   for (const x of r.repetidas) l.push(`YA ESTABA ${x.id} (${x.envio})`);
   for (const x of r.errores) l.push(`ERROR registro ${x.indice + 1}${x.envio ? ` (${x.envio})` : ""}: ${x.motivo}`);
   l.push(`${r.length} nuevas, ${r.repetidas.length} ya procesadas, ${r.errores.length} con error. Revisa y envía a mano: este programa no envía nada.`);
+  if (r.length) l.push("Qué toca hoy con cada presupuesto (enviar, recordar, caducan): node scripts/alta/seguimiento.mjs");
   return l.join("\n");
 }
 
