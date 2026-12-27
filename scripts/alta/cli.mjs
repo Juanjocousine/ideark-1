@@ -1,4 +1,5 @@
 // Uso: node scripts/alta/cli.mjs ENVIOS.json [CARPETA] [--borradores]
+//      Altas aceptadas hacia Ideark Comercial (y de allí a Studio): node scripts/alta/comercial.mjs [CARPETA]
 //      --borradores: además, primera versión de la web de cada solicitud con web (CARPETA/<id>-web/,
 //      noindex, hecha con la fábrica); no se publica.
 //      node scripts/alta/cli.mjs --netlify [CARPETA]   (descarga los envíos de Netlify, solo lectura;

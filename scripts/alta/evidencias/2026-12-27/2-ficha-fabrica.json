@@ -1,0 +1,25 @@
+{
+  "id": "alta-bar-ficticio-la-marina-20261227",
+  "nombre": "Bar Ficticio La Marina",
+  "sector": "restaurante",
+  "plan": "IDEARK Business",
+  "demo": false,
+  "municipios": [
+    "Sagunto"
+  ],
+  "servicios": [],
+  "contacto": {
+    "telefono": "600000002",
+    "email": "bar@ejemplo.invalid",
+    "direccion": ""
+  },
+  "legal": {
+    "titular": "",
+    "nif": "",
+    "direccion": ""
+  },
+  "seo": {
+    "titulo": "Bar Ficticio La Marina · Restaurantes · Sagunto",
+    "descripcion": ""
+  }
+}
