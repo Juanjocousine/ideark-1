@@ -16,4 +16,14 @@
 ## Por qué la salida va a Comercial y no directamente a Studio
 Studio #2 (`52e15f0`) solo admite entregas `ideark.studio.project-handoff` 0.1.0 con `source: ideark-comercial` y el UUID del proyecto de Comercial. El camino documentado (docs/ECOSISTEMA.md de ideark-comercial) es Ideark.es → Comercial → Studio. Escribir aquí esa entrega sería hacerse pasar por Comercial, así que esto deja el alta lista para entrar en Comercial, y la entrega a Studio sale de Comercial (Comercial #1, de 04/05).
 
-Sin probar [?]: la importación en la pantalla real de Comercial (valida además que el municipio esté en `ideark.zonas`).
+## Prueba en la pantalla real de Comercial (27/12, 21:30)
+[C] `6-para-comercial.csv` cargado en «Importación y bloqueos» de ideark-comercial PR #1 (`9f9d1f8`), modo demo con datos ficticios (`vite --mode demo`, sin Supabase), Chromium a 390 px. Sin errores de JavaScript y sin peticiones fuera del equipo.
+
+| Captura | Resultado |
+|---|---|
+| `c1-vista-previa.jpg` | 1 fila válida, 0 con errores: Bar Ficticio La Marina, 600 00 00 02, Hostelería, Sagunto |
+| `c2-importado.jpg` | «Importados 1 de 1. 0 con errores» |
+| `c3-negocios.jpg` | El bar aparece en Negocios |
+| `c4-reimport-duplicado.jpg` | Al cargar el mismo CSV otra vez: «Ya existe en Ideark (mismo teléfono)», 0 válidas. No se duplica |
+
+Lo que **no** hace todavía: entra como negocio «Sin revisar», igual que un contacto en frío, y Comercial avisa de cotejarlo con la Lista Robinson antes de repartirlo. Un cliente que ya aceptó y pagó el anticipo no debería repartirse como prospecto. Falta convertirlo a oportunidad o cliente a mano (pantalla «Convertir» de Comercial) antes de enviar el proyecto a Studio. La validación del municipio contra `ideark.zonas` solo existe con la base real, así que no se ha probado aquí.
