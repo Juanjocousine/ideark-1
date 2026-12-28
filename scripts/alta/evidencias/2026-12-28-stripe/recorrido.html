@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stripe simulado · IDEARK Web</title><style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px;background:#f6f7f9;color:#14171f}
+h1{font-size:1.25rem;margin:0 0 4px}.sim{background:#fff3cd;border:1px solid #e0c060;border-radius:8px;padding:8px 10px;margin:10px 0;font-weight:600}
+.p{background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 2px #0001}
+.f{color:#667;font-size:.8rem}.q{font-weight:600}.r{display:inline-block;font-size:.75rem;background:#e8eefc;color:#1d3f9a;border-radius:99px;padding:1px 8px;margin-top:4px}
+.a{font-size:.85rem;color:#334;margin-top:3px}ul{padding-left:18px}</style></head><body>
+<h1>Cobro con tarjeta · alta + cuota</h1><div class="f">IDEARK Web · recorrido de prueba generado por scripts/alta/stripe-demo.mjs</div>
+<div class="sim">SIMULADO: clientes, importes de prueba y eventos inventados. Sin cuenta de Stripe, sin claves, sin cobros ni envíos.</div>
+<div class="p"><div class="f">12/01 · Taller Ficticio Uno</div><div class="q">Paga el anticipo con tarjeta (120,40 €)</div><span class="r">anticipo</span><div class="a">anticipo cobrado; empezar la web y pasarla a Comercial (comercial.mjs)</div></div>
+<div class="p"><div class="f">12/01 · Peluquería Ficticia Dos</div><div class="q">Paga el anticipo con tarjeta (120,40 €)</div><span class="r">anticipo</span><div class="a">anticipo cobrado; empezar la web y pasarla a Comercial (comercial.mjs)</div></div>
+<div class="p"><div class="f">12/01 · Clínica Ficticia Tres</div><div class="q">Paga el anticipo con tarjeta (301,90 €)</div><span class="r">anticipo</span><div class="a">anticipo cobrado; empezar la web y pasarla a Comercial (comercial.mjs)</div></div>
+<div class="p"><div class="f">12/01 · Ideark</div><div class="q">Paso a Comercial: 3 fichas en el CSV de siempre</div><span class="r">csv</span><div class="a">Clínica Ficticia Tres · Salud · Canet d'en Berenguer · Peluquería Ficticia Dos · Servicios · Puçol · Taller Ficticio Uno · Servicios · Sagunto</div></div>
+<div class="p"><div class="f">27/01 · Taller Ficticio Uno</div><div class="q">Paga el final (120,39 €) y la primera cuota (47,19 €)</div><span class="r">final_y_cuota</span><div class="a">pago final y primera cuota cobrados; ya se puede marcar publicado</div></div>
+<div class="p"><div class="f">27/01 · Peluquería Ficticia Dos</div><div class="q">Paga el final (120,39 €) y la primera cuota (47,19 €)</div><span class="r">final_y_cuota</span><div class="a">pago final y primera cuota cobrados; ya se puede marcar publicado</div></div>
+<div class="p"><div class="f">27/01 · Clínica Ficticia Tres</div><div class="q">Paga el final (301,89 €) y la primera cuota (83,49 €)</div><span class="r">final_y_cuota</span><div class="a">pago final y primera cuota cobrados; ya se puede marcar publicado</div></div>
+<div class="p"><div class="f">10/02 · Clínica Ficticia Tres</div><div class="q">Pide la baja (sin permanencia)</div><span class="r">baja_pedida</span><div class="a">baja recibida; la web sigue publicada hasta el 2027-02-27 y no se cobra más</div></div>
+<div class="p"><div class="f">27/02 · Taller Ficticio Uno</div><div class="q">Cuota de febrero cobrada</div><span class="r">cuota</span><div class="a">—</div></div>
+<div class="p"><div class="f">27/02 · Peluquería Ficticia Dos</div><div class="q">Falla la cuota de febrero</div><span class="r">impago</span><div class="a">falló el cobro de la cuota (47,19 €). Avisar por escrito y apuntarlo; el plazo de 15 días cuenta desde ese aviso</div></div>
+<div class="p"><div class="f">27/02 · Clínica Ficticia Tres</div><div class="q">Fin del periodo pagado</div><span class="r">cancelada</span><div class="a">suscripción cerrada; despublicar y dejar exportar contenidos hasta el 2027-03-29</div></div>
+<div class="p"><div class="f">28/02 · Ideark</div><div class="q">Avisa por escrito a Peluquería Ficticia Dos (se apunta, no se envía nada desde aquí)</div><span class="r">aviso</span><div class="a">avisado el 2027-02-28; plazo hasta el 2027-03-15</div></div>
+<div class="p"><div class="f">10/03 · Ideark</div><div class="q">¿Se puede suspender ya?</div><span class="r">no</span><div class="a">no se puede suspender hoy: hace falta aviso por escrito y 15 días</div></div>
+<div class="p"><div class="f">15/03 · Ideark</div><div class="q">Pasados 15 días desde el aviso: suspende</div><span class="r">suspendida</span><div class="a">despublicar hasta que pague</div></div>
+<div class="p"><div class="f">16/03 · Peluquería Ficticia Dos</div><div class="q">Paga la cuota pendiente</div><span class="r">cuota</span><div class="a">cuota pagada tras el impago; volver a publicar la web</div></div>
+<div class="p"><div class="f">— · Stripe</div><div class="q">Reenvía un evento ya recibido</div><span class="r">ya_procesado</span><div class="a">no se apunta dos veces</div></div>
+<div class="p"><div class="f">— · Alguien</div><div class="q">Manda un aviso con la firma mal</div><span class="r">firma no válida</span><div class="a">se rechaza antes de leerlo</div></div>
+<div class="p"><div class="q">Estado final</div><ul><li>Taller Ficticio Uno: activa, 2 cuota(s) cobradas</li><li>Peluquería Ficticia Dos: activa, 2 cuota(s) cobradas</li><li>Clínica Ficticia Tres: cancelada, 1 cuota(s) cobradas, exportar hasta 2027-03-29</li></ul>
+<div class="f">Importes con IVA del 21 %. Comisiones de Stripe, Stripe Tax y factura de cada cobro: PENDIENTE DE VERIFICAR.</div></div>
+</body></html>
