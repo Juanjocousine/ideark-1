@@ -1,0 +1,13 @@
+AGENDA 28/12/2026 · presupuestos de IDEARK Web
+
+ACEPTADOS ESTA SEMANA (1)
+- alta-bar-ficticio-la-marina-20261227 · IDEARK Business · alta 499 € + 69 €/mes sin IVA
+    siguiente: condiciones para firmar y pedir el anticipo (ver COBRAR) · web de prueba (cli.mjs --borradores)
+
+EMPEZAR O SEGUIR LA WEB (anticipo cobrado) (1)
+- alta-bar-ficticio-la-marina-20261227 · IDEARK Business · anticipo cobrado el 2026-12-28 · web de prueba: cli.mjs --borradores
+    cuando esté lista: marcar alta-bar-ficticio-la-marina-20261227 terminado (toca pedir el pago final)
+
+En juego: 0 solicitudes abiertas · 0 € (alta + 1 año de cuota, sin IVA, precios «desde»). Ganado: 1.327 €.
+Cobrado: 301,90 € · por cobrar de altas aceptadas: 301,89 € (IVA incluido).
+Este programa no envía nada: copia los textos, mándalos tú y apúntalo con «marcar».
