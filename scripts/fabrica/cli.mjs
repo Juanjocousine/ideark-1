@@ -229,6 +229,14 @@ export function ejecutar() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("Uso: node scripts/fabrica/cli.mjs");
+    console.log("Genera el catalogo de 15 sectores y 50 sitios ficticios.");
+    console.log("--help muestra esta ayuda y no escribe archivos.");
+    process.exit(0);
+  }
+
   const informe = ejecutar();
   const s = informe.simulacion;
   console.log(JSON.stringify({

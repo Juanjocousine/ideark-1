@@ -1,8 +1,22 @@
 {
   "dominio": "ideark.es",
-  "estado": "Publicación autorizada de feature/ideark-50-salida en ideark.es.",
-  "actualizado": "2026-12-17",
+  "estado": "Candidata: la ayuda de la fabrica ya no regenera las demos. Sin publicar.",
+  "actualizado": "2026-12-24",
   "historial": [
+    {
+      "fecha": "2026-12-24",
+      "hecho": [
+        "node scripts/publicar.mjs genera dist y deja las demos en noindex.",
+        "La fabrica local genera 15 catalogos y 50 sitios ficticios sin errores.",
+        "cli.mjs --help ya no reescribe demos ni el informe.",
+        "Las tarifas publicadas no se han tocado."
+      ],
+      "pendiente": [
+        "Publicar solo con autorizacion.",
+        "La tabla unica de oferta sigue en manos de 06."
+      ],
+      "nota": "Rama de trabajo. ideark.es sin cambios."
+    },
     {
       "fecha": "2026-12-17",
       "hecho": [
