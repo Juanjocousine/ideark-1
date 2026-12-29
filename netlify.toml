@@ -20,6 +20,12 @@
   [context.deploy-preview.headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
 
+# Tipografías propias (antes, Google Fonts). Cambian poco: 30 días de caché.
+[[headers]]
+  for = "/fuentes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 [[headers]]
   for = "/favicon.ico"
   [headers.values]
