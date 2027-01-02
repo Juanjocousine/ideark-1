@@ -43,6 +43,16 @@
         .footer-bottom a{color:var(--text2);text-decoration:none}
         .footer-bottom a:hover{color:var(--accent)}
         @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1 / -1}}
+        @media(max-width:600px){
+            .legal-body{padding:40px 20px 72px}
+            .legal-body h1{font-size:1.6rem;overflow-wrap:break-word}
+            table,tbody,tr,td{display:block;width:100%}
+            tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+            tr:not(:first-child){border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 16px;margin-bottom:14px}
+            td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:8px 0;overflow-wrap:anywhere}
+            td:last-child{border-bottom:0}
+            td::before{content:attr(data-label);content:attr(data-label) / "";color:white;font-weight:700}
+        }
     </style>
     <meta name="description" content="Política de cookies de Ideark: id_consent, _ga y _ga_*. La analítica solo se carga si aceptas.">
     <link rel="canonical" href="https://ideark.es/cookies">
@@ -62,11 +72,11 @@
     <p>Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web. Permiten recordar tus preferencias y mejorar tu experiencia de navegación.</p>
 
     <h2>Cookies que utilizamos</h2>
-    <table>
-        <tr><th>Cookie</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr>
-        <tr><td>id_consent</td><td>Técnica</td><td>Clave de localStorage del banner (consent.js). Guarda si aceptas o rechazas la medición.</td><td>Hasta que la borras en el navegador</td></tr>
-        <tr><td>_ga</td><td>Analítica</td><td>Google Analytics 4. Distingue visitas cuando aceptas las cookies.</td><td>2 años</td></tr>
-        <tr><td>_ga_*</td><td>Analítica</td><td>Google Analytics 4. El asterisco es el identificador de la propiedad. Conserva el estado de la sesión.</td><td>2 años</td></tr>
+    <table role="table">
+        <tr role="row"><th role="columnheader" scope="col">Cookie</th><th role="columnheader" scope="col">Tipo</th><th role="columnheader" scope="col">Finalidad</th><th role="columnheader" scope="col">Duración</th></tr>
+        <tr role="row"><td role="cell" data-label="Cookie">id_consent</td><td role="cell" data-label="Tipo">Técnica</td><td role="cell" data-label="Finalidad">Clave de localStorage del banner (consent.js). Guarda si aceptas o rechazas la medición.</td><td role="cell" data-label="Duración">Hasta que la borras en el navegador</td></tr>
+        <tr role="row"><td role="cell" data-label="Cookie">_ga</td><td role="cell" data-label="Tipo">Analítica</td><td role="cell" data-label="Finalidad">Google Analytics 4. Distingue visitas cuando aceptas las cookies.</td><td role="cell" data-label="Duración">2 años</td></tr>
+        <tr role="row"><td role="cell" data-label="Cookie">_ga_*</td><td role="cell" data-label="Tipo">Analítica</td><td role="cell" data-label="Finalidad">Google Analytics 4. El asterisco es el identificador de la propiedad. Conserva el estado de la sesión.</td><td role="cell" data-label="Duración">2 años</td></tr>
     </table>
 
     <h2>Cómo gestionar las cookies</h2>
