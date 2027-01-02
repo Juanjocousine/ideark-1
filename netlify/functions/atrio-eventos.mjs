@@ -14,6 +14,34 @@ export function evento(f) {
   return { id: 'id:' + f.id, negocio: NEGOCIO, tipo: cuota ? 'cuota.cobrada' : 'servicio.cobrado', fecha: new Date(f.status_transitions.paid_at * 1000).toISOString(), referencia: m.referencia,
     oficio: m.origen === 'web' ? 'Reserva desde la web' : 'Enlace de pago', lugar: '', entorno: f.livemode ? 'real' : 'prueba', importe: { clase: 'cobrado', netoCent: sinIva, totalCent: total } };
 }
+// Devolución: se busca a qué factura pertenece, para saber de qué servicio es. El importe va en positivo; Atrio lo resta
+export function eventoDevolucion(r, f) {
+  const c = evento(f), total = r.amount;
+  return { ...c, id: 'id:' + r.id, tipo: 'devolucion.hecha', fecha: new Date(r.created * 1000).toISOString(), importe: { clase: 'devuelto', netoCent: Math.round(total * c.importe.netoCent / c.importe.totalCent), totalCent: total } };
+}
+// Lee todas las páginas de una lista de Stripe
+async function lista(ruta) {
+  const filas = [];
+  for (let tras = ''; ;) {
+    const r = await stripe(ruta + (tras ? '&starting_after=' + tras : ''));
+    filas.push(...r.data);
+    if (!r.has_more) return filas;
+    if (filas.length >= 3000) throw new Error('Demasiados datos en Stripe');
+    tras = r.data[r.data.length - 1].id;
+  }
+}
+const deIdeark = (f) => datosDe(f).negocio === NEGOCIO && datosDe(f).referencia && f.amount_paid > 0 && f.status_transitions?.paid_at;
+async function devoluciones(seg) {
+  const hechas = (await lista('refunds?limit=100&created[gte]=' + seg)).filter((r) => r.status === 'succeeded' && r.payment_intent && r.amount > 0), eventos = [];
+  for (const r of hechas) {
+    const p = await stripe('invoice_payments?limit=1&payment[type]=payment_intent&payment[payment_intent]=' + encodeURIComponent(r.payment_intent) + '&expand[]=data.invoice');
+    const f = p.data[0]?.invoice;
+    if (f && typeof f === 'object' && deIdeark(f)) eventos.push(eventoDevolucion(r, f));
+    else console.log('Devolución que no es de un cobro de la web de Ideark:', r.id);
+  }
+  return eventos;
+}
+
 export const handler = async (event) => {
   const clave = String(process.env.ATRIO_EVENTOS_CLAVE || '').trim();
   if (clave.length < 32 || !process.env.STRIPE_SECRET_KEY) return json(404, { error: 'No encontrado' });
@@ -22,16 +50,9 @@ export const handler = async (event) => {
   if (!/^\d{13}$/.test(fecha) || Math.abs(Date.now() - Number(fecha)) > 300000 || !igual(firmar(clave, desde, fecha), h['x-atrio-firma'] || '')) return json(401, { error: 'Firma no válida' });
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(desde) || isNaN(Date.parse(desde))) return json(400, { error: 'Fecha no válida' });
   try {
-    const creadas = Math.floor(Date.parse(desde) / 1000) - MARGEN, facturas = [];
-    for (let vuelta = 0, tras = ''; ; vuelta++) {
-      if (vuelta >= 30) throw new Error('Demasiadas facturas');
-      const r = await stripe('invoices?status=paid&limit=100&created[gte]=' + creadas + (tras ? '&starting_after=' + tras : ''));
-      facturas.push(...r.data);
-      if (!r.has_more) break;
-      tras = r.data[r.data.length - 1].id;
-    }
-    const eventos = facturas.filter((f) => datosDe(f).negocio === NEGOCIO && datosDe(f).referencia && f.amount_paid > 0 && f.status_transitions?.paid_at).map(evento)
-      .filter((e) => e.fecha >= desde).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+    const seg = Math.floor(Date.parse(desde) / 1000);
+    const [facturas, devueltas] = await Promise.all([lista('invoices?status=paid&limit=100&created[gte]=' + (seg - MARGEN)), devoluciones(seg)]);
+    const eventos = [...facturas.filter(deIdeark).map(evento), ...devueltas].filter((e) => e.fecha >= desde).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
     return json(200, { ok: true, contrato: 'ideark.actividad.v1', eventos, mas: false, siguiente: eventos.length ? eventos[eventos.length - 1].fecha : desde });
   } catch (e) { console.log('Error atrio-eventos:', e.message); return json(500, { error: 'Error interno' }); }
 };
