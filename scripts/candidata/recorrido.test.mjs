@@ -245,3 +245,30 @@ test('un corte de red o demasiados errores guardados no abren sesiones de más',
   for (let i = 0; i < 13; i++) assert.equal((await post(d)).s, 503);
   assert.equal(new Set(st.claves).size, 11); assert.equal(st.sesiones.length, 0);
 });
+
+test('modo solo enlaces: cobra enlaces y rechaza la reserva directa', async () => {
+  process.env.IDEARK_PAGOS = 'enlaces';
+  assert.equal(JSON.parse((await pagar({ httpMethod: 'GET' })).body).activo, false);
+  assert.equal((await post({ accion: 'ver', plan: 'start' })).s, 400);
+  assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 400);
+  assert.equal(st.sesiones.length, 0);
+  const l = await enlace();
+  assert.equal((await post({ ...SI, e: l.e })).s, 200);
+  st.completar(st.sesiones[0].id);
+  assert.equal((await ver(l.referencia)).estado, 'pagado');
+});
+
+test('no se cobra si Stripe no habilita la cuenta real o el tipo de IVA no es el 21 %', async () => {
+  process.env.STRIPE_SECRET_KEY = 'sk_live_ficticia'; st.habilitada = false;
+  assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 503);
+  process.env.STRIPE_SECRET_KEY = ENTORNO.STRIPE_SECRET_KEY;
+  try {
+    for (const [i, iva] of [{ percentage: 10 }, { inclusive: true }, { active: false }].entries()) {
+      process.env.STRIPE_IVA_ID = 'txr_mal' + i; st.iva = { active: true, inclusive: false, percentage: 21, ...iva };
+      assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 503);
+    }
+    assert.equal(st.sesiones.length, 0);
+    process.env.STRIPE_IVA_ID = 'txr_bien'; st.iva = null;
+    assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 200);
+  } finally { delete process.env.STRIPE_IVA_ID; }
+});

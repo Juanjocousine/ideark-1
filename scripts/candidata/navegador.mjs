@@ -96,6 +96,15 @@ for (const [nombre, width, height] of [['escritorio', 1440, 900], ['movil', 390,
   await p.goto(B + '/pagar?plan=premium'); await titulo('No se puede pagar'); assert.match(await p.getAttribute('#alternativa', 'href'), /Premium/);
   ok('cuota: enlace, cancelación, activación y bloqueo del segundo pago');
 
+  // Solo enlaces
+  await ctl('pagos=enlaces');
+  await p.goto(B + '/cobros'); await p.selectOption('#rapido', { index: 1 }); await p.click('#crear'); await p.locator('#hecho').waitFor();
+  const solo = await p.inputValue('#enlace');
+  await p.goto(solo); await aceptar(); await p.click('button[value=pagar]'); await titulo('Pago confirmado');
+  await p.goto(B + '/plan-web'); await p.waitForLoadState('networkidle'); assert.ok(await p.locator('#reservar').isHidden());
+  await p.goto(B + '/pagar?plan=start'); await titulo('No se puede pagar');
+  ok('solo enlaces: se cobra por enlace y no hay reserva directa');
+
   // Pagos apagados, como en producción
   await ctl('pagos=0');
   await p.goto(B + '/pago-recibido?ref=' + ref); await titulo('No podemos comprobar');

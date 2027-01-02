@@ -5,7 +5,7 @@ Todo ocurre en local, con las funciones reales de pago y un Stripe simulado. No 
 ```
 node --test scripts/candidata/*.test.mjs
 node scripts/publicar.mjs
-node scripts/candidata/servidor.mjs 5196        # --apagado para ver la web como en producción
+node scripts/candidata/servidor.mjs 5196        # --apagado como en producción, --enlaces solo con enlaces
 ```
 
 Abre http://127.0.0.1:5196/. En `/__sim` se ven los envíos y se pueden apagar los pagos o provocar fallos.

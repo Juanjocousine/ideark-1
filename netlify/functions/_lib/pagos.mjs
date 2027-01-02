@@ -15,7 +15,9 @@ export const PLANES = {
 const DIAS_ENLACE = 30, API = 'https://api.stripe.com/v1/', VERSION = '2026-05-27.dahlia';
 const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // el mismo que scripts/alta/cobros.mjs: sin letras que se confundan
 
-export const activo = (env = process.env) => env.IDEARK_PAGOS === '1' && /^[sr]k_(test|live)_/.test(env.STRIPE_SECRET_KEY || '') && /^acct_[A-Za-z0-9]+$/.test(env.IDEARK_STRIPE_CUENTA || '') && String(env.IDEARK_PAGOS_SECRETO || '').length >= 32;
+// IDEARK_PAGOS=1 abre reservas y enlaces; IDEARK_PAGOS=enlaces, solo los enlaces creados en /cobros.
+export const reservas = (env = process.env) => env.IDEARK_PAGOS === '1';
+export const activo = (env = process.env) => (reservas(env) || env.IDEARK_PAGOS === 'enlaces') && /^[sr]k_(test|live)_/.test(env.STRIPE_SECRET_KEY || '') && /^acct_[A-Za-z0-9]+$/.test(env.IDEARK_STRIPE_CUENTA || '') && String(env.IDEARK_PAGOS_SECRETO || '').length >= 32;
 export const enPrueba = (env = process.env) => /^[sr]k_test_/.test(env.STRIPE_SECRET_KEY || '');
 export const conIva = (c) => c + Math.round(c * IVA);
 export const referencia = () => 'IDK-' + Array.from(crypto.randomBytes(8), (b) => ALFABETO[b % ALFABETO.length]).join('');

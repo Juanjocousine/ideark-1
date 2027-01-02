@@ -18,7 +18,8 @@ export function crearStripe() {
     st.llamadas++;
     if (st.caido) return Response.json({ error: { message: 'caído' } }, { status: 500 });
     const ruta = u.pathname.replace('/v1/', '');
-    if (ruta === 'account') return Response.json({ id: st.cuenta });
+    if (ruta === 'account') return Response.json({ id: st.cuenta, charges_enabled: st.habilitada ?? true });
+    if (ruta.startsWith('tax_rates/')) return Response.json(st.iva || { active: true, inclusive: false, percentage: 21 });
     const exp = ruta.match(/^checkout\/sessions\/(.+)\/expire$/);
     if (exp) return Response.json(st.caducar(exp[1]));
     const baja = ruta.match(/^(subscriptions|customers)\/(.+)$/);

@@ -10,7 +10,8 @@ export function preparar() {
   const base = globalThis.fetch;
   globalThis.fetch = async (url, o = {}) => {
     const ruta = new URL(url).pathname;
-    if (ruta === '/v1/account') return Response.json({ id: 'acct_prueba' });
+    if (ruta === '/v1/account') return Response.json({ id: 'acct_prueba', charges_enabled: true });
+    if (ruta.startsWith('/v1/tax_rates/')) return Response.json({ active: true, inclusive: false, percentage: 21 });
     if (ruta === '/v1/checkout/sessions' && o.method !== 'POST') return Response.json({ data: [], has_more: false });
     return base(url, o);
   };

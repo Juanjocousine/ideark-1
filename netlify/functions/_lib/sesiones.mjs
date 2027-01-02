@@ -1,6 +1,6 @@
 // Protecciones del cobro: cuenta de Stripe esperada y una sola sesión de pago viva por referencia.
 import crypto from 'node:crypto';
-import { NEGOCIO, stripe, crearSesion, yaPagado } from './pagos.mjs';
+import { NEGOCIO, enPrueba, stripe, crearSesion, yaPagado } from './pagos.mjs';
 
 export const SESION = /^cs_(test|live)_[A-Za-z0-9]{1,200}$/;
 export const INTENTO = /^[a-f0-9]{32}$/;
@@ -16,7 +16,20 @@ export async function exigirCuenta() {
   if (!esperada) throw new Error('Falta IDEARK_STRIPE_CUENTA');
   const c = await stripe('account');
   if (c.id !== esperada) throw new Error('La clave de Stripe no es de la cuenta de Ideark');
+  if (!enPrueba() && c.charges_enabled !== true) throw new Error('Stripe no tiene habilitados los cobros en esta cuenta');
   comprobada = { huella, t: Date.now() };
+}
+
+// El importe mostrado suma un 21 %. Si el tipo configurado en Stripe es otro, se cobraría algo distinto.
+let ivaOk = null;
+export async function exigirIva() {
+  const id = process.env.STRIPE_IVA_ID;
+  if (!id) return;
+  const huella = id + '|' + comprobada?.huella;
+  if (ivaOk?.huella === huella && Date.now() - ivaOk.t < 600000) return;
+  const t = await stripe('tax_rates/' + encodeURIComponent(id));
+  if (t.active !== true || t.inclusive !== false || t.percentage !== 21) throw new Error('STRIPE_IVA_ID debe ser un tipo activo del 21 % no incluido');
+  ivaOk = { huella, t: Date.now() };
 }
 
 // El mismo intento del navegador da siempre la misma referencia.
