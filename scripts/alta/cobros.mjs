@@ -54,7 +54,7 @@ export function leerEuros(t) {
 }
 
 /**
- * Prepara el cobro al aceptar. Precio cerrado (Start): el del presupuesto. Precio «desde» o bajo
+ * Prepara el cobro al aceptar. Precio cerrado (Start y Business): el del presupuesto. Precio «desde» o bajo
  * presupuesto: hace falta el importe acordado por escrito; sin él, el cobro queda a la espera.
  */
 export function nuevoCobro(alta, importe, usadas) {

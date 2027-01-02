@@ -5,7 +5,7 @@ Precios sin IVA, los ya aprobados. No se contacta a nadie con este texto hasta q
 ## Qué se vende
 
 - Start, 199 € y 39 €/mes o 390 € al año. Cuatro páginas.
-- Business, 499 € y 69 €/mes o 690 € al año. Siete páginas.
+- Business, 499 € fijos de alta y 69 €/mes o 690 € al año. Siete páginas. Lo que exceda se presupuesta aparte. Precio fijo confirmado por Juanjo el 02/01/2027.
 - Premium, desde 899 € y 99 €/mes o 990 € al año. Diez páginas.
 - Tienda desde 1.490 €. CRM desde 1.990 €. Automatización desde 299 € o 990 €. SEO mensual desde 149 €/mes. Hora suelta 60 €.
 - Software, apps e inteligencia artificial: presupuesto.

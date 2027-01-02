@@ -35,15 +35,38 @@ test("los importes salen de la misma tabla que la fábrica", () => {
   }
 });
 
-test("Web a medida: «desde», pago 50/50 y pide zonas y oficios", () => {
+test("Business: precio cerrado de 499 €, pago 50/50 y pide zonas y oficios", () => {
   const a = prepararAlta({ ...base, plan: "Web a medida" }, { hoy: "2027-01-10" });
   assert.equal(a.plan, "IDEARK Business");
-  assert.equal(a.importes.cerrado, false);
+  assert.equal(a.importes.cerrado, true);
   assert.equal(a.listo, false);
   assert.ok(a.faltan.includes("municipios y oficios que quiere posicionar"));
-  assert.match(a.presupuesto.texto, /desde 499 € de alta/);
+  assert.match(a.presupuesto.texto, /IDEARK Business: 499 € de alta/);
   assert.match(a.presupuesto.texto, /50 % al contratar y 50 % antes de publicar/);
-  assert.match(a.presupuesto.texto, /presupuesto orientativo/);
+  assert.doesNotMatch(a.presupuesto.texto, /orientativo|desde 499/);
+  assert.equal(prepararAlta({ ...base, plan: "IDEARK Premium" }).importes.cerrado, false);
+});
+
+test("Business: ningún texto público ni dato estructurado lo presenta como «desde»", () => {
+  const raizWeb = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+  const paginas = [...fs.readdirSync(raizWeb), ...fs.readdirSync(path.join(raizWeb, "blog")).map((f) => "blog/" + f)].filter((f) => f.endsWith(".html"));
+  let ofertas = 0;
+  const mirar = (o, f) => {
+    if (!o || typeof o !== "object") return;
+    if (o["@type"] === "Offer" && o.name === "IDEARK Business") {
+      ofertas++;
+      assert.equal(o.price, "499", f);
+      assert.equal(o.priceSpecification[0].price, "499", f);
+      assert.ok(!JSON.stringify(o).includes("minPrice"), f);
+    }
+    Object.values(o).forEach((v) => mirar(v, f));
+  };
+  for (const f of [...paginas, "llms.txt", "js/chatbot-config-ideark.js"]) {
+    const h = fs.readFileSync(path.join(raizWeb, f), "utf8");
+    assert.equal(h.match(/(?:desde|a partir de)(?:\s|<[^>]+>)*499/i)?.[0], undefined, f);
+    for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) mirar(JSON.parse(m[1]), f);
+  }
+  assert.ok(ofertas >= 2);
 });
 
 test("automatización: orientativo desde 299 € y sin ficha de web", () => {

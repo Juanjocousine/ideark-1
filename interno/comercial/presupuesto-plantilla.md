@@ -3,7 +3,7 @@
 Para: [nombre ficticio o el del cliente cuando exista]
 Oficio y pueblo:
 Plan: Start / Business / Premium
-Alta sin IVA:
+Alta sin IVA (Start 199 € y Business 499 €, fijos; Premium desde 899 €):
 Mantenimiento sin IVA, mes o año:
 Páginas incluidas:
 Rondas:

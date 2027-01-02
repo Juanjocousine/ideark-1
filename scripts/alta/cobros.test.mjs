@@ -81,17 +81,22 @@ test("Start aceptado (precio cerrado): el anticipo sale en la agenda y el texto 
   assert.match(informeAgenda(ver(dir, "2027-01-15"), "2027-01-15"), /pedido hace 3 días o más/);
 });
 
-test("precio «desde» (Business): sin importe acordado no se pide nada; con --importe sí", () => {
+test("Business aceptado (precio cerrado de 499 €): el anticipo sale sin --importe", () => {
   const { dir, id } = aceptado({ ...base, nombre: "Clínica Inventada", plan: "IDEARK Business", mensaje: "clínica dental" });
+  assert.deepEqual(ver(dir, "2027-01-12").cobrar.map((x) => [x.id, x.tramo, x.importe]), [[id, "anticipo", 30190]]);
+});
+
+test("precio «desde» (Premium): sin importe acordado no se pide nada; con --importe sí", () => {
+  const { dir, id } = aceptado({ ...base, nombre: "Clínica Inventada", plan: "IDEARK Premium", mensaje: "clínica dental" });
   let a = ver(dir, "2027-01-12");
   assert.equal(a.cobrar[0].sinImporte, true);
   assert.match(informeAgenda(a, "2027-01-12"), /falta el importe acordado: marcar .* importe --importe N/);
   assert.throws(() => pedirCobro(dir, id, PAGO), /falta el importe acordado/);
   assert.throws(() => marcar(dir, id, "importe", "2027-01-12"), /falta --importe/);
   assert.throws(() => marcar(dir, id, "importe", "2027-01-12", { importe: "-5" }), /importe no válido/);
-  marcar(dir, id, "importe", "2027-01-12", { importe: "649" });
+  marcar(dir, id, "importe", "2027-01-12", { importe: "949" });
   a = ver(dir, "2027-01-12");
-  assert.equal(a.cobrar[0].importe, reparto(649).anticipo);
+  assert.equal(a.cobrar[0].importe, reparto(949).anticipo);
   // Aceptar con --importe directamente también vale
   const otro = aceptado({ ...base, nombre: "Tienda Inventada", plan: "Tienda online" }, "1.490");
   assert.equal(leerEstado(otro.dir)[otro.id].cobro.total, reparto(1490).total);

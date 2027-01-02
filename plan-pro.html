@@ -10,178 +10,172 @@
     <link rel="icon" href="/favicon.ico?v=20260919" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260919">
     <meta name="theme-color" content="#080c14">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        :root{--bg:#080c14;--bg2:#0d1422;--bg3:#111927;--accent:#00e5ff;--text:#e8edf5;--text2:#8a96a8;--border:rgba(255,255,255,.07)}
-        *{box-sizing:border-box;margin:0;padding:0}
-        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-        nav{padding:18px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
-        .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
-        .logo img{width:40px;height:40px;border-radius:50%;margin-right:10px}
-        .logo .logo-word{color:#fff}.logo .logo-word span{color:var(--accent)}
-        .nav-wa{background:#25d366;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:.88rem}
-        .wrap{max-width:800px;margin:0 auto;padding:48px 24px 100px}
-        .tag{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-        h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin:12px 0 10px;letter-spacing:-.5px}
-        .price{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;color:var(--accent);margin:8px 0 20px}
-        .lead{color:var(--text2);font-size:1.05rem;margin-bottom:28px}
-        h2{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin:36px 0 12px}
-        ul{margin:0 0 8px 22px} li{color:var(--text2);margin-bottom:8px}
-        .box{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin:24px 0;color:var(--text2)}
-        .box strong{color:#fff}
-        .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-        .btn-p{background:var(--accent);color:#080c14;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none}
-        .btn-s{border:1px solid var(--border);color:var(--text);padding:14px 22px;border-radius:10px;font-weight:600;text-decoration:none}
-        .others{display:grid;gap:10px;margin-top:12px}
-        .others a{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:var(--text);text-decoration:none}
-        .others a span{color:var(--accent);font-weight:700}
-        form{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:28px;margin-top:36px}
-        label{display:block;font-size:.78rem;font-weight:600;color:var(--text2);margin:0 0 8px;text-transform:uppercase}
-        input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text);font:inherit;margin-bottom:16px}
-        input[type=checkbox]{width:auto}
-        .form-legal{font-size:.78rem;color:var(--text2);margin:0 0 16px}
-        .form-legal label{display:flex;gap:8px;text-transform:none;font-weight:400}
-        .form-legal a{color:var(--accent)}
-        button{width:100%;background:var(--accent);color:#080c14;border:none;padding:15px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
-    
-        nav#navbar{position:sticky;top:0;z-index:100;display:block;background:rgba(8,12,20,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0}
-        .nav-inner{max-width:1200px;margin:0 auto;padding:14px 30px;display:flex;align-items:center;justify-content:space-between}
-        .nav-links{display:flex;gap:22px;list-style:none}
-        .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;font-weight:500}
-        .nav-links a:hover{color:#fff}
-        .nav-cta{background:var(--accent);color:#080c14 !important;padding:10px 16px;border-radius:8px;font-weight:700 !important}
-        .hamburger{display:none;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
-        .container{max-width:1200px;margin:0 auto;padding:0 30px}
-        footer{background:#0d1422;border-top:1px solid var(--border);padding:48px 0 24px;margin-top:40px}
-        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
-        .footer-brand p,.footer-col a,.footer-bottom p,.footer-bottom a{color:var(--text2);text-decoration:none;font-size:.85rem}
-        .footer-col h4{font-family:Syne,sans-serif;font-size:.9rem;margin-bottom:10px}
-        .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-        .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:16px}
-        @media(max-width:768px){
-            .hamburger{display:block}
-            .nav-links{display:none}
-            .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;background:#080c14;align-items:center;justify-content:center;gap:22px;z-index:99}
-            .footer-grid{grid-template-columns:1fr 1fr}
-        }
-
-            [hidden]{display:none!important}
-    </style>
-    <meta property="og:title" content="Web a medida y SEO local | Ideark">
-    <meta property="og:description" content="Diseño propio, páginas de oficio y pueblo, y SEO local. Presupuesto por escrito en 24 h.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Ideark">
+    <meta property="og:url" content="https://ideark.es/plan-pro">
+    <meta property="og:title" content="IDEARK Business: 499 € + 69 €/mes | Hasta 7 páginas | Ideark">
+    <meta property="og:description" content="IDEARK Business: 499 € de alta y 69 €/mes, o 690 € al año. Hasta 7 páginas, dos cambios menores y SEO inicial avanzado. Precios sin IVA. Sin puesto garantizado.">
     <meta property="og:image" content="https://ideark.es/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IDEARK Business: 499 € + 69 €/mes | Hasta 7 páginas | Ideark">
+    <meta name="twitter:description" content="IDEARK Business: 499 € de alta y 69 €/mes, o 690 € al año. Hasta 7 páginas, dos cambios menores y SEO inicial avanzado. Precios sin IVA. Sin puesto garantizado.">
+    <meta name="twitter:image" content="https://ideark.es/og-image.png">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Service", "name": "Web a medida y SEO local", "serviceType": "Diseño web y SEO local", "provider": {"@id": "https://ideark.es/#negocio"}, "areaServed": "Comunitat Valenciana", "url": "https://ideark.es/plan-pro"}
+{"@context": "https://schema.org", "@type": "Service", "name": "IDEARK Business: diseño web", "serviceType": "Diseño web y SEO local", "description": "IDEARK Business: 499 € de alta, precio cerrado, y 69 €/mes, o 690 € al año. Hasta 7 páginas, dos cambios menores y SEO inicial avanzado. Precios sin IVA. Sin puesto garantizado.", "provider": {"@id": "https://ideark.es/#negocio"}, "areaServed": "Comunitat Valenciana", "url": "https://ideark.es/plan-pro", "offers": {"@type": "Offer", "name": "IDEARK Business", "description": "Alta de 499 €, precio cerrado, hasta 7 páginas. Precios sin IVA.", "priceCurrency": "EUR", "url": "https://ideark.es/plan-pro", "priceSpecification": [{"@type": "UnitPriceSpecification", "price": "499", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "name": "Alta"}, {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "name": "Mantenimiento mensual", "unitCode": "MON"}], "price": "499"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta una web a medida?", "acceptedAnswer": {"@type": "Answer", "text": "Desde 499 € de alta y 69 €/mes de mantenimiento, + IVA. Hasta 7 páginas; cada página de más se cobra aparte. El precio final depende de las zonas, y te lo pasamos por escrito en 24 horas, cerrado."}}, {"@type": "Question", "name": "¿Qué incluye?", "acceptedAnswer": {"@type": "Answer", "text": "Diseño propio, hasta 7 páginas (oficios, pueblos, catálogo o reservas). Cada página de más se cobra aparte. Ficha de Google y SEO local hecho desde el primer día. El mantenimiento de la web a medida es 69 €/mes, con alojamiento y dos cambios menores al mes. Hay dos rondas de revisión antes de publicar. El dominio se factura aparte. Un cambio menor es un texto, una foto, un horario o un precio ya publicados."}}, {"@type": "Question", "name": "¿Hay permanencia en el mensual?", "acceptedAnswer": {"@type": "Answer", "text": "No. La baja es un mensaje. La marca, los textos y las fotos son del cliente. La plantilla y el código son de Ideark mientras el mantenimiento está pagado. Esto no sustituye el contrato escrito."}}, {"@type": "Question", "name": "¿Garantizáis el número uno en Google?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nadie puede. Trabajamos las búsquedas de tu oficio en tus pueblos y te enseñamos qué se publica y cómo evolucionan."}}, {"@type": "Question", "name": "¿Puedo empezar con la Web básica?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pasas a medida cuando quieras y solo se presupuesta la diferencia."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta IDEARK Business?", "acceptedAnswer": {"@type": "Answer", "text": "499 € de alta y 69 €/mes de mantenimiento, o 690 € al año. Precios sin IVA. Incluye hasta 7 páginas; cada página de más se presupuesta antes de contratar."}}, {"@type": "Question", "name": "¿Qué incluyen los 69 € al mes?", "acceptedAnswer": {"@type": "Answer", "text": "Alojamiento, certificado SSL, copia semanal y dos cambios menores al mes. Un cambio menor es un texto, una foto, un horario o un precio ya publicados, de hasta 15 minutos."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "El 50 % del alta al contratar y el otro 50 % antes de publicar. El mantenimiento empieza cuando la web se activa, al mes o al año."}}, {"@type": "Question", "name": "¿El dominio está incluido?", "acceptedAnswer": {"@type": "Answer", "text": "No. El dominio se registra a tu nombre y su coste va aparte."}}, {"@type": "Question", "name": "¿Hay permanencia?", "acceptedAnswer": {"@type": "Answer", "text": "No. La baja es un mensaje. La marca, los textos y las fotos son del cliente y se pueden exportar durante los 30 días siguientes a la baja. La plantilla y el código son de Ideark mientras el mantenimiento está pagado. Esto no sustituye el contrato escrito."}}, {"@type": "Question", "name": "¿Garantizáis el número uno en Google?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nadie puede garantizarlo. Preparamos las páginas de tu oficio y tus pueblos y la ficha de Google."}}, {"@type": "Question", "name": "¿Puedo empezar con IDEARK Start?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pasas a Business cuando quieras y solo se presupuesta la diferencia."}}]}
 </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/ideark2.css">
     <link rel="stylesheet" href="/css/chatbot-oficio.css">
     <link rel="stylesheet" href="/css/movil.css">
+    <link rel="stylesheet" href="/css/planes.css">
 </head>
-<body style="--cbo-color:#7c3aed">
-<nav id="navbar">
-    <div class="nav-inner">
-        <a href="/" class="logo" aria-label="Ideark"><img src="/logo.png" alt="Ideark" width="40" height="40"><span class="logo-word">ide<span>ark</span></span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="/#servicios">Servicios</a></li>
-            <li><a href="/#proceso">Cómo trabajamos</a></li>
-            <li><a href="/#proyectos">Proyectos</a></li>
-            <li><a href="/sobre-mi">Sobre mí</a></li>
-            <li><a href="/#ciudades">Ciudades</a></li>
-            <li><a href="/#precios">Precios</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/contacto" class="nav-cta">Pedir presupuesto</a></li>
+<body class="i2-shell" style="--cbo-color:#7c3aed">
+  <a class="i2-skip" href="#contenido">Saltar al contenido</a>
+  <header class="i2-nav">
+    <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
+    <button class="i2-burger" id="i2-burger" type="button" aria-expanded="false" aria-controls="i2-menu" aria-label="Abrir menú">☰</button>
+    <nav aria-label="Secciones">
+    <ul class="i2-menu" id="i2-menu">
+      <li class="i2-drop">
+        <button type="button" class="i2-drop-btn" aria-expanded="false" aria-controls="i2-soluciones">Soluciones</button>
+        <ul class="i2-sub" id="i2-soluciones">
+          <li><a href="/soluciones">Todas las divisiones</a></li>
+          <li><a href="/web-y-ecommerce">Web y ecommerce</a></li>
+          <li><a href="/automatizacion">Automatización</a></li>
+          <li><a href="/inteligencia-artificial">Inteligencia artificial</a></li>
+          <li><a href="/apps-y-software">Apps y software</a></li>
+          <li><a href="/crecimiento">Crecimiento</a></li>
+          <li><a href="/cloud-y-saas">Cloud y SaaS</a></li>
         </ul>
-        <button class="hamburger" id="hamburger" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
-    </div>
-</nav>
-<main>
-<div class="wrap">
-    <p class="tag">Para que te encuentren</p>
-    <h1>IDEARK Business: 499 € y 69 € al mes</h1>
-    <p class="price">499 € + 69 €/mes o 690 € al año, sin IVA</p>
-    <p class="lead">Cuando no basta con estar online. Diseño propio, hasta 7 páginas y trabajo de SEO local para que te encuentren cuando buscan tu oficio en tu zona. Cada página de más se cobra aparte.</p>
-
-    <h2>Para quién es</h2>
-    <ul>
-        <li>Tu cliente te busca en Google: fontanero, electricista, reformas, clínica, taller, peluquería.</li>
-        <li>Trabajas en varios pueblos o tienes varias especialidades.</li>
-        <li>Necesitas catálogo, carta, fichas de inmuebles o reservas.</li>
+      </li>
+      <li><a href="/sobre-mi">Sobre mí</a></li>
+      <li><a href="/#precios">Precios</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+      <li><a class="i2-cta" href="#formulario">Pedir presupuesto</a></li>
     </ul>
-
-    <h2>Qué puede incluir</h2>
-    <ul>
-        <li>Diseño propio con tu marca, fotos y tono.</li>
-        <li>Hasta 7 páginas. Cada página de más se cobra aparte.</li>
-        <li>Páginas de oficio y de pueblo donde trabajas de verdad.</li>
-        <li>Ficha de Google Business trabajada y coherente con la web.</li>
-        <li>SEO local desde el primer día: páginas de oficio y pueblo optimizadas antes de publicar.</li>
-        <li>Mantenimiento de 69 €/mes o 690 € al año: hosting estándar, SSL, copia semanal y dos cambios menores de 15 minutos, no acumulables. No prometemos un puesto.</li>
-        <li>Blog, catálogo, carta o reservas sencillas.</li>
-        <li>Informe claro de lo publicado y de las búsquedas trabajadas.</li>
-    </ul>
-
-    <h2 class="no">Qué no incluye</h2>
-    <ul>
-        <li>Anuncios de Google o redes: se presupuestan aparte.</li>
-        <li>Páginas de pueblos donde no trabajas. No hacemos granjas de páginas.</li>
-        <li>Promesas de número uno.</li>
-    </ul>
-
-    <div class="box">¿Quieres además que la web <strong>responda sola y dé citas</strong>? Añade <a href="/plan-premium" style="color:var(--accent)">chatbot y automatización</a> a cualquier web.</div>
-
-    <h2>Cómo se presupuesta</h2>
-    <p class="lead" style="margin-bottom:0">Charla de 20 minutos por WhatsApp o videollamada. Son <strong>499 € de alta y 69 €/mes</strong>, o 690 € el año de mantenimiento. Precios sin IVA. Se paga el 50 % al contratar y el 50 % antes de publicar. El precio cerrado te lo pasamos <strong>por escrito en 24 h</strong>. Sin permanencia. Sin compromiso hasta que confirmes.</p>
-
-    <div class="btns">
-        <a class="btn-p" href="#formulario">Pedir presupuesto</a>
-        <a class="btn-p" id="reservar" href="/pagar?plan=business" hidden>Reservar ahora · 249,50 € + IVA</a>
-        <a class="btn-s" href="/plan-web">Ver Web básica (199 €)</a>
+    </nav>
+  </header>
+<main id="contenido">
+  <section class="pl-hero">
+    <div class="pl-wrap">
+      <nav class="pl-tabs" aria-label="Planes"><a href="/plan-web">Start</a><a href="/plan-pro" aria-current="page">Business</a><a href="/plan-premium">Premium</a></nav>
+      <div class="pl-grid">
+        <div class="pl-intro">
+          <p class="pl-tag">Para que te encuentren</p>
+          <h1>IDEARK Business<span class="pl-sr">: </span><span class="pl-sub">Una web para tu oficio y tus pueblos</span></h1>
+          <p class="pl-lead">Para negocios que trabajan en varias zonas o tienen varios servicios. Diseño propio, páginas por servicio y por pueblo, y SEO local preparado antes de publicar.</p>
+          <ul class="pl-facts"><li><strong>7</strong>páginas como máximo</li><li><strong>2</strong>rondas de revisión</li><li><strong>2</strong>cambios al mes</li></ul>
+        </div>
+        <aside class="pl-card" aria-label="Precio de IDEARK Business">
+          <p class="pl-price">499 € <small>de alta</small></p>
+          <p class="pl-month">+ <strong>69 €/mes</strong> o 690 € al año</p>
+          <p class="pl-note">Precios sin IVA. Sin permanencia.</p>
+          <dl class="pl-pay"><div><dt>Al contratar (50 %)</dt><dd>249,50 €</dd></div><div><dt>Antes de publicar (50 %)</dt><dd>249,50 €</dd></div><div><dt>Mantenimiento</dt><dd>Al publicar</dd></div></dl>
+          <div class="pl-actions">
+          <a class="pl-btn" id="reservar" href="/pagar?plan=business" hidden>Reservar ahora · 249,50 € + IVA</a>
+          <a class="pl-btn pedir" href="#formulario">Pedir IDEARK Business</a>
+          </div>
+          <p class="pl-note" style="margin-top:14px">El dominio va aparte. Si tu proyecto no cabe en el plan, te lo presupuestamos antes.</p>
+        </aside>
+      </div>
     </div>
-
-    <h2>Las otras opciones</h2>
-    <div class="others">
-        <a href="/plan-web"><span>Web básica · 199€ + 39€/mes</span> — hasta 4 páginas, con alojamiento y cambios pequeños. El dominio se factura aparte. Para estar online ya.</a>
-        <a href="/plan-premium"><span>Chatbot y automatización · aparte</span> — asistente 24 h, agenda de citas, recordatorios y avisos al WhatsApp.</a>
+  </section>
+  <section class="pl-sec light">
+    <div class="pl-wrap">
+      <h2>Qué incluye IDEARK Business</h2>
+      <div class="pl-cols">
+        <div class="pl-box"><h3>Con el alta</h3><ul>
+          <li>Diseño propio con tu marca, fotos y tono</li>
+          <li>Hasta 7 páginas, con páginas de servicio y de pueblo</li>
+          <li>Dos rondas de revisión antes de publicar</li>
+          <li>SEO inicial avanzado desde el primer día</li>
+          <li>Ficha de Google Business trabajada y coherente con la web</li>
+          <li>Blog, catálogo o carta dentro del cupo de páginas</li>
+        </ul></div>
+        <div class="pl-box"><h3>Con los 69 € al mes</h3><ul>
+          <li>Alojamiento estándar y certificado SSL</li>
+          <li>Copia de seguridad semanal</li>
+          <li>Dos cambios menores al mes, de hasta 15 minutos cada uno y no acumulables</li>
+          <li>Soporte por WhatsApp con quien hace la web</li>
+        </ul></div>
+        <div class="pl-box no"><h3>Qué va aparte</h3><ul>
+          <li>Dominio: se registra a tu nombre y se paga aparte</li>
+          <li>Páginas por encima de 7: se presupuestan antes</li>
+          <li>Tienda online, agenda de citas y automatizaciones</li>
+          <li>Anuncios en Google o redes</li>
+          <li>Promesas de un puesto en Google</li>
+        </ul></div>
+      </div>
+      <p class="pl-extra">Si necesitas más: automatización sencilla desde 299 €, <a href="/crecimiento">SEO mensual avanzado</a> desde 149 €/mes y hora adicional a 60 €. <a href="/inteligencia-artificial">Chatbots e inteligencia artificial</a>, bajo presupuesto. Precios sin IVA.</p>
     </div>
-
-<h2>Cómo trabajamos el SEO local</h2>
-<p>Cada página nueva necesita un pueblo o un servicio real. Si trabajas en Sagunto, el Puerto, Canet y Puçol, se nombran esos sitios con lo que haces en cada uno. Si un mes no hay materia, no rellenamos con texto genérico: lo decimos y movemos el hueco. La web y la ficha de Google dicen lo mismo: nombre, dirección, teléfono y horario.</p>
-<h2>Plazos</h2>
-<p>La primera versión suele estar en catorce días, con más tiempo si hay catálogo o muchas zonas. Eso se dice al principio, por escrito, no el día trece.</p>
-<h2>Cómo se da de baja</h2>
-<p>El mensual se deja con un mensaje a info@ideark.es o por WhatsApp, sin penalización. La web deja de publicarse al acabar el periodo pagado. La marca y los contenidos son del cliente y se pueden exportar durante los 30 días siguientes. La plantilla y el código son de Ideark mientras el mantenimiento está pagado. Cada página por encima de 7 se presupuesta. Esto no sustituye el contrato escrito.</p>
-<h2>Preguntas frecuentes</h2>
-<h3>¿Cuánto cuesta una web a medida?</h3>
-<p>Desde 499 € de alta y 69 €/mes de mantenimiento, + IVA. Hasta 7 páginas; cada página de más se cobra aparte. El precio final depende de las zonas, y te lo pasamos por escrito en 24 horas, cerrado.</p>
-<h3>¿Qué incluye?</h3>
-<p>Diseño propio, hasta 7 páginas (oficios, pueblos, catálogo o reservas). Cada página de más se cobra aparte. Ficha de Google y SEO local hecho desde el primer día. El mantenimiento de la web a medida es 69 €/mes, con alojamiento y dos cambios menores al mes. Hay dos rondas de revisión antes de publicar. El dominio se factura aparte. Un cambio menor es un texto, una foto, un horario o un precio ya publicados.</p>
-<h3>¿Hay permanencia en el mensual?</h3>
-<p>No. La baja es un mensaje. La marca, los textos y las fotos son del cliente. La plantilla y el código son de Ideark mientras el mantenimiento está pagado. Esto no sustituye el contrato escrito.</p>
-<h3>¿Garantizáis el número uno en Google?</h3>
-<p>No. Nadie puede. Trabajamos las búsquedas de tu oficio en tus pueblos y te enseñamos qué se publica y cómo evolucionan.</p>
-<h3>¿Puedo empezar con la Web básica?</h3>
-<p>Sí. Pasas a medida cuando quieras y solo se presupuesta la diferencia.</p>
-
-    <form id="formulario" name="contacto-ideark" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias">
+  </section>
+  <section class="pl-sec">
+    <div class="pl-wrap">
+      <h2>Cómo se contrata</h2>
+      <ol class="pl-steps">
+        <li><h3>Nos cuentas tu negocio</h3><p>Rellena el formulario o escríbenos por WhatsApp. Hablamos unos 20 minutos.</p></li>
+        <li><h3>Confirmas por escrito</h3><p>Recibes el presupuesto en 24 h y pagas el 50 % del alta al aceptarlo.</p></li>
+        <li><h3>Preparamos tu web</h3><p>Nos envías tus fotos y datos, y revisas la web antes de que salga.</p></li>
+        <li><h3>Publicamos y la cuidamos</h3><p>Pagas el otro 50 % y empieza el mantenimiento, sin permanencia.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="pl-sec pl-alt">
+    <div class="pl-wrap pl-two">
+      <div class="pl-text">
+<h2>Para quién es</h2><p>Para negocios a los que buscan en Google: fontaneros, electricistas, reformas, clínicas, talleres o peluquerías. Encaja si trabajas en varios pueblos o tienes varias especialidades que explicar.</p>
+<h2>Cómo trabajamos el SEO local</h2><p>Cada página necesita un pueblo o un servicio real. Si trabajas en Sagunto, el Puerto, Canet y Puçol, se nombran esos sitios con lo que haces en cada uno. La web y la ficha de Google dicen lo mismo: nombre, dirección, teléfono y horario.</p>
+<h2>Plazos</h2><p>La primera versión suele estar en unos catorce días desde que tenemos el material, con más tiempo si hay catálogo o muchas zonas. El plazo se dice al principio y por escrito.</p>
+<h2>Qué tienes que aportar</h2><p>Tu nombre comercial, el teléfono que quieres publicar, los pueblos donde trabajas, el horario y fotos reales. No hace falta que escribas los textos: los sacamos de la primera charla.</p>
+<h2>Cómo se da de baja</h2><p>No hay permanencia. La baja es un mensaje a info@ideark.es o por WhatsApp, y el mantenimiento se detiene en el ciclo siguiente, sin penalización. La web deja de publicarse al acabar el periodo pagado. La marca, los textos, las fotos y los datos son del cliente y se pueden exportar durante los 30 días siguientes. La plantilla y el código son de Ideark y se usan mientras el mantenimiento está pagado. El dominio se puede transferir. Esto no sustituye el contrato escrito.</p>
+      </div>
+      <div class="pl-faq">
+        <h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuánto cuesta IDEARK Business?</summary><p>499 € de alta y 69 €/mes de mantenimiento, o 690 € al año. Precios sin IVA. Incluye hasta 7 páginas; cada página de más se presupuesta antes de contratar.</p></details>
+<details><summary>¿Qué incluyen los 69 € al mes?</summary><p>Alojamiento, certificado SSL, copia semanal y dos cambios menores al mes. Un cambio menor es un texto, una foto, un horario o un precio ya publicados, de hasta 15 minutos.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>El 50 % del alta al contratar y el otro 50 % antes de publicar. El mantenimiento empieza cuando la web se activa, al mes o al año.</p></details>
+<details><summary>¿El dominio está incluido?</summary><p>No. El dominio se registra a tu nombre y su coste va aparte.</p></details>
+<details><summary>¿Hay permanencia?</summary><p>No. La baja es un mensaje. La marca, los textos y las fotos son del cliente y se pueden exportar durante los 30 días siguientes a la baja. La plantilla y el código son de Ideark mientras el mantenimiento está pagado. Esto no sustituye el contrato escrito.</p></details>
+<details><summary>¿Garantizáis el número uno en Google?</summary><p>No. Nadie puede garantizarlo. Preparamos las páginas de tu oficio y tus pueblos y la ficha de Google.</p></details>
+<details><summary>¿Puedo empezar con IDEARK Start?</summary><p>Sí. Pasas a Business cuando quieras y solo se presupuesta la diferencia.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="pl-sec">
+    <div class="pl-wrap pl-two">
+      <div class="pl-side">
+        <h2>Empieza con IDEARK Business</h2>
+        <p style="color:var(--text2)">Enviar el formulario no te compromete a nada. Te respondemos en menos de 24 horas con el presupuesto por escrito. Si prefieres hablar, escríbenos por <a href="https://wa.me/34611661557?text=Hola,%20me%20interesa%20IDEARK%20Business" target="_blank" rel="noopener noreferrer">WhatsApp</a> o llama al <a href="tel:+34611661557">611 661 557</a>.</p>
+        <p id="i2-calendar"></p>
+        <div class="pl-others"><a class="pl-other" href="/plan-web"><strong>IDEARK Start</strong><span>199 € + 39 €/mes</span><br>Hasta 4 páginas y un cambio menor al mes.</a><a class="pl-other" href="/plan-premium"><strong>IDEARK Premium</strong><span>desde 899 € + 99 €/mes</span><br>Hasta 10 páginas, SEO personalizado y tres cambios al mes.</a></div>
+      </div>
+      <form class="pl-form" id="formulario" name="contacto-ideark" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias">
         <input type="hidden" name="form-name" value="contacto-ideark">
-        <input type="hidden" name="plan" value="Web a medida">
+        <input type="hidden" name="plan" value="IDEARK Business">
         <input type="hidden" name="origen" value="/plan-pro">
-        <p style="display:none"><label>No rellenar <input name="bot-field"></label></p>
-        <p style="font-family:Syne,sans-serif;font-weight:800;margin-bottom:8px">Quiero presupuesto de web a medida</p>
-        <label for="nombre">Nombre</label>
-        <input id="nombre" name="nombre" required>
-        <label for="telefono">Teléfono</label>
-        <input id="telefono" name="telefono" type="tel" required>
-        <label for="ciudad">Ciudad</label>
-        <input id="ciudad" name="ciudad" required>
-        <p class="form-legal"><label><input type="checkbox" name="privacidad" value="aceptada" required> Acepto la <a href="/privacidad">privacidad</a>.</label></p>
-        <button type="submit">Enviar</button>
-    </form>
-</div>
+        <p style="display:none"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <h2>Quiero IDEARK Business</h2>
+        <p>499 € + 69 €/mes + IVA</p>
+        <div class="pl-row">
+          <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+          <div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required></div>
+        </div>
+        <label for="ciudad">Ciudad o pueblo</label><input id="ciudad" name="ciudad" autocomplete="address-level2" required>
+        <label for="email">Email (opcional)</label><input id="email" name="email" type="email" autocomplete="email">
+        <label for="mensaje">¿A qué se dedica tu negocio? (opcional)</label><textarea id="mensaje" name="mensaje" placeholder="Ej.: tengo un taller en Sagunto y aún no tengo web"></textarea>
+        <p class="form-legal"><label><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído y acepto la <a href="/privacidad">política de privacidad</a>.</span></label></p>
+        <button class="pl-btn" type="submit">Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
 </main>
 <footer>
     <div class="container">
@@ -194,8 +188,8 @@
                 <h4>Servicios</h4>
                 <ul>
                     <li><a href="/plan-web">IDEARK Start 199 € + 39 €/mes</a></li>
-                    <li><a href="/plan-pro">Web a medida</a></li>
-                    <li><a href="/plan-premium">IDEARK Premium</a></li>
+                    <li><a href="/plan-pro">IDEARK Business 499 € + 69 €/mes</a></li>
+                    <li><a href="/plan-premium">IDEARK Premium desde 899 € + 99 €/mes</a></li>
                     <li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li>
                     <li><a href="/sobre-mi">Sobre mí</a></li>
                     <li><a href="/contacto">Contacto</a></li>
@@ -225,24 +219,18 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Ideark · Sagunto (Valencia)</p>
+            <p>&copy; 2027 Ideark · Faura (Sagunto)</p>
             <p><a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></p>
         </div>
     </div>
 </footer>
-<script>
-const hamburger=document.getElementById('hamburger');
-const navLinks=document.getElementById('navLinks');
-if(hamburger&&navLinks){
-  hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open');});
-}
-</script>
+<script src="/js/ideark2.js" defer></script>
 <script src="/js/config.js"></script>
 <script src="/js/consent.js" defer></script>
 <script src="/js/tracking.js" defer></script>
-    <script src="/js/chatbot-config-ideark.js" defer></script>
-    <script src="/js/chatbot-oficio.js" defer></script>
-<script src="/js/movil.js" defer></script>
-    <script src="/js/reserva.js" defer></script>
+<script src="/js/formulario.js" defer></script>
+<script src="/js/chatbot-config-ideark.js" defer></script>
+<script src="/js/chatbot-oficio.js" defer></script>
+<script src="/js/reserva.js" defer></script>
 </body>
 </html>

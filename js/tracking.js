@@ -89,7 +89,7 @@
 
     var plan = params.get("plan");
     var planInput = form.querySelector('[name="plan"]');
-    if (plan && planInput) {
+    if (plan && planInput && planInput.options) {
       var ok = Array.prototype.some.call(planInput.options, function (o) { return o.value === plan; });
       if (ok) planInput.value = plan;
     }

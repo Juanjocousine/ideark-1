@@ -1,5 +1,7 @@
 # IDEARK Web #3: un presupuesto ficticio de principio a fin (27/12/2026)
 
+> Nota del 02/01/2027: evidencia histórica. Business tiene ahora un alta fija de 499 €, así que el presupuesto ya no dice «desde» y `--importe` no es necesario.
+
 [Claude · 06]. Todo inventado: «Bar Ficticio La Marina», teléfono 600000002, correo `@ejemplo.invalid`, IBAN con banco 0000. Sin envíos, sin Netlify, sin cobros. Las fechas posteriores al 27/12 se han simulado con `--fecha`/`--hoy`.
 
 | Paso | Orden | Resultado |

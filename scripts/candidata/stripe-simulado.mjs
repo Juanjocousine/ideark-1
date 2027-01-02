@@ -1,0 +1,53 @@
+// Stripe fingido en memoria para ensayar el recorrido. No sale a la red ni usa claves reales.
+export const ENTORNO = { IDEARK_PAGOS: '1', STRIPE_SECRET_KEY: 'sk_test_simulada', IDEARK_PAGOS_SECRETO: 'secreto-simulado-'.repeat(3), IDEARK_COBROS_CLAVE: 'clave-simulada-solo-local', ATRIO_EVENTOS_CLAVE: 'atrio-simulado-'.repeat(3) };
+
+function deshacer(body) {
+  const out = {};
+  for (const [k, v] of new URLSearchParams(body || '')) {
+    const partes = k.replace(/\]/g, '').split('['); let o = out;
+    partes.forEach((p, i) => { if (i === partes.length - 1) o[p] = v; else o = o[p] ??= {}; });
+  }
+  return out;
+}
+
+export function crearStripe() {
+  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0 };
+  st.fetch = async (url, o = {}) => {
+    const u = new URL(url);
+    if (u.host !== 'api.stripe.com') throw new Error('El simulador no sale a la red: ' + u.host);
+    st.llamadas++;
+    if (st.caido) return Response.json({ error: { message: 'caído' } }, { status: 500 });
+    const ruta = u.pathname.replace('/v1/', '');
+    if (ruta === 'checkout/sessions' && o.method === 'POST') {
+      const k = o.headers['Idempotency-Key'];
+      if (st.idem.has(k)) return Response.json(st.idem.get(k));
+      const d = deshacer(o.body), id = 'cs_test_sim' + (st.sesiones.length + 1);
+      const lineas = Object.values(d.line_items);
+      const s = { id, url: 'https://checkout.stripe.com/c/pay/' + id, status: 'open', payment_status: 'unpaid', livemode: false, mode: d.mode, currency: lineas[0].price_data.currency,
+        amount_total: lineas.reduce((t, l) => t + Number(l.price_data.unit_amount) * (l.tax_rates ? 1.21 : 1), 0), client_reference_id: d.client_reference_id, metadata: d.metadata,
+        success_url: d.success_url, cancel_url: d.cancel_url, created: Math.floor(Date.now() / 1000), lineas, d };
+      s.amount_total = Math.round(s.amount_total);
+      st.sesiones.unshift(s); st.idem.set(k, s);
+      return Response.json(s);
+    }
+    if (ruta === 'checkout/sessions') return Response.json({ data: st.sesiones.slice(0, 100), has_more: false });
+    if (ruta.endsWith('/search')) {
+      const ref = (u.searchParams.get('query').match(/:'(.+)'/) || [])[1];
+      return Response.json({ data: (ruta.startsWith('payment') ? st.pagos : st.cuotas).filter((x) => x.metadata.referencia === ref) });
+    }
+    if (ruta === 'invoices') return Response.json({ data: st.facturas, has_more: false });
+    return Response.json({ error: { message: 'ruta no simulada ' + ruta } }, { status: 404 });
+  };
+  st.buscar = (id) => st.sesiones.find((s) => s.id === id);
+  st.completar = (id, pagado = true) => {
+    const s = st.buscar(id);
+    if (s.status !== 'open') return s;
+    s.status = 'complete'; s.payment_status = pagado ? 'paid' : 'unpaid'; s.url = null;
+    if (s.mode === 'subscription') st.cuotas.push({ status: pagado ? 'active' : 'incomplete', metadata: s.metadata });
+    else st.pagos.push({ status: pagado ? 'succeeded' : 'processing', metadata: s.metadata });
+    if (pagado) st.facturas.push({ id: 'in_' + id, currency: 'eur', amount_paid: s.amount_total, total: s.amount_total, livemode: false, billing_reason: s.mode === 'subscription' ? 'subscription_create' : 'manual',
+      status_transitions: { paid_at: Math.floor(Date.now() / 1000) }, metadata: s.mode === 'subscription' ? {} : s.metadata, ...(s.mode === 'subscription' ? { parent: { subscription_details: { metadata: s.metadata } } } : {}) });
+    return s;
+  };
+  return st;
+}

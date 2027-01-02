@@ -40,7 +40,7 @@
         .pago label{display:flex;gap:10px;align-items:flex-start;color:var(--text2);font-size:.93rem;line-height:1.5;margin:14px 0}.pago input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
         .pago .campo{display:block}.pago .campo input,.pago .campo select{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:13px 14px;color:var(--text);font:inherit;font-size:1rem}
         .pago button{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--accent);color:#080c14;font:700 1rem 'DM Sans',sans-serif;cursor:pointer;margin-top:12px}.pago button.sec{background:none;border:1px solid rgba(255,255,255,.2);color:var(--text)}.pago button:disabled{opacity:.6}.pago a{color:var(--accent)}
-        .pago .error{color:#ffb4a8;background:rgba(255,90,60,.12);border-radius:10px;padding:12px 14px}.pago .prueba{color:#080c14;background:#ffd166;border-radius:10px;padding:10px 14px;font-weight:700}.pago :focus-visible{outline:3px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
+        .pago .error{color:#ffb4a8;background:rgba(255,90,60,.12);border-radius:10px;padding:12px 14px}.pago .prueba{color:#080c14;background:#ffd166;border-radius:10px;padding:10px 14px;font-weight:700}.pago :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pago .aviso{color:var(--text);background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:12px 14px}[hidden]{display:none!important}
         @media(max-width:480px){.card.pago{padding:28px 20px}}
     </style>
     <meta property="og:image" content="https://ideark.es/og-image.png">
@@ -70,7 +70,7 @@
         </ul>
       </li>
       <li><a href="/sobre-mi">Sobre mí</a></li>
-      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/#precios">Precios</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contacto">Contacto</a></li>
       <li><a class="i2-cta" href="/contacto">Pedir presupuesto</a></li>
@@ -82,6 +82,9 @@
         <p class="prueba" id="prueba" hidden>Modo de prueba: no se cobra dinero de verdad.</p>
         <h1 id="titulo">Cargando…</h1>
         <p id="intro"></p>
+        <noscript><p>Activa JavaScript para pagar, o <a href="/contacto">pídenos presupuesto</a>.</p></noscript>
+        <p id="salida" hidden><a id="alternativa" href="/contacto">Pedir presupuesto sin compromiso</a></p>
+        <p class="aviso" id="cancelado" role="status" hidden>Has vuelto de la página de pago. Si no lo terminaste, no se ha cobrado nada y puedes intentarlo de nuevo. Si ya pagaste, no lo repitas.</p>
         <div id="datos" hidden>
             <dl id="lineas"></dl>
             <p id="despues"></p>

@@ -626,3 +626,13 @@ body.i2-home .home-contacto textarea {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Acciones de cada plan */
+body.i2-home .precio-acciones { margin-top: auto; display: grid; gap: 10px; }
+body.i2-home .precio-acciones [hidden] { display: none !important; }
+body.i2-home .precio-acciones .btn-precio { display: block; margin: 0; text-align: center; padding: 14px 12px; border-radius: 12px; font-weight: 700; text-decoration: none; background: #101828; color: #fff; border: 1.5px solid #101828; }
+body.i2-home .featured .precio-acciones .btn-precio { background: #00e5ff; border-color: #00e5ff; color: #061018; }
+body.i2-home .precio-acciones.con-pago .btn-ver { background: transparent; color: #101828; }
+body.i2-home .featured .precio-acciones.con-pago .btn-ver { color: #fff; border-color: rgba(255,255,255,.4); }
+body.i2-home .precio-pedir { text-align: center; padding: 8px; color: #243044; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+body.i2-home .featured .precio-pedir { color: #d7e2ef; }
