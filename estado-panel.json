@@ -1,8 +1,21 @@
 {
   "dominio": "ideark.es",
-  "estado": "Pago con tarjeta preparado en una rama, apagado y sin publicar.",
+  "estado": "Pago con tarjeta publicado y apagado.",
   "actualizado": "2027-01-02",
   "historial": [
+    {
+      "fecha": "2027-01-02",
+      "hecho": [
+        "Publicados en ideark.es los pagos con tarjeta, apagados.",
+        "Juanjo puso las claves de su cuenta de Stripe de Ideark.",
+        "Preparado que Atrio reste las devoluciones."
+      ],
+      "pendiente": [
+        "Respuesta de la gestoría sobre facturas y numeración.",
+        "Encender los pagos y probar con 1 €."
+      ],
+      "nota": "Lo de las devoluciones está probado con un Stripe simulado y sin publicar."
+    },
     {
       "fecha": "2027-01-02",
       "hecho": [
