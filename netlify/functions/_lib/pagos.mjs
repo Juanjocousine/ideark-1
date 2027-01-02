@@ -88,6 +88,8 @@ export async function crearSesion(p) {
   const descripcion = 'Ideark · ' + p.concepto + ' · ' + p.ref;
   return stripe('checkout/sessions', {
     mode: p.cuota ? 'subscription' : 'payment', line_items: lineas, client_reference_id: p.ref, metadata, locale: 'es',
+    // La cuenta se llama Multiservicios Sagunto: en la página de pago, el cliente ve Ideark
+    branding_settings: { display_name: 'Ideark', icon: { type: 'url', url: 'https://ideark.es/android-chrome-512x512.png' }, background_color: '#0b1120', button_color: '#00e5ff' },
     ...(p.cuota ? { subscription_data: { metadata, description: descripcion.slice(0, 500) } }
       : { customer_creation: 'always', payment_intent_data: { description: descripcion, metadata }, invoice_creation: { enabled: true, invoice_data: { description: descripcion, metadata } } }),
     billing_address_collection: 'required', phone_number_collection: { enabled: true }, tax_id_collection: { enabled: true, required: 'if_supported' },

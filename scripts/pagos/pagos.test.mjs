@@ -37,7 +37,7 @@ test('reserva: la mitad del alta con IVA, marcada como Ideark, y el precio no lo
   const d = llamadas[0].d;
   assert.equal(d.mode, 'payment'); assert.equal(d['line_items[0][price_data][unit_amount]'], '12040');
   for (const k of ['metadata[negocio]', 'payment_intent_data[metadata][negocio]', 'invoice_creation[invoice_data][metadata][negocio]']) assert.equal(d[k], 'ideark');
-  assert.match(d['payment_intent_data[description]'], /^Ideark · /); assert.equal(d['metadata[envio_id]'], undefined);
+  assert.equal(d['branding_settings[display_name]'], 'Ideark'); assert.match(d['payment_intent_data[description]'], /^Ideark · /); assert.equal(d['metadata[envio_id]'], undefined);
 });
 test('Premium, planes inventados y casillas sin marcar no llegan al pago', async () => {
   for (const plan of ['premium', '', '__proto__', 'constructor', null]) assert.equal((await post({ ...SI, plan })).s, 400);
