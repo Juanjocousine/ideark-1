@@ -11,7 +11,7 @@ function deshacer(body) {
 }
 
 export function crearStripe() {
-  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0, cuenta: 'acct_idearksim', retrasoBusqueda: false };
+  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0, cuenta: 'acct_idearksim', retrasoBusqueda: false, fallos: [], claves: [] };
   st.fetch = async (url, o = {}) => {
     const u = new URL(url);
     if (u.host !== 'api.stripe.com') throw new Error('El simulador no sale a la red: ' + u.host);
@@ -23,13 +23,21 @@ export function crearStripe() {
     if (una) { const s = st.buscar(una[1]); return s ? Response.json(s) : Response.json({ error: { message: 'No such session' } }, { status: 404 }); }
     if (ruta === 'checkout/sessions' && o.method === 'POST') {
       const k = o.headers['Idempotency-Key'], previa = st.idem.get(k);
+      st.claves.push(k);
+      if (previa?.fallo && st.oculta) { st.sesiones.unshift(st.oculta); st.oculta = null; }
+      if (previa?.fallo) return Response.json({ error: { message: 'interno' } }, { status: 500, headers: { 'Idempotent-Replayed': 'true' } });
+      // fallos: 'vacio' guarda un 500 sin crear nada; 'oculta' guarda un 500 pero crea la sesión, invisible hasta que se revele
+      const fallo = previa ? '' : st.fallos.shift();
+      if (fallo) st.idem.set(k, { fallo: true });
+      if (fallo === 'vacio') return Response.json({ error: { message: 'interno' } }, { status: 500 });
       if (previa) return previa.body === o.body ? Response.json(previa.s) : Response.json({ error: { message: 'idempotency' } }, { status: 400 });
-      const d = deshacer(o.body), id = 'cs_test_sim' + (st.sesiones.length + 1);
+      const d = deshacer(o.body), id = 'cs_test_sim' + (st.n = (st.n || 0) + 1);
       const lineas = Object.values(d.line_items);
       const s = { id, url: 'https://checkout.stripe.com/c/pay/' + id, status: 'open', payment_status: 'unpaid', livemode: false, mode: d.mode, currency: lineas[0].price_data.currency,
         amount_total: lineas.reduce((t, l) => t + Number(l.price_data.unit_amount) * (l.tax_rates ? 1.21 : 1), 0), client_reference_id: d.client_reference_id, metadata: d.metadata,
         success_url: d.success_url.replace('{CHECKOUT_SESSION_ID}', id), cancel_url: d.cancel_url.replace('{CHECKOUT_SESSION_ID}', id), created: Math.floor(Date.now() / 1000), lineas, d };
       s.amount_total = Math.round(s.amount_total);
+      if (fallo === 'oculta') { st.oculta = s; return Response.json({ error: { message: 'interno' } }, { status: 500 }); }
       st.sesiones.unshift(s); st.idem.set(k, { body: o.body, s: structuredClone(s) });
       return Response.json(s);
     }

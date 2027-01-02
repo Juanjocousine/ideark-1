@@ -39,22 +39,43 @@ export async function sesionesDe(ref, dias) {
   }
 }
 
-// → { url } o { hecha: ruta | '' }
-export async function abrirSesion(p) {
-  const suyas = await sesionesDe(p.ref, p.origen === 'enlace' ? 32 : 8);
+const ROTACIONES = 10;
+const buscar = (p) => sesionesDe(p.ref, p.origen === 'enlace' ? 32 : 8);
+function viva(suyas) {
   const hecha = suyas.find((s) => s.status === 'complete');
   if (hecha) return { hecha: rutaEstado(hecha) };
-  if (p.origen === 'enlace' && await yaPagado(p.ref)) return { hecha: '' };
   const abierta = suyas.find((s) => s.status === 'open' && s.url);
-  if (abierta) return { url: abierta.url };
-  // La clave depende de la última sesión cerrada: dos peticiones a la vez obtienen la misma, sea la hora que sea.
-  const clave = 'ideark-' + p.ref + '-' + (suyas[0]?.id || 'inicio');
-  let s;
-  try { s = await crearSesion(p, clave); }
+  return abierta ? { url: abierta.url } : null;
+}
+async function crear(p, clave) {
+  try { return await crearSesion(p, clave); }
   catch (e) {
     if (e.status !== 409) throw e;
     await new Promise((r) => setTimeout(r, 800));
-    s = await crearSesion(p, clave);
+    return crearSesion(p, clave);
+  }
+}
+
+// → { url } o { hecha: ruta | '' }
+export async function abrirSesion(p) {
+  const suyas = await buscar(p);
+  const hecha = suyas.find((s) => s.status === 'complete');
+  if (hecha) return { hecha: rutaEstado(hecha) };
+  if (p.origen === 'enlace' && await yaPagado(p.ref)) return { hecha: '' };
+  const ya = viva(suyas);
+  if (ya) return ya;
+  // La clave depende de la última sesión cerrada: dos peticiones a la vez obtienen la misma, sea la hora que sea.
+  const clave = 'ideark-' + p.ref + '-' + (suyas[0]?.id || 'inicio');
+  let s;
+  for (let n = 0; ; n++) {
+    try { s = await crear(p, n ? clave + '-r' + n : clave); break; }
+    catch (e) {
+      // Stripe repite durante 24 h un error interno guardado bajo la misma clave. Un error nuevo, un corte
+      // o un 409 no rotan: el siguiente intento usa la misma clave y recoge la sesión si llegó a crearse.
+      if (!(e.status >= 500 && e.repetido) || n >= ROTACIONES) throw e;
+      const creada = viva(await buscar(p));
+      if (creada) return creada;
+    }
   }
   // Una respuesta repetida de Stripe puede traer la sesión como estaba al crearla.
   if (s.id) s = await stripe('checkout/sessions/' + encodeURIComponent(s.id));

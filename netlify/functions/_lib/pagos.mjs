@@ -61,7 +61,7 @@ export async function stripe(ruta, datos, idempotencia) {
     body: datos ? form(datos) : undefined, signal: AbortSignal.timeout(9000),
   });
   const j = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error('Stripe ' + res.status + ': ' + (j.error?.message || '').slice(0, 200)), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error('Stripe ' + res.status + ': ' + (j.error?.message || '').slice(0, 200)), { status: res.status, repetido: res.headers.get('idempotent-replayed') === 'true' });
   return j;
 }
 

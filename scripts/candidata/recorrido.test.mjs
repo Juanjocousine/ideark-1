@@ -213,3 +213,35 @@ test('oferta: las páginas públicas usan los nombres actuales de los planes', (
     for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(m[1]);
   }
 });
+
+test('un error interno guardado por Stripe no bloquea el pago ni lo duplica', async () => {
+  const l = await enlace();
+  for (const d of [{ ...SI, plan: 'start', intento: intento() }, { ...SI, e: l.e }]) {
+    const antes = st.sesiones.length; st.claves = []; st.fallos = ['vacio', 'vacio'];
+    assert.equal((await post(d)).s, 503);
+    assert.equal((await post(d)).s, 503);   // rota una vez y vuelve a fallar
+    const [a, b] = await Promise.all([post(d), post(d)]);
+    assert.equal(a.s, 200); assert.equal(a.url, b.url);
+    assert.equal(st.sesiones.length, antes + 1);
+    const k = st.claves[0];
+    assert.deepEqual([...new Set(st.claves)], [k, k + '-r1', k + '-r2']);
+  }
+});
+
+test('si el error guardado sí creó la sesión, se reutiliza sin rotar la clave', async () => {
+  const d = { ...SI, plan: 'start', intento: intento() };
+  st.fallos = ['oculta'];
+  assert.equal((await post(d)).s, 503);
+  const url = st.oculta.url;
+  assert.equal((await post(d)).url, url);
+  assert.equal(new Set(st.claves).size, 1); assert.equal(st.sesiones.length, 1);
+});
+
+test('un corte de red o demasiados errores guardados no abren sesiones de más', async () => {
+  const d = { ...SI, plan: 'start', intento: intento() };
+  globalThis.fetch = async (u, o) => { if (o?.method === 'POST') { st.claves.push(o.headers['Idempotency-Key']); throw new Error('corte'); } return st.fetch(u, o); };
+  assert.equal((await post(d)).s, 503); assert.equal(st.claves.length, 1);
+  globalThis.fetch = st.fetch; st.fallos = Array(20).fill('vacio');
+  for (let i = 0; i < 13; i++) assert.equal((await post(d)).s, 503);
+  assert.equal(new Set(st.claves).size, 11); assert.equal(st.sesiones.length, 0);
+});
