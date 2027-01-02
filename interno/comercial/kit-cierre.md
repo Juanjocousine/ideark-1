@@ -2,7 +2,7 @@
 
 Mensajes para copiar y enviar a mano a quien ya ha pedido presupuesto o ha reservado. No se usan para escribir a desconocidos ni para envíos masivos.
 
-Sustituye lo que va entre [corchetes]. Lo marcado como **[DECIDIR n]** lo fija Juanjo una sola vez antes de usar ese mensaje (lista al final).
+Sustituye lo que va entre [corchetes]. Lo marcado como **[PENDIENTE]** sigue sin decidir.
 
 ## Qué camino seguir
 
@@ -41,7 +41,7 @@ Si lo prefieres, lo hablamos en una llamada de 20 minutos.
 
 ## 2A. Propuesta con reserva directa (solo Start y Business)
 
-Úsala solo si el encargo cabe en el plan.
+Úsala solo si el encargo cabe en el plan. La página de pago no menciona que el anticipo no se devuelve, así que no quites esa línea del mensaje.
 
 ```
 Hola, [nombre]. Para [negocio] te recomiendo IDEARK [Start/Business].
@@ -49,6 +49,7 @@ Hola, [nombre]. Para [negocio] te recomiendo IDEARK [Start/Business].
 - Mantenimiento: [39/69] € + IVA al mes, o [390/690] € + IVA al año. Empieza cuando se publica la web. Sin permanencia.
 - Incluye hasta [4/7] páginas, 2 rondas de revisión, alojamiento y [1 cambio/2 cambios] al mes.
 - El dominio va a tu nombre y se paga aparte.
+- Si cancelas después de pagar, el anticipo no se devuelve.
 Puedes ver un ejemplo de tu sector (es un negocio ficticio): [enlace a la demo]
 Si te encaja, aquí tienes el detalle y puedes reservar con tarjeta: https://ideark.es/[plan-web/plan-pro]
 Y si tienes cualquier duda, dímelo.
@@ -70,24 +71,31 @@ Alta: [importe] € + IVA.
 Mantenimiento: [cuota] € + IVA al mes ([cuota con IVA] € con IVA) o [anual] € + IVA al año. Empieza al publicar la web.
 
 Plazo: [unos 14 días / plazo acordado] desde que tenga tus fotos y datos.
-Forma de pago: con tarjeta, mediante un enlace seguro de Stripe.
-Si cancelas después de pagar el anticipo: [DECIDIR 1].
+Si pasan 30 días sin respuesta tuya, te aviso antes y pauso el proyecto.
+Forma de pago: con tarjeta, mediante un enlace seguro de Stripe, o por transferencia. Te envío la factura por correo después de cada pago.
+IMPORTANTE · CANCELACIÓN: si cancelas el encargo después de pagar el anticipo, el anticipo no se devuelve.
 Baja: sin permanencia. Basta un mensaje y el mantenimiento se detiene en el ciclo siguiente. Tu marca, textos, fotos y datos son tuyos y puedes exportarlos durante 30 días. La plantilla y el código son de Ideark y se usan mientras el mantenimiento está pagado.
 No se garantiza un puesto en Google.
-Validez: [DECIDIR 2] días.
+Validez: 30 días.
 
-Si estás de acuerdo, responde «Acepto el presupuesto» e indícame si prefieres el mantenimiento mensual o anual. Después te envío el enlace del primer pago.
+Si estás de acuerdo, responde «Acepto el presupuesto, incluida la condición de cancelación» e indícame si prefieres el mantenimiento mensual o anual. Después te envío el enlace del primer pago.
 ```
 
 Plazos publicados: Start, unos 14 días; Business, unos 14 días para la primera versión y más si hay catálogo o muchas zonas; Premium, el que se fije en el presupuesto.
 
-## 3. Recordatorio
+## 3. Recordatorios
+
+Día 3:
 
 ```
 Hola, [nombre]. ¿Has podido mirar la propuesta para la web de [negocio]? Si tienes alguna duda o quieres ajustar algo, dímelo y lo vemos. Y si ahora no es buen momento, con un «ahora no» me basta.
 ```
 
-Cuándo enviarlo y cuántas veces: **[DECIDIR 3]**.
+Día 10, último mensaje:
+
+```
+Hola, [nombre]. No quiero insistir más, así que este es mi último mensaje sobre la web de [negocio]. La propuesta sigue en pie hasta el [fecha de envío + 30 días]. Si más adelante te interesa, escríbeme y lo retomamos.
+```
 
 ## 4. Enlace del anticipo (tras el «Acepto»)
 
@@ -97,7 +105,7 @@ En `/cobros`, deja «Otro servicio», escribe el concepto y la mitad del alta si
 ¡Gracias, [nombre]! Aquí tienes el enlace para pagar el anticipo de [mitad con IVA] €, IVA incluido:
 [enlace de pago]
 Referencia: [IDK-…]
-En cuanto se confirme el pago, empezamos.
+En cuanto se confirme el pago, empezamos y te envío la factura por correo.
 ```
 
 ## 5A. Bienvenida tras pagar
@@ -105,7 +113,7 @@ En cuanto se confirme el pago, empezamos.
 Comprueba antes en Stripe que el pago está cobrado.
 
 ```
-¡Pago recibido, [nombre]! Bienvenido a Ideark.
+¡Pago recibido, [nombre]! Bienvenido a Ideark. Te envío la factura por correo.
 Para empezar necesito:
 - Nombre comercial y teléfono que quieres publicar.
 - Pueblos donde trabajas y horario.
@@ -124,7 +132,13 @@ Antes de empezar quiero confirmar contigo en 20 minutos qué necesitas, para ase
 [Añadir la lista de materiales del mensaje 5A]
 ```
 
-Si resulta que el encargo no cabe en el plan: **[DECIDIR 4]**.
+Si el encargo no cabe en el plan, ofrécele otro plan o un extra:
+
+```
+Hola, [nombre]. Revisando lo que necesitas, [motivo] no cabe en IDEARK [plan]. Te propongo [pasar a IDEARK … / añadir … por … € + IVA]. ¿Cómo lo ves?
+```
+
+**[PENDIENTE]** Qué pasa con el anticipo si el cliente rechaza la alternativa e Ideark no puede entregar lo reservado. Hasta que se decida, no le digas que no se devuelve.
 
 ## 6. Si falta material
 
@@ -132,7 +146,17 @@ Si resulta que el encargo no cabe en el plan: **[DECIDIR 4]**.
 Hola, [nombre]. Para seguir con tu web me falta: [material]. El plazo empieza a contar cuando lo tenga. ¿Te ayudo con algo?
 ```
 
-Qué ocurre si el cliente deja de responder: **[DECIDIR 5]**.
+Si sigue sin responder, envía este aviso antes de que se cumplan 30 días:
+
+```
+Hola, [nombre]. Sigo pendiente de [material o respuesta] para continuar con tu web. Si el [fecha: 30 días desde su última respuesta] no he sabido de ti, pausaré el proyecto.
+```
+
+Pasados los 30 días sin respuesta y con el aviso enviado:
+
+```
+Hola, [nombre]. Como te avisé, he pausado el proyecto de tu web. Cuando quieras retomarlo, escríbeme.
+```
 
 ## 7. Pago final y comienzo del mantenimiento
 
@@ -143,7 +167,7 @@ Hola, [nombre]. Tu web está lista para publicar.
 Este es el pago final: [mitad] € de la segunda mitad del alta y [cuota] € del primer [mes/año] de mantenimiento, más IVA. Total hoy: [total con IVA] €.
 [enlace de pago]
 Después se cobrarán [cuota con IVA] € cada [mes/año], IVA incluido, hasta que pidas la baja. Sin permanencia.
-En cuanto se confirme el pago, la publico.
+En cuanto se confirme el pago, la publico y te envío la factura por correo.
 ```
 
 | Pago final + primera cuota, con IVA | Mensual | Anual |
@@ -165,8 +189,8 @@ Si conoces a alguien a quien le pueda venir bien, te agradezco que le pases mi c
 - **«¿Saldré el primero en Google?»** Eso no lo puede garantizar nadie. Preparo la web para las búsquedas de tu oficio y tu zona.
 - **«¿La web es mía?»** Tu marca, textos, fotos, datos y dominio son tuyos. La plantilla y el código son de Ideark y se usan mientras mantienes el servicio.
 - **«¿Hay permanencia?»** No. Lo dejas con un mensaje y se detiene en el ciclo siguiente.
-- **«¿Puedo pagar por transferencia?»** **[DECIDIR 6]**
-- **«¿Me dais factura?»** **[DECIDIR 7]**
+- **«¿Puedo pagar por transferencia?»** Sí. Te paso los datos y la referencia que debes poner en el concepto.
+- **«¿Me dais factura?»** Sí. Te la envío por correo después de cada pago.
 - **«Me lo pienso.»** Claro. Si te surge cualquier duda, aquí estoy.
 
 ## Demos por oficio
@@ -176,14 +200,10 @@ Todas son negocios ficticios. Añade `https://ideark.es` delante.
 - Peluquería `/demos/peluqueria/` · Taller `/demos/taller/` · Restaurante `/demos/restaurante/` · Reformas `/demos/reformas/` · Abogados `/demos/abogados/` · Clínica dental `/demos/clinica-dental/` · Escuela infantil `/demos/guarderia/`
 - Más oficios (fontanero, electricista, jardinero, veterinaria, inmobiliaria, fisioterapia, panadería, autoescuela, vacacional): `/demos/muestras/`
 
-## Decisiones pendientes de Juanjo
+## Pendiente de Juanjo
 
-1. **Anticipo si el cliente cancela** antes de publicar: devolución total, parcial según el trabajo hecho o ninguna.
-2. **Validez del presupuesto:** la plantilla anterior decía 15 días y el generador automático dice 30.
-3. **Recordatorios:** la guía anterior decía uno el día 2 y archivar el día 7; el seguimiento automático propone dos, los días 3 y 10.
-4. **Reserva directa que no cabe en el plan:** ofrecer el cambio de plan o un extra, y si se devuelve todo cuando el cliente no acepta.
-5. **Cliente que deja de responder** con la web a medias: cuánto se espera y qué pasa después.
-6. **Transferencia:** si se sigue ofreciendo como alternativa a la tarjeta.
-7. **Factura:** quién la emite y cuándo la recibe el cliente.
+Qué ocurre con el anticipo de una reserva directa cuando el cliente rechaza otro plan o un extra e Ideark no puede entregar lo reservado.
+
+La web dice que lo que no cabe en el plan se presupuesta antes de contratar, y la página de reserva no avisa de que el anticipo no se devuelve.
 
 Este kit no sustituye un contrato revisado por un profesional. Está pensado para clientes que contratan para su negocio.

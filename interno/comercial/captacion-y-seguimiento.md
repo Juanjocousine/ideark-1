@@ -15,9 +15,9 @@ Correo o WhatsApp a empresas sacadas de un directorio. Mensajes ocultando que es
 Los mensajes están en `kit-cierre.md`.
 
 En menos de 24 h: propuesta con el plan, el 50 % y el 50 %, y el enlace a la demo del oficio. Start y Business pueden reservarse directamente en la web; Premium va siempre con presupuesto.
-Recordatorios: calendario pendiente de decidir. No se insiste.
+Días 3 y 10: un recordatorio cada día si no ha contestado. Después no se insiste.
 
-Cuando el pago del 50 % consta cobrado en Stripe, se pide el material. El pago se anota en el panel.
+Cuando el pago del 50 % consta cobrado en Stripe o en el banco, se envía la factura por correo y se pide el material. El pago se anota en el panel.
 
 ## Fidelización
 

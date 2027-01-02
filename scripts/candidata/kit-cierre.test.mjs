@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { PLANES } from '../fabrica/comun.mjs';
+import { PLAZOS } from '../alta/seguimiento.mjs';
 import { conIva } from '../../netlify/functions/_lib/pagos.mjs';
 
 const raiz = new URL('../../', import.meta.url);
@@ -25,7 +26,11 @@ test('kit de cierre: las cifras coinciden con las tarifas y con lo que cobra la 
   for (const [n, x] of [['Start', p[0]], ['Business', p[1]]]) assert.ok(kit.includes(`| ${n} | ${eur(conIva(x.a / 2) + conIva(x.m))} | ${eur(conIva(x.a / 2) + conIva(x.y))} |`), n);
 });
 
-test('kit de cierre: las demos existen y cada decisión marcada está en la lista', () => {
+test('kit de cierre: las demos existen y recoge las condiciones fijadas', () => {
   for (const [d] of kit.matchAll(/\/demos\/[a-z/-]+/g)) assert.ok(fs.existsSync(new URL('.' + d + 'index.html', raiz)), d);
-  for (const [, n] of kit.matchAll(/DECIDIR (\d)/g)) assert.match(kit.split('## Decisiones')[1], new RegExp(`^${n}\\. `, 'm'));
+  assert.doesNotMatch(kit, /DECIDIR/);
+  const presupuesto = kit.split('## 2B.')[1].split('## 3.')[0];
+  assert.ok(presupuesto.indexOf('el anticipo no se devuelve') > 0 && presupuesto.indexOf('el anticipo no se devuelve') < presupuesto.indexOf('Acepto el presupuesto'));
+  assert.match(presupuesto, new RegExp(`Validez: ${PLAZOS.validez} días`));
+  assert.match(kit, new RegExp(`Día ${PLAZOS.primerRecordatorio}:`)); assert.match(kit, new RegExp(`Día ${PLAZOS.segundoRecordatorio},`));
 });
