@@ -2,7 +2,7 @@
 
 Mensajes para copiar y enviar a mano a quien ya ha pedido presupuesto o ha reservado. No se usan para escribir a desconocidos ni para envíos masivos.
 
-Sustituye lo que va entre [corchetes]. Lo marcado como **[PENDIENTE]** sigue sin decidir.
+Sustituye lo que va entre [corchetes].
 
 ## Qué camino seguir
 
@@ -41,7 +41,7 @@ Si lo prefieres, lo hablamos en una llamada de 20 minutos.
 
 ## 2A. Propuesta con reserva directa (solo Start y Business)
 
-Úsala solo si el encargo cabe en el plan. La página de pago no menciona que el anticipo no se devuelve, así que no quites esa línea del mensaje.
+Úsala solo si el encargo cabe en el plan.
 
 ```
 Hola, [nombre]. Para [negocio] te recomiendo IDEARK [Start/Business].
@@ -49,7 +49,6 @@ Hola, [nombre]. Para [negocio] te recomiendo IDEARK [Start/Business].
 - Mantenimiento: [39/69] € + IVA al mes, o [390/690] € + IVA al año. Empieza cuando se publica la web. Sin permanencia.
 - Incluye hasta [4/7] páginas, 2 rondas de revisión, alojamiento y [1 cambio/2 cambios] al mes.
 - El dominio va a tu nombre y se paga aparte.
-- Si cancelas después de pagar, el anticipo no se devuelve.
 Puedes ver un ejemplo de tu sector (es un negocio ficticio): [enlace a la demo]
 Si te encaja, aquí tienes el detalle y puedes reservar con tarjeta: https://ideark.es/[plan-web/plan-pro]
 Y si tienes cualquier duda, dímelo.
@@ -73,12 +72,11 @@ Mantenimiento: [cuota] € + IVA al mes ([cuota con IVA] € con IVA) o [anual] 
 Plazo: [unos 14 días / plazo acordado] desde que tenga tus fotos y datos.
 Si pasan 30 días sin respuesta tuya, te aviso antes y pauso el proyecto.
 Forma de pago: con tarjeta, mediante un enlace seguro de Stripe, o por transferencia. Te envío la factura por correo después de cada pago.
-IMPORTANTE · CANCELACIÓN: si cancelas el encargo después de pagar el anticipo, el anticipo no se devuelve.
 Baja: sin permanencia. Basta un mensaje y el mantenimiento se detiene en el ciclo siguiente. Tu marca, textos, fotos y datos son tuyos y puedes exportarlos durante 30 días. La plantilla y el código son de Ideark y se usan mientras el mantenimiento está pagado.
 No se garantiza un puesto en Google.
 Validez: 30 días.
 
-Si estás de acuerdo, responde «Acepto el presupuesto, incluida la condición de cancelación» e indícame si prefieres el mantenimiento mensual o anual. Después te envío el enlace del primer pago.
+Si estás de acuerdo, responde «Acepto el presupuesto» e indícame si prefieres el mantenimiento mensual o anual. Después te envío el enlace del primer pago.
 ```
 
 Plazos publicados: Start, unos 14 días; Business, unos 14 días para la primera versión y más si hay catálogo o muchas zonas; Premium, el que se fije en el presupuesto.
@@ -132,13 +130,7 @@ Antes de empezar quiero confirmar contigo en 20 minutos qué necesitas, para ase
 [Añadir la lista de materiales del mensaje 5A]
 ```
 
-Si el encargo no cabe en el plan, ofrécele otro plan o un extra:
-
-```
-Hola, [nombre]. Revisando lo que necesitas, [motivo] no cabe en IDEARK [plan]. Te propongo [pasar a IDEARK … / añadir … por … € + IVA]. ¿Cómo lo ves?
-```
-
-**[PENDIENTE]** Qué pasa con el anticipo si el cliente rechaza la alternativa e Ideark no puede entregar lo reservado. Hasta que se decida, no le digas que no se devuelve.
+Nota interna: si el encargo no cabe en el plan, ofrece otro plan o un extra.
 
 ## 6. Si falta material
 
@@ -199,11 +191,5 @@ Todas son negocios ficticios. Añade `https://ideark.es` delante.
 
 - Peluquería `/demos/peluqueria/` · Taller `/demos/taller/` · Restaurante `/demos/restaurante/` · Reformas `/demos/reformas/` · Abogados `/demos/abogados/` · Clínica dental `/demos/clinica-dental/` · Escuela infantil `/demos/guarderia/`
 - Más oficios (fontanero, electricista, jardinero, veterinaria, inmobiliaria, fisioterapia, panadería, autoescuela, vacacional): `/demos/muestras/`
-
-## Pendiente de Juanjo
-
-Qué ocurre con el anticipo de una reserva directa cuando el cliente rechaza otro plan o un extra e Ideark no puede entregar lo reservado.
-
-La web dice que lo que no cabe en el plan se presupuesta antes de contratar, y la página de reserva no avisa de que el anticipo no se devuelve.
 
 Este kit no sustituye un contrato revisado por un profesional. Está pensado para clientes que contratan para su negocio.

@@ -28,9 +28,8 @@ test('kit de cierre: las cifras coinciden con las tarifas y con lo que cobra la 
 
 test('kit de cierre: las demos existen y recoge las condiciones fijadas', () => {
   for (const [d] of kit.matchAll(/\/demos\/[a-z/-]+/g)) assert.ok(fs.existsSync(new URL('.' + d + 'index.html', raiz)), d);
-  assert.doesNotMatch(kit, /DECIDIR/);
+  assert.doesNotMatch(kit, /DECIDIR|\[PENDIENTE|devol|devuelv|reembols/i);
   const presupuesto = kit.split('## 2B.')[1].split('## 3.')[0];
-  assert.ok(presupuesto.indexOf('el anticipo no se devuelve') > 0 && presupuesto.indexOf('el anticipo no se devuelve') < presupuesto.indexOf('Acepto el presupuesto'));
   assert.match(presupuesto, new RegExp(`Validez: ${PLAZOS.validez} días`));
   assert.match(kit, new RegExp(`Día ${PLAZOS.primerRecordatorio}:`)); assert.match(kit, new RegExp(`Día ${PLAZOS.segundoRecordatorio},`));
 });

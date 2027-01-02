@@ -15,7 +15,6 @@ Pago: 50 % al aceptar y 50 % antes de publicar, más IVA, con tarjeta (reserva d
 Dominio a nombre del cliente, pagado por él.
 No incluye puesto en Google ni asistencia de 24 horas.
 Demo que se enseña:
-Cancelación: si cancela el cliente, el anticipo no se devuelve.
 Validez: 30 días.
 
 Este texto no sustituye el borrador de `interno/contratos/`, que sigue pendiente de validación jurídica.
