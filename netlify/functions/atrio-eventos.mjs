@@ -31,12 +31,14 @@ async function lista(ruta) {
   }
 }
 const deIdeark = (f) => datosDe(f).negocio === NEGOCIO && datosDe(f).referencia && f.amount_paid > 0 && f.status_transitions?.paid_at;
+// Atrio cuenta en euros. Si aparece otra moneda se para todo y se avisa, en vez de sumarla como si fueran euros
+const enEuros = (x) => { if (x.currency !== 'eur') throw new Error('Moneda distinta del euro en ' + x.id); return true; };
 async function devoluciones(seg) {
   const hechas = (await lista('refunds?limit=100&created[gte]=' + seg)).filter((r) => r.status === 'succeeded' && r.payment_intent && r.amount > 0), eventos = [];
   for (const r of hechas) {
     const p = await stripe('invoice_payments?limit=1&payment[type]=payment_intent&payment[payment_intent]=' + encodeURIComponent(r.payment_intent) + '&expand[]=data.invoice');
     const f = p.data[0]?.invoice;
-    if (f && typeof f === 'object' && deIdeark(f)) eventos.push(eventoDevolucion(r, f));
+    if (f && typeof f === 'object' && deIdeark(f) && enEuros(f) && enEuros(r)) eventos.push(eventoDevolucion(r, f));
     else console.log('Devolución que no es de un cobro de la web de Ideark:', r.id);
   }
   return eventos;
@@ -52,7 +54,7 @@ export const handler = async (event) => {
   try {
     const seg = Math.floor(Date.parse(desde) / 1000);
     const [facturas, devueltas] = await Promise.all([lista('invoices?status=paid&limit=100&created[gte]=' + (seg - MARGEN)), devoluciones(seg)]);
-    const eventos = [...facturas.filter(deIdeark).map(evento), ...devueltas].filter((e) => e.fecha >= desde).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+    const eventos = [...facturas.filter((f) => deIdeark(f) && enEuros(f)).map(evento), ...devueltas].filter((e) => e.fecha >= desde).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
     return json(200, { ok: true, contrato: 'ideark.actividad.v1', eventos, mas: false, siguiente: eventos.length ? eventos[eventos.length - 1].fecha : desde });
   } catch (e) { console.log('Error atrio-eventos:', e.message); return json(500, { error: 'Error interno' }); }
 };
