@@ -68,6 +68,14 @@ test('enlaces tocados, caducados o de otra clave no valen', async () => {
   const ahora = Date.now; Date.now = () => ahora() + 31 * 864e5; try { assert.match((await post({ accion: 'ver', e: t })).error, /caducado/); } finally { Date.now = ahora; }
   process.env.IDEARK_PAGOS_SECRETO = 'z'.repeat(40); assert.equal((await post({ accion: 'ver', e: t })).s, 400);
 });
+test('la web de pruebas solo se usa con clave de prueba', async () => {
+  process.env.IDEARK_BASE = 'https://pagos--ideark-business-preview.netlify.app';
+  try {
+    assert.ok((await enlace()).enlace.startsWith(process.env.IDEARK_BASE + '/pagar#e='));
+    process.env.STRIPE_SECRET_KEY = 'sk_live_x'; assert.ok((await enlace()).enlace.startsWith('https://ideark.es/pagar#e='));
+    process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.IDEARK_BASE = 'https://otro.test'; assert.ok((await enlace()).enlace.startsWith('https://ideark.es/'));
+  } finally { delete process.env.IDEARK_BASE; }
+});
 test('solo Juanjo crea enlaces, y con importes con sentido', async () => {
   assert.equal((await post({ accion: 'crear-enlace', concepto: 'Algo', ahora: 1000, cuota: 0 })).s, 401);
   assert.equal((await post({ accion: 'crear-enlace', concepto: 'Algo', ahora: 1000, cuota: 0 }, { 'x-ideark-clave': 'mala' })).s, 401);

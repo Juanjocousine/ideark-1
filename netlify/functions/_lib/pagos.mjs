@@ -3,7 +3,8 @@
 // La cuenta de Stripe es la misma que la de Multiservicios: todo lo de Ideark lleva metadata negocio=ideark para distinguirlo.
 import crypto from 'node:crypto';
 
-export const BASE = 'https://ideark.es';
+// Con clave de prueba se puede volver a la web de pruebas (IDEARK_BASE); con la real, siempre a ideark.es
+const base = (env = process.env) => enPrueba(env) && /^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(env.IDEARK_BASE || '') ? env.IDEARK_BASE : 'https://ideark.es';
 export const NEGOCIO = 'ideark';
 export const IVA = 0.21;
 // Tarifas publicadas en /plan-web, /plan-pro y /plan-premium, en céntimos y sin IVA. Premium es «desde»: va con presupuesto.
@@ -33,7 +34,7 @@ export function crearEnlace({ concepto, ahora, cuota, periodo }) {
   if (cuota && !['mes', 'anio'].includes(periodo)) return { error: 'Elige si la cuota es al mes o al año' };
   const r = referencia(), e = Math.floor(Date.now() / 1000) + DIAS_ENLACE * 86400;
   const datos = Buffer.from(JSON.stringify({ r, c, a: ahora, m: cuota, p: cuota ? periodo : '', e })).toString('base64url');
-  return { enlace: BASE + '/pagar#e=' + datos + '.' + firma(datos), referencia: r };
+  return { enlace: base() + '/pagar#e=' + datos + '.' + firma(datos), referencia: r };
 }
 // → { ref, concepto, ahora, cuota, periodo } o { error }
 export function leerEnlace(t) {
@@ -90,6 +91,6 @@ export async function crearSesion(p) {
     ...(p.cuota ? { subscription_data: { metadata, description: descripcion.slice(0, 500) } }
       : { customer_creation: 'always', payment_intent_data: { description: descripcion, metadata }, invoice_creation: { enabled: true, invoice_data: { description: descripcion, metadata } } }),
     billing_address_collection: 'required', phone_number_collection: { enabled: true }, tax_id_collection: { enabled: true, required: 'if_supported' },
-    success_url: BASE + '/pago-recibido?ref=' + p.ref, cancel_url: BASE + p.volver,
+    success_url: base() + '/pago-recibido?ref=' + p.ref, cancel_url: base() + p.volver,
   }, 'ideark-' + p.ref + '-' + hora);   // dos pulsaciones seguidas abren la misma página de pago: por eso todo lo enviado debe ser idéntico
 }
