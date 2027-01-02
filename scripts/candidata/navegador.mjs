@@ -69,7 +69,7 @@ for (const [nombre, width, height] of [['escritorio', 1440, 900], ['movil', 390,
   await aceptar(); await p.waitForURL('**/__sim/pago/**'); assert.equal(p.url(), primera);
   await p.click('text=Simular tarjeta rechazada'); await p.locator('[role=alert]').waitFor();
   await p.click('button[value=pagar]'); await titulo('Pago confirmado'); await p.locator('#material').waitFor(); await cabe(); await cap('confirmado');
-  const ref = new URL(p.url()).searchParams.get('ref');
+  const vuelta = p.url(), ref = new URL(vuelta).searchParams.get('ref');
   await p.reload(); await titulo('Pago confirmado');
   assert.match(p.url(), /sesion=cs_test_/);
   ok('pago: tarjeta rechazada, confirmación y recarga');
@@ -78,7 +78,7 @@ for (const [nombre, width, height] of [['escritorio', 1440, 900], ['movil', 390,
   await p.goto(B + '/pagar?plan=business'); await aceptar(); await p.click('#otra'); await titulo('Reserva IDEARK Business');
   await aceptar(); await p.waitForURL('**/__sim/pago/**'); assert.notEqual(p.url(), primera);
   ok('reserva: el reintento reutiliza la sesión y una pagada no se repite');
-  await ctl('stripe=1'); await p.reload(); await titulo('No hemos podido comprobar'); await ctl('stripe=0'); await p.click('#comprobar'); await titulo('Pago confirmado');
+  await ctl('stripe=1'); await p.goto(vuelta); await titulo('No hemos podido comprobar'); await ctl('stripe=0'); await p.click('#comprobar'); await titulo('Pago confirmado');
   await p.goto(B + '/pago-recibido'); await titulo('No encontramos');
   await p.goto(B + '/pago-recibido?ref=IDK-AAAAAAAA'); await titulo('Aún no vemos'); assert.ok(await p.locator('#siguiente').isHidden()); await cap('sin-confirmar');
   await p.goto(B + '/pagar?plan=start'); await aceptar(); await p.click('text=Simular pago pendiente'); await titulo('procesando'); assert.ok(await p.locator('#siguiente').isHidden());
