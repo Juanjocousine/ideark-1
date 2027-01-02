@@ -18,6 +18,8 @@ Para encenderlo, en este orden:
 
 Opcionales: `STRIPE_IVA_ID` (tipo de IVA del 21 % creado en Stripe como «no incluido», para que el recibo lo desglose; si no es así, no se cobra) y `ATRIO_EVENTOS_CLAVE` (32 o más, para ver los cobros en Atrio).
 
+Devoluciones (decidido por Juanjo el 02/01/2027): si el cliente se equivoca o se arrepiente, se devuelve descontando las comisiones del cobro. La página de pago lo dice antes de pagar. En Stripe: abrir el pago, «Reembolsar» y poner el importe menos la comisión que aparece en ese pago. Pendiente de revisión jurídica.
+
 Para apagarlo: quitar `IDEARK_PAGOS`. El botón desaparece. Las cuotas ya activas se cancelan en Stripe.
 
 Antes de la clave real, preguntar a la gestoría: si el documento de Stripe vale como factura o la emite ella, qué serie usar y si algún cliente debe retener IRPF. Las condiciones del contrato siguen sin validar.
