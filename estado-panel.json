@@ -10,12 +10,13 @@
         "Página privada para crear enlaces de pago de cualquier importe, con o sin cuota.",
         "Cada pago queda marcado como Ideark, separado de los contactos de Multiservicios.",
         "Reserva de Start pagada en la web de pruebas con la cuenta de Stripe en modo de prueba: 120,40 €, marcada como Ideark.",
-        "Enlace con cuota pagado en modo de prueba: 167,59 € y cuota activa de 47,19 € al mes. El enlace ya no se puede pagar otra vez."
+        "Enlace con cuota pagado en modo de prueba: 167,59 € y cuota activa de 47,19 € al mes. El enlace ya no se puede pagar otra vez.",
+        "Cuenta de Stripe propia de Ideark enviada a verificar por Juanjo y abierta en modo real. Extracto: IDEARK.ES."
       ],
       "pendiente": [
-        "Abrir una cuenta de Stripe propia para Ideark, para que el extracto y las facturas lleven su nombre.",
+        "Comprobar que Stripe no pide más documentos.",
         "Preguntar a la gestoría por la factura y la serie.",
-        "Publicar en ideark.es y poner la clave real, cuando Juanjo lo decida."
+        "Publicar en ideark.es y poner la clave de la cuenta Ideark, cuando Juanjo lo decida."
       ],
       "nota": "La página de pago se presenta como Ideark. Sigue sin publicar en ideark.es."
     },

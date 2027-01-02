@@ -1,6 +1,6 @@
 // Pagos con tarjeta de Ideark por Stripe, sin librerías. Los precios salen siempre de aquí, nunca del navegador.
 // Apagado hasta poner en Netlify IDEARK_PAGOS=1, STRIPE_SECRET_KEY e IDEARK_PAGOS_SECRETO (32 caracteres o más).
-// La cuenta de Stripe es la misma que la de Multiservicios: todo lo de Ideark lleva metadata negocio=ideark para distinguirlo.
+// Ideark usa su propia cuenta de Stripe. Aun así, todo lleva metadata negocio=ideark para distinguirlo de Multiservicios.
 import crypto from 'node:crypto';
 
 // Con clave de prueba se puede volver a la web de pruebas (IDEARK_BASE); con la real, siempre a ideark.es
@@ -88,7 +88,7 @@ export async function crearSesion(p) {
   const descripcion = 'Ideark · ' + p.concepto + ' · ' + p.ref;
   return stripe('checkout/sessions', {
     mode: p.cuota ? 'subscription' : 'payment', line_items: lineas, client_reference_id: p.ref, metadata, locale: 'es',
-    // La cuenta se llama Multiservicios Sagunto: en la página de pago, el cliente ve Ideark
+    // El cliente ve Ideark en la página de pago aunque la cuenta tenga otro nombre
     branding_settings: { display_name: 'Ideark', icon: { type: 'url', url: 'https://ideark.es/android-chrome-512x512.png' }, background_color: '#0b1120', button_color: '#00e5ff' },
     ...(p.cuota ? { subscription_data: { metadata, description: descripcion.slice(0, 500) } }
       : { customer_creation: 'always', payment_intent_data: { description: descripcion, metadata }, invoice_creation: { enabled: true, invoice_data: { description: descripcion, metadata } } }),
