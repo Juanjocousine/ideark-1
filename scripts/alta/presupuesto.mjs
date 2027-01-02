@@ -122,11 +122,11 @@ export function prepararAlta(entrada, op = {}) {
     faltan.push("qué necesita exactamente y para cuándo");
   } else {
     const p = PLANES[plan];
-    alta = p.alta; mes = p.mes; cerrado = plan === "IDEARK Start";
+    alta = p.alta; mes = p.mes; cerrado = plan !== "IDEARK Premium";   // Start y Business: alta fija
     lineas.push(`${plan}: ${cerrado ? "" : "desde "}${dinero(alta)} de alta + ${dinero(mes)} al mes (o ${dinero(p.ano)} al año), sin IVA.`);
     lineas.push(`Con IVA: ${dinero(conIva(alta))} de alta y ${dinero(conIva(mes))} al mes.`);
     lineas.push(`Incluye hasta ${p.paginas} páginas, ${p.rondas} rondas de revisión y ${p.cambios === 1 ? "un cambio menor" : `${p.cambios} cambios menores`} al mes de 15 minutos, no acumulables.`);
-    if (plan !== "IDEARK Start") { lineas.push("El precio cerrado depende de las zonas y oficios: se confirma por escrito antes de empezar."); faltan.push("municipios y oficios que quiere posicionar"); }
+    if (plan !== "IDEARK Start") { lineas.push(cerrado ? `Precio cerrado hasta ${p.paginas} páginas. Cada página de más se presupuesta aparte antes de empezar.` : "El precio cerrado depende de las zonas y oficios: se confirma por escrito antes de empezar."); faltan.push("municipios y oficios que quiere posicionar"); }
     if (plan !== "IDEARK Start") lineas.push("Pago del alta: 50 % al contratar y 50 % antes de publicar.");
     lineas.push("El dominio se registra a nombre del cliente y se factura aparte. Sin permanencia y sin puesto garantizado en Google.");
     lineas.push("Plazo: unos 14 días desde que tengamos fotos, teléfono y zona.");

@@ -11,7 +11,7 @@ Un cambio menor son 15 minutos (8,75 € de coste) y no se acumula.
 | Start, alta | 199 € | 4 h | 140 € | 0 | 29,6 % | 14,75 € |
 | Start, mes | 39 € | 0,25 h | 8,75 € | 2 € | 72,4 % | 7,06 € |
 | Start, año | 390 € | 3 h | 105 € | 24 € | 66,9 % | 65,25 € |
-| Business, alta | 499 € | 8 h | 280 € | 0 | 43,9 % | 54,75 € |
+| Business, alta (fija) | 499 € | 8 h | 280 € | 0 | 43,9 % | 54,75 € |
 | Business, mes | 69 € | 0,5 h | 17,50 € | 2 € | 71,7 % | 12,38 € |
 | Business, año | 690 € | 6 h | 210 € | 24 € | 66,1 % | 114 € |
 | Premium, alta | 899 € | 15 h | 525 € | 0 | 41,6 % | 93,50 € |
