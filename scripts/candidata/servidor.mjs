@@ -73,6 +73,6 @@ http.createServer(async (req, res) => {
   const ext = path.extname(f);
   if (ext === '.html') return enviar(200, fs.readFileSync(f, 'utf8').replace(/<body[^>]*>/, (b) => b + banda));
   // El cliente solo acepta checkout.stripe.com; en el ensayo se desvía al simulador.
-  if (p === '/js/pagar.js') return enviar(200, fs.readFileSync(f, 'utf8').replace("location.href = d.url;", "location.href = d.url.replace('https://checkout.stripe.com/c/pay/', '/__sim/pago/');").replace('/^https:\\/\\/checkout\\.stripe\\.com\\//', '/\\/__sim\\/pago\\//'), 'text/javascript');
+  if (p === '/js/pagar.js') return enviar(200, fs.readFileSync(f, 'utf8').replace("location.href = d.url;", "location.href = d.url.replace('https://checkout.stripe.com/c/pay/', '/__sim/pago/');"), 'text/javascript');
   enviar(200, fs.readFileSync(f), tipos[ext] || 'application/octet-stream');
 }).listen(puerto, '127.0.0.1', () => console.log('Ensayo local en ' + aqui + '/'));

@@ -16,5 +16,3 @@ Prueba en navegador (Chrome y `playwright-core`):
 node scripts/candidata/servidor.mjs 5197 &
 PLAYWRIGHT=/ruta/a/playwright-core/index.mjs CHROME=/ruta/a/chrome node scripts/candidata/navegador.mjs http://127.0.0.1:5197
 ```
-
-Las pruebas marcadas `todo` recogen carencias conocidas del backend de pagos.

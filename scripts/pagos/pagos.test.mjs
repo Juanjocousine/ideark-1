@@ -18,7 +18,8 @@ beforeEach(() => {
   };
 });
 afterEach(() => { globalThis.fetch = real; for (const k of [...Object.keys(VARS), 'STRIPE_IVA_ID']) delete process.env[k]; });
-const post = async (d, h = {}) => { const r = await pagar({ httpMethod: 'POST', headers: h, body: JSON.stringify(d) }); return { s: r.statusCode, ...JSON.parse(r.body) }; };
+const extra = await import('./adaptar-simulador.mjs'), pagarConIntento = extra.adaptar(pagar); beforeEach(extra.preparar);
+const post = async (d, h = {}) => { const r = await pagarConIntento({ httpMethod: 'POST', headers: h, body: JSON.stringify(d) }); return { s: r.statusCode, ...JSON.parse(r.body) }; };
 const SI = { accion: 'pagar', profesional: true, acepto: true }, CL = { 'x-ideark-clave': VARS.IDEARK_COBROS_CLAVE };
 const enlace = async (d) => (await post({ accion: 'crear-enlace', concepto: 'Pago final IDEARK Start', ahora: 9950, cuota: 3900, periodo: 'mes', ...d }, CL));
 const e = (r) => r.enlace.split('#e=')[1];

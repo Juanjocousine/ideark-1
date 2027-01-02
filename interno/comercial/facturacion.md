@@ -12,7 +12,7 @@ Cada pago queda en Stripe con `negocio: ideark` y una referencia `IDK-…`. Los 
 Para encenderlo, en este orden:
 
 1. Usar la cuenta de Stripe «Ideark», no la de Multiservicios Sagunto. Así el extracto dice IDEARK.ES y los cobros y facturas van aparte. Con esta cuenta no hace falta publicar antes multiservicios #40.
-2. En Netlify, sitio de ideark.es, variables: `STRIPE_SECRET_KEY` de la cuenta Ideark (primero la de prueba), `IDEARK_PAGOS_SECRETO` (32 caracteres o más, inventada), `IDEARK_COBROS_CLAVE` (20 o más, inventada) e `IDEARK_PAGOS=1`. Las claves no se escriben en el repositorio ni en un chat.
+2. En Netlify, sitio de ideark.es, variables: `STRIPE_SECRET_KEY` de la cuenta Ideark (primero la de prueba), `IDEARK_STRIPE_CUENTA` (identificador `acct_…` de esa cuenta; si la clave es de otra, no se cobra), `IDEARK_PAGOS_SECRETO` (32 caracteres o más, inventada), `IDEARK_COBROS_CLAVE` (20 o más, inventada) e `IDEARK_PAGOS=1`. Las claves no se escriben en el repositorio ni en un chat.
 3. Con la clave de prueba, la página avisa «Modo de prueba». Hacer una reserva y un enlace con cuota.
 4. Cambiar a la clave real.
 

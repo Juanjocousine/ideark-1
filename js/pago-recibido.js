@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var ref = new URLSearchParams(location.search).get('ref') || '', intentos = 0, reloj;
+  var q = new URLSearchParams(location.search), ref = q.get('ref') || '', sesion = q.get('sesion') || '', intentos = 0, reloj;
   var eur = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€'; };
   function pinta(t, m, otraVez) {
     $('titulo').textContent = t; document.title = t + ' | Ideark'; $('intro').textContent = m;
@@ -16,7 +16,7 @@
   function comprobar() {
     clearTimeout(reloj); intentos++;
     pinta('Comprobando tu pago…', 'Un momento, lo estamos consultando con Stripe.');
-    fetch('/.netlify/functions/estado-pago?ref=' + ref, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/.netlify/functions/estado-pago?ref=' + ref + (sesion ? '&sesion=' + encodeURIComponent(sesion) : ''), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       $('prueba').hidden = d.prueba !== true;
       if (d.estado === 'pagado') {
         pinta('Pago confirmado', 'Hemos recibido ' + eur(d.total) + ', IVA incluido, por «' + d.concepto + '».' + (d.cuota ? ' Tu cuota de mantenimiento ya está activa.' : ''));

@@ -1,5 +1,5 @@
 // Stripe fingido en memoria para ensayar el recorrido. No sale a la red ni usa claves reales.
-export const ENTORNO = { IDEARK_PAGOS: '1', STRIPE_SECRET_KEY: 'sk_test_simulada', IDEARK_PAGOS_SECRETO: 'secreto-simulado-'.repeat(3), IDEARK_COBROS_CLAVE: 'clave-simulada-solo-local', ATRIO_EVENTOS_CLAVE: 'atrio-simulado-'.repeat(3) };
+export const ENTORNO = { IDEARK_PAGOS: '1', STRIPE_SECRET_KEY: 'sk_test_simulada', IDEARK_STRIPE_CUENTA: 'acct_idearksim', IDEARK_PAGOS_SECRETO: 'secreto-simulado-'.repeat(3), IDEARK_COBROS_CLAVE: 'clave-simulada-solo-local', ATRIO_EVENTOS_CLAVE: 'atrio-simulado-'.repeat(3) };
 
 function deshacer(body) {
   const out = {};
@@ -11,27 +11,31 @@ function deshacer(body) {
 }
 
 export function crearStripe() {
-  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0 };
+  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0, cuenta: 'acct_idearksim', retrasoBusqueda: false };
   st.fetch = async (url, o = {}) => {
     const u = new URL(url);
     if (u.host !== 'api.stripe.com') throw new Error('El simulador no sale a la red: ' + u.host);
     st.llamadas++;
     if (st.caido) return Response.json({ error: { message: 'caído' } }, { status: 500 });
     const ruta = u.pathname.replace('/v1/', '');
+    if (ruta === 'account') return Response.json({ id: st.cuenta });
+    const una = ruta.match(/^checkout\/sessions\/(.+)$/);
+    if (una) { const s = st.buscar(una[1]); return s ? Response.json(s) : Response.json({ error: { message: 'No such session' } }, { status: 404 }); }
     if (ruta === 'checkout/sessions' && o.method === 'POST') {
-      const k = o.headers['Idempotency-Key'];
-      if (st.idem.has(k)) return Response.json(st.idem.get(k));
+      const k = o.headers['Idempotency-Key'], previa = st.idem.get(k);
+      if (previa) return previa.body === o.body ? Response.json(previa.s) : Response.json({ error: { message: 'idempotency' } }, { status: 400 });
       const d = deshacer(o.body), id = 'cs_test_sim' + (st.sesiones.length + 1);
       const lineas = Object.values(d.line_items);
       const s = { id, url: 'https://checkout.stripe.com/c/pay/' + id, status: 'open', payment_status: 'unpaid', livemode: false, mode: d.mode, currency: lineas[0].price_data.currency,
         amount_total: lineas.reduce((t, l) => t + Number(l.price_data.unit_amount) * (l.tax_rates ? 1.21 : 1), 0), client_reference_id: d.client_reference_id, metadata: d.metadata,
-        success_url: d.success_url, cancel_url: d.cancel_url, created: Math.floor(Date.now() / 1000), lineas, d };
+        success_url: d.success_url.replace('{CHECKOUT_SESSION_ID}', id), cancel_url: d.cancel_url.replace('{CHECKOUT_SESSION_ID}', id), created: Math.floor(Date.now() / 1000), lineas, d };
       s.amount_total = Math.round(s.amount_total);
-      st.sesiones.unshift(s); st.idem.set(k, s);
+      st.sesiones.unshift(s); st.idem.set(k, { body: o.body, s: structuredClone(s) });
       return Response.json(s);
     }
-    if (ruta === 'checkout/sessions') return Response.json({ data: st.sesiones.slice(0, 100), has_more: false });
+    if (ruta === 'checkout/sessions') return Response.json({ data: st.sesiones.filter((s) => s.created >= Number(u.searchParams.get('created[gte]') || 0)).slice(0, 100), has_more: false });
     if (ruta.endsWith('/search')) {
+      if (st.retrasoBusqueda) return Response.json({ data: [] });
       const ref = (u.searchParams.get('query').match(/:'(.+)'/) || [])[1];
       return Response.json({ data: (ruta.startsWith('payment') ? st.pagos : st.cuotas).filter((x) => x.metadata.referencia === ref) });
     }
@@ -39,6 +43,7 @@ export function crearStripe() {
     return Response.json({ error: { message: 'ruta no simulada ' + ruta } }, { status: 404 });
   };
   st.buscar = (id) => st.sesiones.find((s) => s.id === id);
+  st.caducar = (id) => Object.assign(st.buscar(id), { status: 'expired', url: null });
   st.completar = (id, pagado = true) => {
     const s = st.buscar(id);
     if (s.status !== 'open') return s;

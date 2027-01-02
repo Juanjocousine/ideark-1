@@ -1,5 +1,5 @@
 // Pagos con tarjeta de Ideark por Stripe, sin librerías. Los precios salen siempre de aquí, nunca del navegador.
-// Apagado hasta poner en Netlify IDEARK_PAGOS=1, STRIPE_SECRET_KEY e IDEARK_PAGOS_SECRETO (32 caracteres o más).
+// Apagado hasta poner en Netlify IDEARK_PAGOS=1, STRIPE_SECRET_KEY, IDEARK_STRIPE_CUENTA (acct_…) e IDEARK_PAGOS_SECRETO (32 caracteres o más).
 // Ideark usa su propia cuenta de Stripe. Aun así, todo lleva metadata negocio=ideark para distinguirlo de Multiservicios.
 import crypto from 'node:crypto';
 
@@ -15,7 +15,7 @@ export const PLANES = {
 const DIAS_ENLACE = 30, API = 'https://api.stripe.com/v1/', VERSION = '2026-05-27.dahlia';
 const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // el mismo que scripts/alta/cobros.mjs: sin letras que se confundan
 
-export const activo = (env = process.env) => env.IDEARK_PAGOS === '1' && !!env.STRIPE_SECRET_KEY && String(env.IDEARK_PAGOS_SECRETO || '').length >= 32;
+export const activo = (env = process.env) => env.IDEARK_PAGOS === '1' && /^[sr]k_(test|live)_/.test(env.STRIPE_SECRET_KEY || '') && /^acct_[A-Za-z0-9]+$/.test(env.IDEARK_STRIPE_CUENTA || '') && String(env.IDEARK_PAGOS_SECRETO || '').length >= 32;
 export const enPrueba = (env = process.env) => /^[sr]k_test_/.test(env.STRIPE_SECRET_KEY || '');
 export const conIva = (c) => c + Math.round(c * IVA);
 export const referencia = () => 'IDK-' + Array.from(crypto.randomBytes(8), (b) => ALFABETO[b % ALFABETO.length]).join('');
@@ -61,7 +61,7 @@ export async function stripe(ruta, datos, idempotencia) {
     body: datos ? form(datos) : undefined, signal: AbortSignal.timeout(9000),
   });
   const j = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error('Stripe ' + res.status + ': ' + (j.error?.message || '').slice(0, 200));
+  if (!res.ok) throw Object.assign(new Error('Stripe ' + res.status + ': ' + (j.error?.message || '').slice(0, 200)), { status: res.status });
   return j;
 }
 
@@ -78,10 +78,15 @@ function linea(nombre, cent, periodo) {
     ...(periodo ? { recurring: { interval: periodo === 'anio' ? 'year' : 'month' } } : {}), product_data: { name: nombre + (iva ? '' : ' (IVA incluido)') } } };
 }
 
+function cancelada(volver) {
+  const [ruta, ancla] = volver.split('#');
+  return ruta + (ruta.includes('?') ? '&' : '?') + 'cancelado=1&sesion={CHECKOUT_SESSION_ID}' + (ancla ? '#' + ancla : '');
+}
+
 // p = { ref, concepto, ahora, cuota, periodo, origen, volver }
-export async function crearSesion(p) {
+export async function crearSesion(p, clave) {
   const hora = Math.floor(Date.now() / 3600000);
-  const metadata = { negocio: NEGOCIO, referencia: p.ref, origen: p.origen, concepto: p.concepto, acepto: new Date(hora * 3600000).toISOString() };
+  const metadata = { negocio: NEGOCIO, referencia: p.ref, origen: p.origen, concepto: p.concepto, acepto: clave ? 'si' : new Date(hora * 3600000).toISOString() };   // con clave propia el envío no depende de la hora; la fecha es la de la sesión
   const lineas = [];
   if (p.ahora) lineas.push(linea(p.concepto, p.ahora));
   if (p.cuota) lineas.push(linea('Mantenimiento ' + (p.periodo === 'anio' ? 'anual' : 'mensual') + ' · ' + p.concepto, p.cuota, p.periodo));
@@ -93,6 +98,6 @@ export async function crearSesion(p) {
     ...(p.cuota ? { subscription_data: { metadata, description: descripcion.slice(0, 500) } }
       : { customer_creation: 'always', payment_intent_data: { description: descripcion, metadata }, invoice_creation: { enabled: true, invoice_data: { description: descripcion, metadata } } }),
     billing_address_collection: 'required', phone_number_collection: { enabled: true }, tax_id_collection: { enabled: true, required: 'if_supported' },
-    success_url: base() + '/pago-recibido?ref=' + p.ref, cancel_url: base() + p.volver,
-  }, 'ideark-' + p.ref + '-' + hora);   // dos pulsaciones seguidas abren la misma página de pago: por eso todo lo enviado debe ser idéntico
+    success_url: base() + '/pago-recibido?ref=' + p.ref + '&sesion={CHECKOUT_SESSION_ID}', cancel_url: base() + cancelada(p.volver),
+  }, clave || 'ideark-' + p.ref + '-' + hora);   // dos pulsaciones seguidas abren la misma página de pago: por eso todo lo enviado debe ser idéntico
 }

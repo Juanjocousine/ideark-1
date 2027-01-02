@@ -1,5 +1,4 @@
 // Recorrido comercial con Stripe simulado: node --test scripts/candidata/*.test.mjs
-// Las pruebas marcadas «todo» describen carencias conocidas del backend de pagos y no rompen la batería.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,7 +19,8 @@ beforeEach(() => { Object.assign(process.env, ENTORNO); delete process.env.STRIP
 const post = async (d, headers = {}) => { const r = await pagar({ httpMethod: 'POST', headers, body: JSON.stringify(d) }); return { s: r.statusCode, ...JSON.parse(r.body) }; };
 const ver = async (ref) => { const r = await estado({ httpMethod: 'GET', queryStringParameters: { ref } }); return { s: r.statusCode, ...JSON.parse(r.body) }; };
 const SI = { accion: 'pagar', profesional: true, acepto: true };
-const reservar = async (plan = 'start') => { await post({ ...SI, plan }); return st.sesiones[0]; };
+let n = 0; const intento = () => (++n).toString(16).padStart(32, '0');
+const reservar = async (plan = 'start') => { await post({ ...SI, plan, intento: intento() }); return st.sesiones[0]; };
 const enlace = async (d = {}) => { const r = await post({ accion: 'crear-enlace', concepto: 'Pago final IDEARK Start', ahora: 9950, cuota: 3900, periodo: 'mes', ...d }, { 'x-ideark-clave': ENTORNO.IDEARK_COBROS_CLAVE }); return { ...r, e: r.enlace.split('#e=')[1] }; };
 
 test('tarifas: catálogo, cobro y páginas publicadas coinciden', () => {
@@ -73,8 +73,9 @@ test('reserva: producto, euros, IVA y separación de Multiservicios', async () =
     assert.equal(s.lineas[0].price_data.product_data.name, `Reserva ${nombre} (50 % del alta) (IVA incluido)`);
     assert.equal(s.metadata.negocio, 'ideark'); assert.equal(s.d.payment_intent_data.metadata.negocio, 'ideark');
     assert.doesNotMatch(JSON.stringify(s.d), /multiservicios|envio_id/i);
-    assert.equal(s.cancel_url, 'https://ideark.es/pagar?plan=' + plan);
-    assert.equal(s.success_url, 'https://ideark.es/pago-recibido?ref=' + s.client_reference_id);
+    assert.equal(s.cancel_url, `https://ideark.es/pagar?plan=${plan}&cancelado=1&sesion=${s.id}`);
+    assert.match(s.d.success_url, /&sesion=\{CHECKOUT_SESSION_ID\}$/);
+    assert.equal(s.success_url, 'https://ideark.es/pago-recibido?ref=' + s.client_reference_id + '&sesion=' + s.id);
   }
 });
 
@@ -103,7 +104,7 @@ test('confirmación: rechaza otro negocio, otra moneda, otro importe u otro ento
 test('fallos: Stripe caído o pagos apagados nunca confirman', async () => {
   const s = await reservar(); st.completar(s.id);
   st.caido = true;
-  assert.equal((await post({ ...SI, plan: 'start' })).s, 503);
+  assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 503);
   assert.deepEqual(await ver(s.client_reference_id), { s: 503, estado: 'error' });
   delete process.env.IDEARK_PAGOS;
   assert.equal((await ver(s.client_reference_id)).estado, 'apagado');
@@ -132,15 +133,75 @@ test('la página de retorno no anuncia éxito en el HTML', () => {
   assert.doesNotMatch(leer('pago-recibido.html'), /Gracias, ya está|Pago recibido|Pago confirmado/);
 });
 
-test('carencia: reintentar una reserva web reutiliza la sesión', { todo: 'cada intento de reserva web crea otra referencia' }, async () => {
-  const a = await post({ ...SI, plan: 'start' }), b = await post({ ...SI, plan: 'start' });
+const sesion = async (q) => { const r = await estado({ httpMethod: 'GET', queryStringParameters: q }); return { s: r.statusCode, ...JSON.parse(r.body) }; };
+const masTarde = async (ms, fn) => { const ahora = Date.now; Date.now = () => ahora() + ms; try { return await fn(); } finally { Date.now = ahora; } };
+
+test('reserva: reintentos y peticiones simultáneas comparten sesión; otro intento es otra reserva', async () => {
+  const d = { ...SI, plan: 'start', intento: intento() };
+  const [a, b] = await Promise.all([post(d), post(d)]);
   assert.equal(a.url, b.url);
+  assert.equal((await masTarde(7200000, () => post(d))).url, a.url);
+  assert.equal(st.sesiones.length, 1);
+  assert.notEqual((await post({ ...d, intento: intento() })).url, a.url);
+  assert.notEqual((await post({ ...d, plan: 'business' })).url, a.url);
+  for (const i of [undefined, 'x', ['a'.repeat(32)]]) assert.equal((await post({ ...d, intento: i })).s, 400);
 });
-test('carencia: un enlace no abre dos sesiones al cambiar de hora', { todo: 'la clave de idempotencia cambia cada hora' }, async () => {
-  const l = await enlace(), ahora = Date.now;
-  const a = await post({ ...SI, e: l.e });
-  Date.now = () => ahora() + 3600000;
-  try { assert.equal((await post({ ...SI, e: l.e })).url, a.url); } finally { Date.now = ahora; }
+
+test('reserva pagada o pendiente no se cobra otra vez; una caducada se reabre', async () => {
+  for (const pagado of [true, false]) {
+    const d = { ...SI, plan: 'start', intento: intento() };
+    await post(d); const s = st.sesiones[0]; st.completar(s.id, pagado);
+    const r = await post(d);
+    assert.equal(r.s, 409); assert.equal(r.estado, `/pago-recibido?ref=${s.client_reference_id}&sesion=${s.id}`);
+  }
+  const d = { ...SI, plan: 'start', intento: intento() };
+  const a = await post(d); st.caducar(st.sesiones[0].id);
+  const b = await post(d); assert.equal(b.s, 200); assert.notEqual(b.url, a.url);
+  assert.equal((await post(d)).url, b.url);
+});
+
+test('enlace: una sola sesión aunque cambie la hora, y bloqueo aunque la búsqueda de Stripe vaya con retraso', async () => {
+  const l = await enlace();
+  const [a, b] = await Promise.all([post({ ...SI, e: l.e }), post({ ...SI, e: l.e })]);
+  assert.equal(a.url, b.url);
+  assert.equal((await masTarde(3600000, () => post({ ...SI, e: l.e }))).url, a.url);
+  assert.equal(st.sesiones.length, 1);
+  const s = st.sesiones[0];
+  assert.equal(s.cancel_url, `https://ideark.es/pagar?cancelado=1&sesion=${s.id}#e=${l.e}`);
+  st.completar(s.id); st.retrasoBusqueda = true;
+  assert.equal((await masTarde(20 * 864e5, () => post({ ...SI, e: l.e }))).s, 409);
+});
+
+test('confirmación por identificador de sesión', async () => {
+  const s = await reservar(), otra = await reservar('business');
+  assert.equal((await sesion({ sesion: s.id })).estado, 'abierto');
+  st.completar(s.id);
+  const r = await sesion({ ref: s.client_reference_id, sesion: s.id });
+  assert.deepEqual([r.estado, r.ref], ['pagado', s.client_reference_id]);
+  assert.equal((await sesion({ ref: otra.client_reference_id, sesion: s.id })).estado, 'desconocido');
+  assert.equal((await sesion({ sesion: 'cs_test_noexiste' })).estado, 'desconocido');
+  assert.equal((await sesion({ sesion: '../account' })).s, 400);
+  s.metadata.negocio = 'multiservicios';
+  assert.equal((await sesion({ sesion: s.id })).estado, 'desconocido');
+});
+
+test('cuenta: sin la cuenta esperada o con la clave de otra no se cobra', async () => {
+  const activo = async () => JSON.parse((await pagar({ httpMethod: 'GET' })).body).activo;
+  const l = await enlace(), s = await reservar(); st.completar(s.id);
+  assert.equal(await activo(), true);
+  process.env.STRIPE_SECRET_KEY = 'sk_test_otracuenta'; st.cuenta = 'acct_multiservicios';
+  assert.equal(await activo(), false);
+  assert.equal((await post({ accion: 'ver', plan: 'start' })).s, 503);
+  assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 503);
+  assert.equal((await post({ ...SI, e: l.e })).s, 503);
+  assert.equal((await post({ accion: 'crear-enlace', concepto: 'Algo', ahora: 1000, cuota: 0 }, { 'x-ideark-clave': ENTORNO.IDEARK_COBROS_CLAVE })).s, 503);
+  assert.equal((await sesion({ sesion: s.id })).estado, 'error');
+  assert.equal(st.sesiones.length, 1);
+  delete process.env.IDEARK_STRIPE_CUENTA;
+  assert.equal(await activo(), false);
+  assert.equal((await post({ ...SI, plan: 'start', intento: intento() })).s, 404);
+  Object.assign(process.env, ENTORNO, { STRIPE_SECRET_KEY: 'pk_test_x' });
+  assert.equal(await activo(), false);
 });
 
 test('oferta: las páginas públicas usan los nombres actuales de los planes', () => {
