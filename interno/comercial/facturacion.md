@@ -1,6 +1,30 @@
 # Facturación y seguimiento
 
-No hay otro CRM. La solicitud entra por el formulario `contacto-ideark` de Netlify o por WhatsApp 611 661 557. El presupuesto se manda por escrito. El 16/12/2026 Dirección aprobó cobrar las webs con el 50 % al aceptar y el 50 % antes de publicar, por transferencia y con la factura de la gestoría. Stripe y la domiciliación no se activan. Los borradores de `interno/contratos/` siguen sin validar y no se entregan al cliente.
+## Pago con tarjeta (preparado, apagado)
+
+Qué cobra:
+
+- Start y Business: botón «Reservar ahora» en su página. Cobra la mitad del alta. El resto y la cuota, con un enlace.
+- Todo lo demás (pago final, cuota, web a medida, chatbot): Juanjo crea el enlace en `ideark.es/cobros` con su clave. Caduca a los 30 días y no se puede pagar dos veces.
+
+Cada pago queda en Stripe con `negocio: ideark` y una referencia `IDK-…`. Los contactos de la red de oficios llevan `negocio: multiservicios`.
+
+Para encenderlo, en este orden:
+
+1. Publicar antes multiservicios #40. Sin eso, su aviso de Stripe da error con cada pago de Ideark.
+2. En Netlify, sitio de ideark.es, variables: `STRIPE_SECRET_KEY` (primero la de prueba), `IDEARK_PAGOS_SECRETO` (32 caracteres o más, inventada), `IDEARK_COBROS_CLAVE` (20 o más, inventada) e `IDEARK_PAGOS=1`. Las claves no se escriben en el repositorio ni en un chat.
+3. Con la clave de prueba, la página avisa «Modo de prueba». Hacer una reserva y un enlace con cuota.
+4. Cambiar a la clave real.
+
+Opcionales: `STRIPE_IVA_ID` (tipo de IVA del 21 % creado en Stripe como «no incluido», para que el recibo lo desglose) y `ATRIO_EVENTOS_CLAVE` (32 o más, para ver los cobros en Atrio).
+
+Para apagarlo: quitar `IDEARK_PAGOS`. El botón desaparece. Las cuotas ya activas se cancelan en Stripe.
+
+Antes de la clave real, preguntar a la gestoría: si el documento de Stripe vale como factura o la emite ella, qué serie usar y si algún cliente debe retener IRPF. Las condiciones del contrato siguen sin validar.
+
+## Forma de trabajo
+
+No hay otro CRM. La solicitud entra por el formulario `contacto-ideark` de Netlify o por WhatsApp 611 661 557. El presupuesto se manda por escrito. El 16/12/2026 Dirección aprobó cobrar las webs con el 50 % al aceptar y el 50 % antes de publicar, por transferencia y con la factura de la gestoría. El 02/01/2027 Juanjo decidió añadir el pago con tarjeta desde la web: está preparado y apagado (ver «Pago con tarjeta»). Los borradores de `interno/contratos/` siguen sin validar y no se entregan al cliente.
 
 Webs: 50 % al contratar y 50 % antes de publicar. La factura lleva el IVA aparte. El mantenimiento se factura desde la activación.
 
@@ -15,7 +39,7 @@ No se envían campañas ni mensajes masivos. Presupuesto de anuncios: 0 €.
 1. La solicitud entra por el formulario o por el WhatsApp 611 661 557. Se anota en el panel local, con nombre ficticio hasta que el cliente sea real.
 2. Se elige la demo del oficio y se confirma que el encargo cabe en las horas del plan. Dirección ha aprobado que lo que exceda Start se presupueste aparte o pase a Business antes de contratar.
 3. El presupuesto sale con la plantilla de `interno/comercial/presupuesto-plantilla.md`. El cliente lo acepta por escrito.
-4. La gestoría emite la factura del 50 % con el IVA añadido. El cliente paga por transferencia a la cuenta que indique la gestoría. Ideark no cobra con tarjeta ni domiciliación mientras eso no esté autorizado.
+4. La gestoría emite la factura del 50 % con el IVA añadido. El cliente paga por transferencia a la cuenta que indique la gestoría. Si el pago con tarjeta está encendido, puede pagar también por la web.
 5. Con el justificante, se piden los materiales y se construye la web dentro del tope de horas. El panel marca requisitos, material y revisión.
 6. El cliente revisa. Si pide algo fuera del cupo, se presupuesta a 60 €/hora.
 7. La gestoría emite el segundo 50 % y, pagado, se publica. Hasta entonces la web no sale.

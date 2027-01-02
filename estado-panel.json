@@ -1,8 +1,22 @@
 {
   "dominio": "ideark.es",
-  "estado": "Publicación autorizada de feature/ideark-50-salida en ideark.es.",
-  "actualizado": "2026-12-17",
+  "estado": "Pago con tarjeta preparado en una rama, apagado y sin publicar.",
+  "actualizado": "2027-01-02",
   "historial": [
+    {
+      "fecha": "2027-01-02",
+      "hecho": [
+        "Botón para reservar Start y Business pagando la mitad del alta con Stripe.",
+        "Página privada para crear enlaces de pago de cualquier importe, con o sin cuota.",
+        "Cada pago queda marcado como Ideark, separado de los contactos de Multiservicios."
+      ],
+      "pendiente": [
+        "Publicar antes el cambio de Multiservicios.",
+        "Poner las variables en Netlify y probar con la clave de prueba de Stripe.",
+        "Preguntar a la gestoría por la factura y la serie."
+      ],
+      "nota": "Probado con un Stripe simulado. Falta probarlo con la cuenta de Stripe."
+    },
     {
       "fecha": "2026-12-17",
       "hecho": [

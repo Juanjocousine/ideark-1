@@ -68,6 +68,7 @@
             .footer-grid{grid-template-columns:1fr 1fr}
         }
 
+            [hidden]{display:none!important}
     </style>
     <meta property="og:title" content="IDEARK Start: 199 € + 39 €/mes | Ideark">
     <meta property="og:description" content="199 € de alta y 39 €/mes, o 390 € al año. Hasta 4 páginas. Precios sin IVA.">
@@ -155,6 +156,7 @@
 
     <div class="btns">
         <a class="btn-p" href="#formulario">Pedir la Web básica</a>
+        <a class="btn-p" id="reservar" href="/pagar?plan=start" hidden>Reservar ahora · 99,50 € + IVA</a>
         <a class="btn-s" href="/plan-pro">Ver web a medida</a>
     </div>
 
@@ -259,5 +261,6 @@
     <script src="/js/chatbot-config-ideark.js" defer></script>
     <script src="/js/chatbot-oficio.js" defer></script>
 <script src="/js/movil.js" defer></script>
+    <script src="/js/reserva.js" defer></script>
 </body>
 </html>

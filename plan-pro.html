@@ -67,6 +67,7 @@
             .footer-grid{grid-template-columns:1fr 1fr}
         }
 
+            [hidden]{display:none!important}
     </style>
     <meta property="og:title" content="Web a medida y SEO local | Ideark">
     <meta property="og:description" content="Diseño propio, páginas de oficio y pueblo, y SEO local. Presupuesto por escrito en 24 h.">
@@ -137,6 +138,7 @@
 
     <div class="btns">
         <a class="btn-p" href="#formulario">Pedir presupuesto</a>
+        <a class="btn-p" id="reservar" href="/pagar?plan=business" hidden>Reservar ahora · 249,50 € + IVA</a>
         <a class="btn-s" href="/plan-web">Ver Web básica (199 €)</a>
     </div>
 
@@ -241,5 +243,6 @@ if(hamburger&&navLinks){
     <script src="/js/chatbot-config-ideark.js" defer></script>
     <script src="/js/chatbot-oficio.js" defer></script>
 <script src="/js/movil.js" defer></script>
+    <script src="/js/reserva.js" defer></script>
 </body>
 </html>

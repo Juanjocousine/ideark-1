@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const skipDir = new Set([".git", "dist", "node_modules", "propuesta", "interno", "scripts", "data", ".netlify", ".cursor"]);
+const skipDir = new Set([".git", "dist", "node_modules", "propuesta", "interno", "scripts", "netlify", "data", ".netlify", ".cursor"]);
 const skipFile = new Set(["estado-panel.json", "netlify.toml", "package.json", "package-lock.json"]);
 
 function allowed(name) {
