@@ -80,6 +80,10 @@
         .wa-float:hover{transform:scale(1.1)}
         @media(max-width:768px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);align-items:center;justify-content:center;gap:32px;z-index:99}.hamburger{display:block;z-index:101}.contacto-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.contact-info-card{position:static}}
     </style>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ideark.es/contacto">
+    <meta property="og:title" content="Contacto | Ideark — Presupuesto gratuito en 24 horas">
+    <meta property="og:description" content="Contacta con Ideark para solicitar presupuesto gratuito de tu web. Respondemos en menos de 24 horas. Sin compromiso.">
     <meta property="og:image" content="https://ideark.es/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -109,7 +113,7 @@
         </ul>
       </li>
       <li><a href="/sobre-mi">Sobre mí</a></li>
-      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/#precios">Precios</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contacto" aria-current="page">Contacto</a></li>
       <li><a class="i2-cta" href="#solicitud">Pedir presupuesto</a></li>
@@ -130,32 +134,32 @@
         <div class="contacto-grid">
             <div>
                 <h2 class="form-title">Solicita tu presupuesto gratuito</h2>
-                <p class="form-sub">Nombre, teléfono y ciudad. Te respondemos en menos de 24 horas. Precios + IVA. <span id="i2-calendar">Si hace falta una reunión, te enviamos el enlace de un calendario externo.</span></p>
+                <p class="form-sub">Nombre, teléfono y ciudad. Te respondemos en menos de 24 horas. Precios + IVA. <span id="i2-calendar"></span></p>
                 <form name="contacto-ideark" id="solicitud" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias">
                     <input type="hidden" name="form-name" value="contacto-ideark">
                     <input type="hidden" name="origen" value="/contacto">
-                    <p style="display:none"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                    <p style="display:none"><label for="nombre">No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Nombre</label>
-                            <input type="text" name="nombre" placeholder="Tu nombre" required>
+                            <input id="nombre" type="text" name="nombre" autocomplete="name" placeholder="Tu nombre" required>
                         </div>
                         <div class="form-group">
-                            <label>Teléfono</label>
-                            <input type="tel" name="telefono" placeholder="Tu teléfono" required>
+                            <label for="telefono">Teléfono</label>
+                            <input id="telefono" type="tel" name="telefono" autocomplete="tel" placeholder="Tu teléfono" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Ciudad / zona</label>
-                        <input type="text" name="ciudad" placeholder="Ej. Sagunto, Valencia, tu pueblo…" required>
+                        <label for="ciudad">Ciudad / zona</label>
+                        <input id="ciudad" type="text" name="ciudad" autocomplete="address-level2" placeholder="Ej. Sagunto, Valencia, tu pueblo…" required>
                     </div>
                     <div class="form-group">
-                        <label>Email (opcional)</label>
-                        <input type="email" name="email" placeholder="tu@email.com" autocomplete="email">
+                        <label for="email">Email (opcional)</label>
+                        <input id="email" type="email" name="email" placeholder="tu@email.com" autocomplete="email">
                     </div>
                     <div class="form-group">
-                        <label>Plan de interés</label>
-                        <select name="plan" id="plan">
+                        <label for="plan">Plan de interés</label>
+                        <select id="plan" name="plan">
                             <option value="">Aún no lo sé</option>
                             <option value="IDEARK Start">IDEARK Start — 199 € + 39 €/mes</option>
                             <option value="IDEARK Business">IDEARK Business — 499 € + 69 €/mes</option>
@@ -166,8 +170,8 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>¿Algo más? (opcional)</label>
-                        <textarea name="mensaje" placeholder="Qué haces y si ya tienes web…"></textarea>
+                        <label for="mensaje">¿Algo más? (opcional)</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Qué haces y si ya tienes web…"></textarea>
                     </div>
                     <p class="form-legal"><label><input type="checkbox" name="privacidad" value="aceptada" required> He leído y acepto la <a href="/privacidad">política de privacidad</a>.</label></p>
                     <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar solicitud</button>
@@ -209,14 +213,14 @@
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <div class="contact-item-label">Ubicación</div>
-                            <div class="contact-item-val">Sagunto (Valencia) · trabajo online</div>
+                            <div class="contact-item-val">Faura (Sagunto) · trabajo online</div>
                         </div>
                     </div>
                     <div class="garantias">
                         <div class="garantia"><i class="fas fa-check-circle"></i> Presupuesto gratuito en 24h</div>
                         <div class="garantia"><i class="fas fa-check-circle"></i> Sin compromiso de contratación</div>
                         <div class="garantia"><i class="fas fa-check-circle"></i> Precio cerrado antes de empezar</div>
-                        <div class="garantia"><i class="fas fa-check-circle"></i> Web lista en 14 días</div>
+                        <div class="garantia"><i class="fas fa-check-circle"></i> Web en unos 14 días desde que tenemos tus fotos</div>
                     </div>
                 </div>
             </div>
@@ -235,6 +239,7 @@
     <script src="/js/config.js"></script>
     <script src="/js/consent.js" defer></script>
     <script src="/js/tracking.js" defer></script>
+<script src="/js/formulario.js" defer></script>
     <script src="/js/chatbot-config-ideark.js" defer></script>
     <script src="/js/chatbot-oficio.js" defer></script>
 <script src="/js/movil.js" defer></script>

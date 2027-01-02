@@ -17,8 +17,8 @@ export const DESDE = {
 export const AUTOMATIZACION_DESDE = DESDE.automatizacion.desde;
 
 // Valor del campo «plan» de cualquier formulario contacto-ideark → plan de la oferta.
-// index.html y contacto.html usan los nombres actuales; empezar, plan-web, plan-pro y
-// web-y-ecommerce siguen enviando los antiguos. La prueba «formularios reales» lo vigila.
+// Los formularios usan los nombres actuales; los antiguos se mantienen para
+// solicitudes anteriores. La prueba «formularios reales» lo vigila.
 export const PLAN_FORM = {
   "IDEARK Start": "IDEARK Start",
   "Web básica": "IDEARK Start",
@@ -29,6 +29,7 @@ export const PLAN_FORM = {
   "Chatbot y automatizaciones": "automatizacion",
   "Tienda online": "tienda",
   "CRM empresarial": "crm",
+  "Reservas o desarrollo a medida": "medida",
 };
 
 // Páginas de división sin desplegable de plan (campo oculto «division»).

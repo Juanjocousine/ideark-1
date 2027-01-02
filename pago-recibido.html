@@ -10,7 +10,7 @@
     <meta name="application-name" content="Ideark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pago recibido | Ideark</title>
+    <title>Estado del pago | Ideark</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
     <link rel="canonical" href="https://ideark.es/pago-recibido">
@@ -42,7 +42,7 @@
         .pago button{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--accent);color:#080c14;font:700 1rem 'DM Sans',sans-serif;cursor:pointer;margin-top:12px}.pago button.sec{background:none;border:1px solid rgba(255,255,255,.2);color:var(--text)}.pago button:disabled{opacity:.6}.pago a{color:var(--accent)}
         .pago .error{color:#ffb4a8;background:rgba(255,90,60,.12);border-radius:10px;padding:12px 14px}.pago .prueba{color:#080c14;background:#ffd166;border-radius:10px;padding:10px 14px;font-weight:700}.pago :focus-visible{outline:3px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
         @media(max-width:480px){.card.pago{padding:28px 20px}}
-    </style>
+    .pago .btn-p{color:#080c14}@media(max-width:480px){.pago h1{font-size:1.35rem;overflow-wrap:anywhere}}</style>
     <meta property="og:image" content="https://ideark.es/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -70,7 +70,7 @@
         </ul>
       </li>
       <li><a href="/sobre-mi">Sobre mí</a></li>
-      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/#precios">Precios</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contacto">Contacto</a></li>
       <li><a class="i2-cta" href="/contacto">Pedir presupuesto</a></li>
@@ -78,15 +78,21 @@
     </nav>
   </header>
 <main id="contenido">
-    <div class="card pago">
-        <h1>Gracias, ya está</h1>
-        <p>Stripe está confirmando el pago. Si no te escribimos en el plazo de abajo, avísanos con tu referencia.</p>
+    <div class="card pago" aria-live="polite">
+        <p class="prueba" id="prueba" hidden>Modo de prueba: no se cobra dinero de verdad.</p>
+        <h1 id="titulo">Comprobando tu pago…</h1>
+        <p id="intro"></p>
+        <noscript><p>Activa JavaScript para ver el estado del pago, o escríbenos por WhatsApp.</p></noscript>
         <p id="ref" hidden></p>
-        <p><strong>Qué pasa ahora:</strong> te escribimos en menos de 24 horas laborables para seguir con tu proyecto. Si es una reserva de web nueva, ve buscando el nombre comercial, el teléfono, el horario, los pueblos donde trabajas y dos o tres fotos reales.</p>
-        <div class="btns"><a href="https://wa.me/34611661557" class="btn-s" style="color:#fff" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></div>
+        <button id="comprobar" type="button" hidden>Volver a comprobar</button>
+        <div id="siguiente" hidden>
+            <p><strong>Qué pasa ahora:</strong> te escribimos en menos de 24 horas laborables para seguir con tu proyecto.</p>
+            <p id="material" hidden>Mientras tanto, ve buscando el nombre comercial, el teléfono, el horario, los pueblos donde trabajas y dos o tres fotos reales.</p>
+        </div>
+        <div class="btns"><a id="wa" href="https://wa.me/34611661557" class="btn-s" style="color:#061018" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a><a href="/" class="btn-p">Volver al inicio</a></div>
     </div>
 </main>
     <script src="/js/ideark2.js" defer></script>
-    <script>(function(){var r=new URLSearchParams(location.search).get('ref');if(/^IDK-[A-Z0-9]{8}$/.test(r||'')){var p=document.getElementById('ref');p.textContent='Tu referencia: '+r;p.hidden=false;}})();</script>
+    <script src="/js/pago-recibido.js" defer></script>
 </body>
 </html>

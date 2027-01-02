@@ -10,7 +10,7 @@
     <meta name="application-name" content="Ideark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Mensaje recibido! | Ideark</title>
+    <title>Solicitud recibida | Ideark</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://ideark.es/gracias">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +35,7 @@
         .btn-s{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:white;padding:13px 26px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .25s}
         .btn-s:hover{background:#20b858}
         @media(max-width:480px){.card{padding:40px 24px}}
+    .g-pasos{text-align:left;margin:20px 0 22px 20px;color:var(--text2);line-height:1.6}.g-pasos li{margin-bottom:10px;padding-left:6px}.g-pasos strong,.card p strong{color:#fff}.btn-s{color:#061018}@media(max-width:480px){.card h1{font-size:1.45rem}}
     </style>
     <meta property="og:image" content="https://ideark.es/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -63,7 +64,7 @@
         </ul>
       </li>
       <li><a href="/sobre-mi">Sobre mí</a></li>
-      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/#precios">Precios</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contacto">Contacto</a></li>
       <li><a class="i2-cta" href="/contacto">Pedir presupuesto</a></li>
@@ -73,9 +74,14 @@
 <main id="contenido">
     <div class="card">
         <div class="icon"><i class="fas fa-check"></i></div>
-        <h1>¡Mensaje recibido!</h1>
-        <p>Gracias por contactar con <strong>Ideark</strong>. Hemos recibido tu solicitud y te responderemos en menos de 24 horas con un presupuesto personalizado.</p>
-        <p>Si quieres hablar ahora mismo, escríbenos por WhatsApp y te atendemos al momento.</p>
+        <h1>Solicitud recibida</h1>
+        <p id="g-intro">Gracias por contactar con <strong>Ideark</strong>. Tu solicitud nos ha llegado.</p>
+        <ol class="g-pasos">
+            <li><strong>Te contactamos</strong> en menos de 24 horas, por teléfono o WhatsApp.</li>
+            <li><strong>Recibes el presupuesto por escrito</strong>, con lo que incluye y el total.</li>
+            <li><strong>Tú decides.</strong> Esta solicitud no tiene coste ni compromiso.</li>
+        </ol>
+        <p>Si prefieres adelantarnos algo, escríbenos por WhatsApp. Atendemos de lunes a viernes de 8:00 a 20:00 y los sábados de 10:00 a 18:00.</p>
         <div class="btns">
             <a href="/" class="btn-p"><i class="fas fa-home"></i> Volver al inicio</a>
             <a href="https://wa.me/34611661557?text=Hola,%20acabo%20de%20enviar%20el%20formulario%20y%20quería%20hablar" class="btn-s" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
@@ -86,5 +92,6 @@
     <script src="/js/config.js"></script>
     <script src="/js/consent.js" defer></script>
     <script src="/js/tracking.js" defer></script>
+<script>(function(){var p={start:'IDEARK Start',business:'IDEARK Business',premium:'IDEARK Premium'},k=new URLSearchParams(location.search).get('plan');if(k&&Object.prototype.hasOwnProperty.call(p,k))document.getElementById('g-intro').textContent='Gracias. Hemos recibido tu solicitud de '+p[k]+'.';})();</script>
 </body>
 </html>

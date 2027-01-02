@@ -1,8 +1,23 @@
 {
   "dominio": "ideark.es",
-  "estado": "Pago con tarjeta preparado en una rama, apagado y sin publicar.",
+  "estado": "Candidata comercial en borrador, sin publicar. Pagos apagados en producción.",
   "actualizado": "2027-01-02",
   "historial": [
+    {
+      "fecha": "2027-01-02",
+      "hecho": [
+        "Páginas de Start, Business y Premium rehechas con las tarifas vigentes.",
+        "Precios más arriba en la portada y botón principal hacia los planes.",
+        "Formularios con aviso de error, reintento y confirmación clara.",
+        "La vuelta del pago solo confirma si Stripe lo da por cobrado.",
+        "Recorrido probado con Stripe simulado en escritorio y a 390 px."
+      ],
+      "pendiente": [
+        "Probar esta candidata con el sandbox de Stripe de Ideark.",
+        "Decisión de Juanjo para fusionar y publicar."
+      ],
+      "nota": "Sin cambios en tarifas ni en el backend de cobro."
+    },
     {
       "fecha": "2027-01-02",
       "hecho": [
