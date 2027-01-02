@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { esc, paginasDe } from "./comun.mjs";
 import { sectorDe } from "./sectores.mjs";
+import { CSS_OFERTA, PAGINA, SCRIPT_RESERVA, barra, cierre } from "./oferta.mjs";
 
 const ETIQUETA = {
   index: "Inicio",
@@ -95,9 +96,14 @@ function demoBar(ficha) {
   // Primera versión para un cliente real (scripts/alta/borrador.mjs): no es una demo ni su web final
   if (ficha.borrador) return `<div class="demo">Borrador de Ideark para revisar con ${esc(ficha.nombre)}. Los textos y precios son de muestra del oficio: aún no es su web.</div>`;
   if (ficha.demo === false) return "";
-  const plan = encodeURIComponent(ficha.plan);
-  const oficio = encodeURIComponent(ficha.sector);
-  return `<div class="demo">Demostración de Ideark. ${esc(ficha.nombre)} es un negocio ficticio. <a href="/contacto?plan=${plan}&oficio=${oficio}">Pedir presupuesto</a></div>`;
+  return barra(ficha.nombre, ficha.plan, ficha.sector);
+}
+const esDemo = (ficha) => !ficha.borrador && ficha.demo !== false;
+
+// En una demo, el teléfono de ejemplo no llama a nadie y se cierra con el plan
+function scriptDemo(ficha) {
+  const enlace = `<a href="${PAGINA[ficha.plan]}">Ver ${ficha.plan}</a>`;
+  return `<script>(function(){var a,h,l='${enlace}';document.querySelectorAll('a[href^="tel:"]').forEach(function(t){t.addEventListener("click",function(e){e.preventDefault();if(!a){a=document.createElement("div");a.className="idk-aviso";a.setAttribute("role","status");document.body.appendChild(a);}a.innerHTML="En tu web, este botón llamaría a tu teléfono. "+l;a.hidden=false;clearTimeout(h);h=setTimeout(function(){a.hidden=true;},6000);});});document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(){f.querySelector(".ok").insertAdjacentHTML("beforeend"," "+l);});});})();</script>${SCRIPT_RESERVA(ficha.plan)}`;
 }
 
 function cabecera(ficha, sector, actual, paginas) {
@@ -125,11 +131,11 @@ function layout(ficha, sector, actual, paginas, h1, cuerpo) {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(actual === "index" ? titulo : ficha.nombre + " · " + ETIQUETA[actual])}</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="noindex, nofollow">
-<style>${css(p, sector.fuente)}</style></head><body class="c-${sector.composicion}">
+<style>${css(p, sector.fuente)}${esDemo(ficha) ? CSS_OFERTA : ""}</style></head><body class="c-${sector.composicion}">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 ${cabecera(ficha, sector, actual, paginas)}
 <main id="contenido">${cuerpo}</main>
-${pie(ficha)}${scriptForm()}</body></html>`;
+${esDemo(ficha) ? cierre(ficha.plan, ficha.sector) : ""}${pie(ficha)}${scriptForm()}${esDemo(ficha) ? scriptDemo(ficha) : ""}</body></html>`;
 }
 
 function heroComun(ficha, sector) {

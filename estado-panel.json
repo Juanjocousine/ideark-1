@@ -6,6 +6,17 @@
     {
       "fecha": "2027-01-02",
       "hecho": [
+        "Las 13 páginas de sector muestran una demo, el plan recomendado con su precio y un botón al plan.",
+        "Las demos enseñan el plan y su precio, con acceso a la reserva en Start y Business."
+      ],
+      "pendiente": [
+        "Revisar y fusionar el PR."
+      ],
+      "nota": "Preparado en una rama. Tarifas y cobros sin cambios."
+    },
+    {
+      "fecha": "2027-01-02",
+      "hecho": [
         "Cobros encendidos con la cuenta real de Ideark. Juanjo creó un enlace de prueba de 1,21 € y la página de Stripe se abrió; no se pagó.",
         "Con autorización de Juanjo, reserva directa de Start y Business desde la web.",
         "Cuatro páginas del blog ya dicen que se puede reservar con tarjeta."
