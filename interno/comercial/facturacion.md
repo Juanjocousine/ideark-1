@@ -1,6 +1,6 @@
 # Facturación y seguimiento
 
-## Pago con tarjeta (preparado, apagado)
+## Pago con tarjeta (encendido el 02/01/2027: enlaces y reserva directa)
 
 Qué cobra:
 
@@ -24,7 +24,7 @@ Antes de la clave real, preguntar a la gestoría: si el documento de Stripe vale
 
 ## Forma de trabajo
 
-No hay otro CRM. La solicitud entra por el formulario `contacto-ideark` de Netlify o por WhatsApp 611 661 557. El presupuesto se manda por escrito. El 16/12/2026 Dirección aprobó cobrar las webs con el 50 % al aceptar y el 50 % antes de publicar, por transferencia y con la factura de la gestoría. El 02/01/2027 Juanjo decidió añadir el pago con tarjeta desde la web: está preparado y apagado (ver «Pago con tarjeta»). Los borradores de `interno/contratos/` siguen sin validar y no se entregan al cliente.
+No hay otro CRM. La solicitud entra por el formulario `contacto-ideark` de Netlify o por WhatsApp 611 661 557. El presupuesto se manda por escrito. El 16/12/2026 Dirección aprobó cobrar las webs con el 50 % al aceptar y el 50 % antes de publicar, por transferencia y con la factura de la gestoría. El 02/01/2027 Juanjo decidió añadir el pago con tarjeta desde la web: está encendido (ver «Pago con tarjeta»). Los borradores de `interno/contratos/` siguen sin validar y no se entregan al cliente.
 
 Webs: 50 % al contratar y 50 % antes de publicar. La factura lleva el IVA aparte. El mantenimiento se factura desde la activación.
 

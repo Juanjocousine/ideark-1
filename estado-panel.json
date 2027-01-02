@@ -1,8 +1,22 @@
 {
   "dominio": "ideark.es",
-  "estado": "Pago con tarjeta preparado en una rama, apagado y sin publicar.",
+  "estado": "Pago con tarjeta encendido: enlaces de /cobros y botón «Reservar ahora» de Start y Business.",
   "actualizado": "2027-01-02",
   "historial": [
+    {
+      "fecha": "2027-01-02",
+      "hecho": [
+        "Cobros encendidos con la cuenta real de Ideark. Juanjo creó un enlace de prueba de 1,21 € y la página de Stripe se abrió; no se pagó.",
+        "Con autorización de Juanjo, reserva directa de Start y Business desde la web.",
+        "Cuatro páginas del blog ya dicen que se puede reservar con tarjeta."
+      ],
+      "pendiente": [
+        "Primer pago real completo.",
+        "Preguntar a la gestoría por la factura y la serie.",
+        "Revisión jurídica de las condiciones."
+      ],
+      "nota": "Para volver a solo enlaces: IDEARK_PAGOS=enlaces y redesplegar. Para apagarlo todo: borrar IDEARK_PAGOS y redesplegar."
+    },
     {
       "fecha": "2027-01-02",
       "hecho": [
