@@ -28,3 +28,7 @@ IDEARK_STRIPE_CUENTA=acct_XXXX node scripts/candidata/humo-stripe.mjs [--pagar]
 Ejecuta en local las funciones de cobro. Rechaza claves reales y otras cuentas antes de crear nada. Comprueba reserva, enlace con cuota, duplicados, cancelación y retorno, y caduca las sesiones que abre.
 
 Stripe no permite completar un Checkout por API. Con `--pagar`, el script muestra dos enlaces para pagarlos a mano con la tarjeta 4242; después cancela la suscripción, devuelve el cobro único y borra los clientes. El historial de pagos de prueba permanece en Stripe. Usa una clave secreta de prueba: una restringida puede no tener todos los permisos.
+
+### Modo guiado (Windows)
+
+Doble clic en `probar-stripe.cmd`, o `node scripts/candidata/humo-stripe.mjs --guiada`. Pide la clave sin mostrarla ni guardarla, enseña la cuenta para confirmarla y prueba el modo solo enlaces con un único pago manual. Requiere Node 20 o superior.

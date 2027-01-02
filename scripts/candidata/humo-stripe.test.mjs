@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { humo } from './humo-stripe.mjs';
+import { humo, confirmarCuenta } from './humo-stripe.mjs';
 import { crearStripe, ENTORNO } from './stripe-simulado.mjs';
 
 const base = (st, x = {}) => ({ clave: ENTORNO.STRIPE_SECRET_KEY, cuenta: ENTORNO.IDEARK_STRIPE_CUENTA, red: st.fetch, completar: (s) => st.completar(s.id), log: () => {}, espera: 1, intentos: 2, ...x });
@@ -42,4 +42,18 @@ test('humo: limpia aunque falle a medias y no toca sesiones ajenas', async () =>
   await assert.rejects(humo(base(st, { completar: () => {} })), /no se confirmó/);
   assert.equal(ajena.status, 'open');
   assert.ok(st.sesiones.filter((s) => s !== ajena).every((s) => s.status === 'expired'));
+});
+
+test('humo: modo solo enlaces con un único pago', async () => {
+  const st = crearStripe(); let pagos = 0;
+  assert.equal((await humo(base(st, { enlaces: true, completar: (s) => { pagos++; st.completar(s.id); } }))).length, 7);
+  assert.equal(pagos, 1); assert.equal(st.devueltos.length, 1); limpio(st);
+  assert.ok(st.sesiones.every((s) => s.metadata.origen === 'enlace'));
+});
+
+test('humo: el modo guiado exige confirmar la cuenta', async () => {
+  const st = crearStripe();
+  await assert.rejects(humo(base(st, { cuenta: (c) => confirmarCuenta(c, async () => 'no') })), /Rechazada/);
+  assert.equal(st.llamadas, 1);
+  await humo(base(st, { enlaces: true, cuenta: (c) => confirmarCuenta(c, async () => 'Sí') }));
 });

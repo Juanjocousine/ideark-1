@@ -12,7 +12,7 @@ Cada pago queda en Stripe con `negocio: ideark` y una referencia `IDK-…`. Los 
 Para encenderlo, en este orden:
 
 1. Usar la cuenta de Stripe «Ideark», no la de Multiservicios Sagunto. Así el extracto dice IDEARK.ES y los cobros y facturas van aparte. Con esta cuenta no hace falta publicar antes multiservicios #40.
-2. Probar en local con la clave de prueba: `node scripts/candidata/humo-stripe.mjs --pagar` (ver `scripts/candidata/README.md`). No encender ideark.es con una clave de prueba: cualquier visitante podría completar un pago ficticio.
+2. Probar en local con la clave de prueba: doble clic en `scripts/candidata/probar-stripe.cmd` (ver `scripts/candidata/README.md`). No encender ideark.es con una clave de prueba: cualquier visitante podría completar un pago ficticio.
 3. En Netlify, sitio de ideark.es, solo en el contexto de producción: `STRIPE_SECRET_KEY` de la cuenta Ideark, `IDEARK_STRIPE_CUENTA` (identificador `acct_…` de esa cuenta; si la clave es de otra o Stripe no le permite cobrar, no se cobra), `IDEARK_PAGOS_SECRETO` (32 caracteres o más, inventada) e `IDEARK_COBROS_CLAVE` (20 o más, inventada). Las claves no se escriben en el repositorio ni en un chat.
 4. Encender con `IDEARK_PAGOS=enlaces` (solo enlaces de `/cobros`, sin botón de reserva) o `IDEARK_PAGOS=1` (también reserva directa) y volver a desplegar.
 
