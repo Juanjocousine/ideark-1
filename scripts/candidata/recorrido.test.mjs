@@ -142,3 +142,13 @@ test('carencia: un enlace no abre dos sesiones al cambiar de hora', { todo: 'la 
   Date.now = () => ahora() + 3600000;
   try { assert.equal((await post({ ...SI, e: l.e })).url, a.url); } finally { Date.now = ahora; }
 });
+
+test('oferta: las páginas públicas usan los nombres actuales de los planes', () => {
+  const paginas = [...fs.readdirSync(raiz), ...fs.readdirSync(path.join(raiz, 'blog')).map((f) => 'blog/' + f)].filter((f) => f.endsWith('.html'));
+  for (const f of [...paginas, 'llms.txt']) {
+    const h = leer(f);
+    // «Una web básica … ronda los 800-1.200€» describe precios de mercado, no un plan de Ideark
+    assert.equal(h.match(/.{0,30}(web básica(?![^.]*ronda los)|web a medida|\b50 ?€ de reserva).{0,30}/i)?.[0], undefined, f);
+    for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(m[1]);
+  }
+});
