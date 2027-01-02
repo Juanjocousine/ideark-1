@@ -12,11 +12,12 @@ Correo o WhatsApp a empresas sacadas de un directorio. Mensajes ocultando que es
 
 ## Seguimiento de quien ya pidió presupuesto
 
-Día 0: presupuesto por escrito con el plan, las horas tope, el 50 % y el 50 %, y el enlace a la demo del oficio.
-Día 2: un solo recordatorio si no ha contestado.
-Día 7: se archiva. No se insiste.
+Los mensajes están en `kit-cierre.md`.
 
-Cuando la gestoría confirma la transferencia del 50 %, empieza la lista de materiales. El pago se anota en el panel. No hay cobro con tarjeta.
+En menos de 24 h: propuesta con el plan, el 50 % y el 50 %, y el enlace a la demo del oficio. Start y Business pueden reservarse directamente en la web; Premium va siempre con presupuesto.
+Recordatorios: calendario pendiente de decidir. No se insiste.
+
+Cuando el pago del 50 % consta cobrado en Stripe, se pide el material. El pago se anota en el panel.
 
 ## Fidelización
 
