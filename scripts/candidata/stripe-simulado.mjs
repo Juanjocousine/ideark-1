@@ -39,6 +39,7 @@ export function crearStripe() {
       const ref = (u.searchParams.get('query').match(/:'(.+)'/) || [])[1];
       return Response.json({ data: (ruta.startsWith('payment') ? st.pagos : st.cuotas).filter((x) => x.metadata.referencia === ref) });
     }
+    if (ruta === 'refunds') return Response.json({ data: [], has_more: false });
     if (ruta === 'invoices') return Response.json({ data: st.facturas, has_more: false });
     return Response.json({ error: { message: 'ruta no simulada ' + ruta } }, { status: 404 });
   };
