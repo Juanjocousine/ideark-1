@@ -130,7 +130,7 @@ Antes de empezar quiero confirmar contigo en 20 minutos qué necesitas, para ase
 [Añadir la lista de materiales del mensaje 5A]
 ```
 
-Nota interna: si el encargo no cabe en el plan, ofrece otro plan o un extra.
+Nota interna: si el encargo no cabe en el plan, ofrece otro plan o un extra. Si el cliente amplía a un plan mayor y el trabajo no ha empezado, se le compensa lo pagado. Si el trabajo ya empezó, se le hace un descuento.
 
 ## 6. Si falta material
 
