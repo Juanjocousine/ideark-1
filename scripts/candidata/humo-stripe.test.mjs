@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { humo, confirmarCuenta } from './humo-stripe.mjs';
+import { humo, confirmarCuenta, pedirClave } from './humo-stripe.mjs';
 import { crearStripe, ENTORNO } from './stripe-simulado.mjs';
 
 const base = (st, x = {}) => ({ clave: ENTORNO.STRIPE_SECRET_KEY, cuenta: ENTORNO.IDEARK_STRIPE_CUENTA, red: st.fetch, completar: (s) => st.completar(s.id), log: () => {}, espera: 1, intentos: 2, ...x });
@@ -56,4 +56,20 @@ test('humo: el modo guiado exige confirmar la cuenta', async () => {
   await assert.rejects(humo(base(st, { cuenta: (c) => confirmarCuenta(c, async () => 'no') })), /Rechazada/);
   assert.equal(st.llamadas, 1);
   await humo(base(st, { enlaces: true, cuenta: (c) => confirmarCuenta(c, async () => 'Sí') }));
+});
+
+test('humo: lee la clave del portapapeles, lo vacía y solo enseña prefijo y final', async () => {
+  const prueba = async (texto, pegado = '') => {
+    const r = { vacio: false, log: '' };
+    try { r.clave = await pedirClave({ preguntar: async () => pegado, clip: { leer: () => texto, vaciar: () => { r.vacio = true; } }, log: (m) => { r.log += m; } }); }
+    catch (e) { r.error = e.message; }
+    return r;
+  };
+  const a = await prueba('  sk_test_secreto1234\r\n');
+  assert.deepEqual(a, { vacio: true, log: 'Clave leída: sk_test_…1234', clave: 'sk_test_secreto1234' });
+  assert.equal((await prueba('', ' sk_test_otra5678 ')).clave, 'sk_test_otra5678');
+  for (const mala of ['sk_live_secreto1234', 'rk_live_x', '']) {
+    const m = await prueba(mala);
+    assert.ok(m.vacio); assert.match(m.error, /Rechazada/); assert.doesNotMatch(m.error + m.log, /secreto/);
+  }
 });

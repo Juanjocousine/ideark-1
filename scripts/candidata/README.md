@@ -31,4 +31,4 @@ Stripe no permite completar un Checkout por API. Con `--pagar`, el script muestr
 
 ### Modo guiado (Windows)
 
-Doble clic en `probar-stripe.cmd`, o `node scripts/candidata/humo-stripe.mjs --guiada`. Pide la clave sin mostrarla ni guardarla, enseña la cuenta para confirmarla y prueba el modo solo enlaces con un único pago manual. Requiere Node 20 o superior.
+Doble clic en `probar-stripe.cmd`, o `node scripts/candidata/humo-stripe.mjs --guiada`. En Windows basta copiar la clave y pulsar Intro: la lee del portapapeles y lo vacía. No la muestra ni la guarda, enseña la cuenta para confirmarla y prueba el modo solo enlaces con un único pago manual. Requiere Node 20 o superior.

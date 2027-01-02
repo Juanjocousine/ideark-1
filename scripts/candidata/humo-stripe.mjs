@@ -6,7 +6,8 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
+import { Writable } from 'node:stream';
 import readline from 'node:readline/promises';
 import { handler as pagar } from '../../netlify/functions/pagar.mjs';
 import { handler as estado } from '../../netlify/functions/estado-pago.mjs';
@@ -142,22 +143,36 @@ export async function humo({ clave, cuenta, red = globalThis.fetch, completar = 
   return pasos;
 }
 
-// Lee la clave sin mostrarla en pantalla.
-function pedirOculto(texto) {
-  return new Promise((ok, mal) => {
-    const e = process.stdin; let v = '';
-    if (!e.isTTY) return mal(new Error('Abre este script en una terminal'));
-    process.stdout.write(texto); e.setRawMode(true); e.setEncoding('utf8'); e.resume();
-    const fin = () => { e.setRawMode(false); e.pause(); e.off('data', leer); process.stdout.write('\n'); };
-    const leer = (t) => {
-      for (const ch of t) {
-        if (ch === '\r' || ch === '\n') { fin(); return ok(v.trim()); }
-        if (ch === '\u0003') { fin(); return mal(new Error('Cancelado')); }
-        if (ch === '\u007f' || ch === '\b') v = v.slice(0, -1); else v += ch;
-      }
-    };
-    e.on('data', leer);
-  });
+// Portapapeles de Windows. La clave viaja por la salida del proceso, nunca como argumento.
+const ps = (orden) => execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-STA', '-Command', orden], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true, timeout: 15000 });
+const portapapeles = {
+  leer: () => ps('Get-Clipboard -Raw'),
+  vaciar: () => { try { ps('Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Clipboard]::Clear()'); } catch { ps("Set-Clipboard -Value ' '"); } },
+};
+export const resumenClave = (k) => k.match(/^[sr]k_test_/)[0] + '…' + k.slice(-4);
+
+// En Windows se copia la clave y se pulsa Intro. También vale pegarla; no se muestra.
+export async function pedirClave({ preguntar, clip = process.platform === 'win32' ? portapapeles : null, log = console.log }) {
+  let v = (await preguntar(clip ? 'Copia la clave secreta de prueba (sk_test_…) y pulsa Intro: ' : 'Pega la clave secreta de prueba (sk_test_…) y pulsa Intro. No se verá: ')).trim();
+  if (clip) {
+    try { if (!v) v = String(clip.leer() || '').trim(); }
+    catch { throw new Error('No se pudo leer el portapapeles'); }
+    finally { try { clip.vaciar(); } catch { log('Aviso: no se pudo vaciar el portapapeles. Copia otro texto para borrarlo.'); } }
+  }
+  if (!esPrueba(v)) throw new Error('Rechazada: solo se admiten claves de prueba (sk_test_ o rk_test_). Copia solo la clave y vuelve a abrir la prueba.');
+  log('Clave leída: ' + resumenClave(v));
+  return v;
+}
+
+// Lee una línea sin mostrarla. readline recoge también el pegado con Ctrl+V en Windows.
+async function pedirOculto(texto) {
+  if (!process.stdin.isTTY) throw new Error('Abre este script en una terminal');
+  process.stdout.write(texto);
+  const mudo = new Writable({ write(_c, _e, cb) { cb(); } });
+  const rl = readline.createInterface({ input: process.stdin, output: mudo, terminal: true });
+  try {
+    return await new Promise((ok, mal) => { rl.once('line', ok); rl.once('SIGINT', () => mal(new Error('Cancelado'))); rl.once('close', () => mal(new Error('Cancelado'))); });
+  } finally { rl.close(); process.stdout.write('\n'); }
 }
 export async function confirmarCuenta(c, preguntar) {
   const nombre = c.settings?.dashboard?.display_name || c.business_profile?.name || '(sin nombre)';
@@ -185,7 +200,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       await humo({ clave: ENTORNO.STRIPE_SECRET_KEY, cuenta: ENTORNO.IDEARK_STRIPE_CUENTA, red: st.fetch, completar: (s) => st.completar(s.id), enlaces: arg('--enlaces') });
     } else if (arg('--guiada')) {
       console.log('Prueba guiada con el sandbox de Stripe. No se cobra dinero real.');
-      const clave = await pedirOculto('Pega la clave secreta de prueba (sk_test_…) y pulsa Intro. No se verá: ');
+      const clave = await pedirClave({ preguntar: pedirOculto });
       await humo({ clave, enlaces: true, completar: manual, cuenta: (c) => confirmarCuenta(c, preguntar) });
     } else {
       console.log('Prueba de humo con el sandbox de Stripe');
