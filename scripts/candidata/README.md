@@ -16,3 +16,15 @@ Prueba en navegador (Chrome y `playwright-core`):
 node scripts/candidata/servidor.mjs 5197 &
 PLAYWRIGHT=/ruta/a/playwright-core/index.mjs CHROME=/ruta/a/chrome node scripts/candidata/navegador.mjs http://127.0.0.1:5197
 ```
+
+## Prueba de humo en el sandbox de Stripe
+
+```
+node scripts/candidata/humo-stripe.mjs --simulado
+read -rs STRIPE_SECRET_KEY && export STRIPE_SECRET_KEY     # clave sk_test_ de la cuenta Ideark
+IDEARK_STRIPE_CUENTA=acct_XXXX node scripts/candidata/humo-stripe.mjs [--pagar]
+```
+
+Ejecuta en local las funciones de cobro. Rechaza claves reales y otras cuentas antes de crear nada. Comprueba reserva, enlace con cuota, duplicados, cancelación y retorno, y caduca las sesiones que abre.
+
+Stripe no permite completar un Checkout por API. Con `--pagar`, el script muestra dos enlaces para pagarlos a mano con la tarjeta 4242; después cancela la suscripción, devuelve el cobro único y borra los clientes. El historial de pagos de prueba permanece en Stripe. Usa una clave secreta de prueba: una restringida puede no tener todos los permisos.

@@ -1,0 +1,45 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { humo } from './humo-stripe.mjs';
+import { crearStripe, ENTORNO } from './stripe-simulado.mjs';
+
+const base = (st, x = {}) => ({ clave: ENTORNO.STRIPE_SECRET_KEY, cuenta: ENTORNO.IDEARK_STRIPE_CUENTA, red: st.fetch, completar: (s) => st.completar(s.id), log: () => {}, espera: 1, intentos: 2, ...x });
+const limpio = (st) => { assert.ok(st.sesiones.length > 0); assert.ok(st.sesiones.every((s) => s.status !== 'open')); };
+
+test('humo: recorrido completo y limpieza', async () => {
+  const st = crearStripe();
+  assert.equal((await humo(base(st))).length, 8);
+  limpio(st);
+  assert.equal(st.devueltos.length, 1); assert.equal(st.borrados.length, 2);
+  assert.deepEqual(st.cuotas.map((c) => c.status), ['canceled']);
+  assert.equal(process.env.IDEARK_PAGOS, undefined);
+});
+
+test('humo: sin pago manual también limpia', async () => {
+  const st = crearStripe();
+  assert.equal((await humo(base(st, { completar: null }))).length, 6);
+  limpio(st);
+});
+
+test('humo: rechaza claves reales sin llamar a Stripe', async () => {
+  const st = crearStripe();
+  for (const clave of ['sk_live_x', 'rk_live_x', 'pk_test_x', '', undefined, ' sk_test_x']) await assert.rejects(humo(base(st, { clave })), /Rechazada/);
+  await assert.rejects(humo(base(st, { cuenta: '' })), /Rechazada/);
+  assert.equal(st.llamadas, 0);
+});
+
+test('humo: rechaza otra cuenta y respuestas en modo real', async () => {
+  const st = crearStripe(); st.cuenta = 'acct_otra';
+  await assert.rejects(humo(base(st)), /otra cuenta/);
+  assert.equal(st.llamadas, 1);
+  await assert.rejects(humo(base(st, { red: async () => Response.json({ id: ENTORNO.IDEARK_STRIPE_CUENTA, livemode: true }) })), /modo real/);
+});
+
+test('humo: limpia aunque falle a medias y no toca sesiones ajenas', async () => {
+  const st = crearStripe();
+  const ajena = { id: 'cs_test_ajena', status: 'open', created: Math.floor(Date.now() / 1000), client_reference_id: 'IDK-AJENA222', metadata: { negocio: 'ideark' } };
+  st.sesiones.push(ajena);
+  await assert.rejects(humo(base(st, { completar: () => {} })), /no se confirmó/);
+  assert.equal(ajena.status, 'open');
+  assert.ok(st.sesiones.filter((s) => s !== ajena).every((s) => s.status === 'expired'));
+});

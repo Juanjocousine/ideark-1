@@ -11,7 +11,7 @@ function deshacer(body) {
 }
 
 export function crearStripe() {
-  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0, cuenta: 'acct_idearksim', retrasoBusqueda: false, fallos: [], claves: [] };
+  const st = { sesiones: [], pagos: [], cuotas: [], facturas: [], idem: new Map(), caido: false, llamadas: 0, cuenta: 'acct_idearksim', retrasoBusqueda: false, fallos: [], claves: [], devueltos: [], borrados: [] };
   st.fetch = async (url, o = {}) => {
     const u = new URL(url);
     if (u.host !== 'api.stripe.com') throw new Error('El simulador no sale a la red: ' + u.host);
@@ -19,6 +19,11 @@ export function crearStripe() {
     if (st.caido) return Response.json({ error: { message: 'caído' } }, { status: 500 });
     const ruta = u.pathname.replace('/v1/', '');
     if (ruta === 'account') return Response.json({ id: st.cuenta });
+    const exp = ruta.match(/^checkout\/sessions\/(.+)\/expire$/);
+    if (exp) return Response.json(st.caducar(exp[1]));
+    const baja = ruta.match(/^(subscriptions|customers)\/(.+)$/);
+    if (baja && o.method === 'DELETE') { const c = st.cuotas.find((x) => x.id === baja[2]); if (c) c.status = 'canceled'; else st.borrados.push(baja[2]); return Response.json({ id: baja[2] }); }
+    if (ruta === 'refunds' && o.method === 'POST') { st.devueltos.push(deshacer(o.body).payment_intent); return Response.json({ id: 're_sim', livemode: false }); }
     const una = ruta.match(/^checkout\/sessions\/(.+)$/);
     if (una) { const s = st.buscar(una[1]); return s ? Response.json(s) : Response.json({ error: { message: 'No such session' } }, { status: 404 }); }
     if (ruta === 'checkout/sessions' && o.method === 'POST') {
@@ -57,7 +62,9 @@ export function crearStripe() {
     const s = st.buscar(id);
     if (s.status !== 'open') return s;
     s.status = 'complete'; s.payment_status = pagado ? 'paid' : 'unpaid'; s.url = null;
-    if (s.mode === 'subscription') st.cuotas.push({ status: pagado ? 'active' : 'incomplete', metadata: s.metadata });
+    s.customer = 'cus_' + id;
+    if (s.mode === 'subscription') s.subscription = 'sub_' + id; else s.payment_intent = 'pi_' + id;
+    if (s.mode === 'subscription') st.cuotas.push({ id: s.subscription, status: pagado ? 'active' : 'incomplete', metadata: s.metadata });
     else st.pagos.push({ status: pagado ? 'succeeded' : 'processing', metadata: s.metadata });
     if (pagado) st.facturas.push({ id: 'in_' + id, currency: 'eur', amount_paid: s.amount_total, total: s.amount_total, livemode: false, billing_reason: s.mode === 'subscription' ? 'subscription_create' : 'manual',
       status_transitions: { paid_at: Math.floor(Date.now() / 1000) }, metadata: s.mode === 'subscription' ? {} : s.metadata, ...(s.mode === 'subscription' ? { parent: { subscription_details: { metadata: s.metadata } } } : {}) });
