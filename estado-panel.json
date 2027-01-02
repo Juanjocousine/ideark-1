@@ -8,14 +8,16 @@
       "hecho": [
         "Botón para reservar Start y Business pagando la mitad del alta con Stripe.",
         "Página privada para crear enlaces de pago de cualquier importe, con o sin cuota.",
-        "Cada pago queda marcado como Ideark, separado de los contactos de Multiservicios."
+        "Cada pago queda marcado como Ideark, separado de los contactos de Multiservicios.",
+        "Reserva de Start pagada en la web de pruebas con la cuenta de Stripe en modo de prueba: 120,40 €, marcada como Ideark."
       ],
       "pendiente": [
+        "Probar un enlace con cuota en la web de pruebas.",
         "Publicar antes el cambio de Multiservicios.",
-        "Poner las variables en Netlify y probar con la clave de prueba de Stripe.",
+        "Decidir el nombre del extracto y la serie de facturas: hoy salen como Multiservicios Sagunto y MSS.",
         "Preguntar a la gestoría por la factura y la serie."
       ],
-      "nota": "Probado con un Stripe simulado. Falta probarlo con la cuenta de Stripe."
+      "nota": "La página de pago se presenta como Ideark. Sigue sin publicar en ideark.es."
     },
     {
       "fecha": "2026-12-17",
