@@ -56,11 +56,11 @@
       var a = document.createElement('a'); a.href = d.plan.pagina; a.textContent = 'Mira qué incluye';
       $('intro').textContent = 'Pagas ahora la mitad del alta y empezamos con tu web. '; $('intro').append(a, '.');
       $('despues').textContent = 'La otra mitad, ' + eur(d.ahora) + ' + IVA, se paga antes de publicar. El mantenimiento, ' + eur(d.plan.mes) + ' + IVA al mes o ' + eur(d.plan.anio) + ' + IVA al año, empieza cuando la web se publica. Sin permanencia.';
-      $('textoAcepto').textContent = 'He leído qué incluye el plan y sus precios, y quiero que empecéis con el trabajo.';
+      $('textoAcepto').textContent = 'He leído qué incluye el plan, sus precios y la condición de devolución, y quiero que empecéis con el trabajo.';
     } else {
       $('intro').textContent = 'Revisa el importe antes de pagar.';
       $('despues').textContent = d.cuota ? 'Después se cobrarán ' + eur(d.cuotaTotal) + ' cada ' + cada + ', IVA incluido, hasta que pidas la baja. Sin permanencia: basta un mensaje a info@ideark.es o al 611 661 557, y se deja de cobrar en el ciclo siguiente.' : 'Es un pago único.';
-      $('textoAcepto').textContent = d.cuota ? 'Estoy de acuerdo con el importe y con la cuota que se repite cada ' + cada + '.' : 'Estoy de acuerdo con el concepto y el importe.';
+      $('textoAcepto').textContent = d.cuota ? 'Estoy de acuerdo con el importe, con la condición de devolución y con la cuota que se repite cada ' + cada + '.' : 'Estoy de acuerdo con el concepto, el importe y la condición de devolución.';
     }
     if (d.ahora) { fila(d.plan ? 'Mitad del alta' : 'Importe', eur(d.ahora)); }
     if (d.cuota) fila('Primera cuota (' + cada + ')', eur(d.cuota));
