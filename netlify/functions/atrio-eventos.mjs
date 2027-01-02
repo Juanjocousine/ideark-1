@@ -1,0 +1,37 @@
+import crypto from 'node:crypto';
+import { NEGOCIO, IVA, igual, json, stripe } from './_lib/pagos.mjs';
+
+// Cobros de Ideark para Atrio. Solo lectura: se leen de las facturas pagadas en Stripe y solo las que llevan negocio=ideark.
+// Mismo contrato y misma firma que la función de Multiservicios. No sale ningún dato del cliente. Apagado sin ATRIO_EVENTOS_CLAVE.
+export const firmar = (clave, desde, fecha) => crypto.createHmac('sha256', clave).update(['GET', 'atrio-eventos', desde, fecha].join('\n')).digest('hex');
+const MARGEN = 45 * 86400;   // una cuota puede cobrarse días después de emitirse, tras varios intentos
+
+const datosDe = (f) => (f.metadata?.negocio ? f.metadata : f.parent?.subscription_details?.metadata || f.subscription_details?.metadata || {});
+export function evento(f) {
+  const m = datosDe(f), total = f.amount_paid;
+  const sinIva = Number.isSafeInteger(f.total_excluding_tax) && f.total_excluding_tax < f.total ? f.total_excluding_tax : Math.round(total / (1 + IVA));
+  const cuota = f.billing_reason === 'subscription_cycle';
+  return { id: 'id:' + f.id, negocio: NEGOCIO, tipo: cuota ? 'cuota.cobrada' : 'servicio.cobrado', fecha: new Date(f.status_transitions.paid_at * 1000).toISOString(), referencia: m.referencia,
+    oficio: m.origen === 'web' ? 'Reserva desde la web' : 'Enlace de pago', lugar: '', entorno: f.livemode ? 'real' : 'prueba', importe: { clase: 'cobrado', netoCent: sinIva, totalCent: total } };
+}
+export const handler = async (event) => {
+  const clave = String(process.env.ATRIO_EVENTOS_CLAVE || '').trim();
+  if (clave.length < 32 || !process.env.STRIPE_SECRET_KEY) return json(404, { error: 'No encontrado' });
+  if (event.httpMethod !== 'GET') return json(405, { error: 'Método no permitido' });
+  const h = event.headers || {}, desde = String(event.queryStringParameters?.desde || ''), fecha = String(h['x-atrio-fecha'] || '');
+  if (!/^\d{13}$/.test(fecha) || Math.abs(Date.now() - Number(fecha)) > 300000 || !igual(firmar(clave, desde, fecha), h['x-atrio-firma'] || '')) return json(401, { error: 'Firma no válida' });
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(desde) || isNaN(Date.parse(desde))) return json(400, { error: 'Fecha no válida' });
+  try {
+    const creadas = Math.floor(Date.parse(desde) / 1000) - MARGEN, facturas = [];
+    for (let vuelta = 0, tras = ''; ; vuelta++) {
+      if (vuelta >= 30) throw new Error('Demasiadas facturas');
+      const r = await stripe('invoices?status=paid&limit=100&created[gte]=' + creadas + (tras ? '&starting_after=' + tras : ''));
+      facturas.push(...r.data);
+      if (!r.has_more) break;
+      tras = r.data[r.data.length - 1].id;
+    }
+    const eventos = facturas.filter((f) => datosDe(f).negocio === NEGOCIO && datosDe(f).referencia && f.amount_paid > 0 && f.status_transitions?.paid_at).map(evento)
+      .filter((e) => e.fecha >= desde).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+    return json(200, { ok: true, contrato: 'ideark.actividad.v1', eventos, mas: false, siguiente: eventos.length ? eventos[eventos.length - 1].fecha : desde });
+  } catch (e) { console.log('Error atrio-eventos:', e.message); return json(500, { error: 'Error interno' }); }
+};

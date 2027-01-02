@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="/favicon.ico?v=20260919" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20260919">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260919">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#080c14">
+    <meta name="apple-mobile-web-app-title" content="Ideark">
+    <meta name="application-name" content="Ideark">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar | Ideark</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="canonical" href="https://ideark.es/pagar">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
+    <style>
+        :root{--bg:#080c14;--bg2:#0d1422;--bg3:#111927;--accent:#00e5ff;--text:#e8edf5;--text2:#8a96a8;--border:rgba(255,255,255,0.07)}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+        nav{padding:20px 30px;display:flex;align-items:center;border-bottom:1px solid var(--border)}
+        .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:white;text-decoration:none}
+        .logo{display:inline-flex;align-items:center;gap:0}.logo img{width:40px;height:40px;border-radius:50%;display:block;margin-right:10px}.logo .logo-word{color:#fff}.logo .logo-word span{color:var(--accent)}
+        main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+        .card{background:var(--bg3);border:1px solid var(--border);border-radius:24px;padding:60px 50px;text-align:center;max-width:580px;width:100%}
+        .icon{width:80px;height:80px;background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(124,58,237,.2));border:1px solid rgba(0,229,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:2rem;color:var(--accent)}
+        h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:14px}
+        p{color:var(--text2);line-height:1.75;font-size:.95rem;margin-bottom:16px}
+        .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+        .btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#080c14;padding:13px 26px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .25s}
+        .btn-p:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,229,255,.4)}
+        .btn-s{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:white;padding:13px 26px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .25s}
+        .btn-s:hover{background:#20b858}
+        @media(max-width:480px){.card{padding:40px 24px}}
+        .card.pago{text-align:left;max-width:560px;padding:36px 32px}.pago h1{font-size:1.7rem}.pago dl{margin:18px 0}.pago dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}.pago dt{color:var(--text2)}.pago dd{font-weight:700;text-align:right;white-space:nowrap}.pago .hoy dt,.pago .hoy dd{color:#fff;font-size:1.25rem}
+        .pago label{display:flex;gap:10px;align-items:flex-start;color:var(--text2);font-size:.93rem;line-height:1.5;margin:14px 0}.pago input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+        .pago .campo{display:block}.pago .campo input,.pago .campo select{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:13px 14px;color:var(--text);font:inherit;font-size:1rem}
+        .pago button{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--accent);color:#080c14;font:700 1rem 'DM Sans',sans-serif;cursor:pointer;margin-top:12px}.pago button.sec{background:none;border:1px solid rgba(255,255,255,.2);color:var(--text)}.pago button:disabled{opacity:.6}.pago a{color:var(--accent)}
+        .pago .error{color:#ffb4a8;background:rgba(255,90,60,.12);border-radius:10px;padding:12px 14px}.pago .prueba{color:#080c14;background:#ffd166;border-radius:10px;padding:10px 14px;font-weight:700}.pago :focus-visible{outline:3px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
+        @media(max-width:480px){.card.pago{padding:28px 20px}}
+    </style>
+    <meta property="og:image" content="https://ideark.es/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ideark.es/og-image.png">
+    <link rel="stylesheet" href="/css/ideark2.css">
+</head>
+<body class="i2-shell">
+  <a class="i2-skip" href="#contenido">Saltar al contenido</a>
+  <header class="i2-nav">
+    <a class="i2-logo" href="/" aria-label="Ideark, inicio"><img src="/logo.png" alt="" width="36" height="36">Ideark</a>
+    <button class="i2-burger" id="i2-burger" type="button" aria-expanded="false" aria-controls="i2-menu" aria-label="Abrir menú">☰</button>
+    <nav aria-label="Secciones">
+    <ul class="i2-menu" id="i2-menu">
+      <li class="i2-drop">
+        <button type="button" class="i2-drop-btn" aria-expanded="false" aria-controls="i2-soluciones">Soluciones</button>
+        <ul class="i2-sub" id="i2-soluciones">
+          <li><a href="/soluciones">Todas las divisiones</a></li>
+          <li><a href="/web-y-ecommerce">Web y ecommerce</a></li>
+          <li><a href="/automatizacion">Automatización</a></li>
+          <li><a href="/inteligencia-artificial">Inteligencia artificial</a></li>
+          <li><a href="/apps-y-software">Apps y software</a></li>
+          <li><a href="/crecimiento">Crecimiento</a></li>
+          <li><a href="/cloud-y-saas">Cloud y SaaS</a></li>
+        </ul>
+      </li>
+      <li><a href="/sobre-mi">Sobre mí</a></li>
+      <li><a href="/plan-web">Precios</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+      <li><a class="i2-cta" href="/contacto">Pedir presupuesto</a></li>
+    </ul>
+    </nav>
+  </header>
+<main id="contenido">
+    <div class="card pago">
+        <p class="prueba" id="prueba" hidden>Modo de prueba: no se cobra dinero de verdad.</p>
+        <h1 id="titulo">Cargando…</h1>
+        <p id="intro"></p>
+        <div id="datos" hidden>
+            <dl id="lineas"></dl>
+            <p id="despues"></p>
+            <label><input type="checkbox" id="profesional"> Lo contrato para mi negocio o actividad profesional.</label>
+            <label><input type="checkbox" id="acepto"> <span id="textoAcepto"></span></label>
+            <p class="error" id="error" role="alert" hidden></p>
+            <button id="pagar" type="button">Ir al pago seguro</button>
+            <p style="margin:14px 0 0;font-size:.85rem">El pago se hace en Stripe. Ideark no ve ni guarda tu tarjeta. <a href="/privacidad">Cómo tratamos tus datos</a>.</p>
+        </div>
+        <p style="margin:20px 0 0">¿Dudas antes de pagar? <a href="https://wa.me/34611661557" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+</main>
+    <script src="/js/ideark2.js" defer></script>
+    <script src="/js/pagar.js" defer></script>
+</body>
+</html>
