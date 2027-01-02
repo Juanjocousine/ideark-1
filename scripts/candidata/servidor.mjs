@@ -13,6 +13,7 @@ const puerto = Number(process.argv.find((a) => /^\d+$/.test(a)) || 5196);
 const aqui = 'http://127.0.0.1:' + puerto;
 Object.assign(process.env, ENTORNO); delete process.env.STRIPE_IVA_ID; delete process.env.IDEARK_BASE;
 if (process.argv.includes('--apagado')) delete process.env.IDEARK_PAGOS;
+if (process.argv.includes('--enlaces')) process.env.IDEARK_PAGOS = 'enlaces';
 const stripe = crearStripe(); globalThis.fetch = stripe.fetch;
 const envios = []; let fallaForm = false;
 
@@ -46,7 +47,7 @@ http.createServer(async (req, res) => {
     <p>Clave ficticia para <a href="/cobros">/cobros</a>: <code>${ENTORNO.IDEARK_COBROS_CLAVE}</code></p><a class="b p" href="/">Ir a la web</a>`));
   if (p === '/__sim/control' && req.method === 'POST') {
     const c = new URLSearchParams(body);
-    if (c.has('pagos')) { if (c.get('pagos') === '1') process.env.IDEARK_PAGOS = '1'; else delete process.env.IDEARK_PAGOS; }
+    if (c.has('pagos')) { if (c.get('pagos') === '1' || c.get('pagos') === 'enlaces') process.env.IDEARK_PAGOS = c.get('pagos'); else delete process.env.IDEARK_PAGOS; }
     if (c.has('stripe')) stripe.caido = c.get('stripe') === '1';
     if (c.has('form')) fallaForm = c.get('form') === '1';
     return ir('/__sim');
@@ -73,6 +74,6 @@ http.createServer(async (req, res) => {
   const ext = path.extname(f);
   if (ext === '.html') return enviar(200, fs.readFileSync(f, 'utf8').replace(/<body[^>]*>/, (b) => b + banda));
   // El cliente solo acepta checkout.stripe.com; en el ensayo se desvía al simulador.
-  if (p === '/js/pagar.js') return enviar(200, fs.readFileSync(f, 'utf8').replace("location.href = d.url;", "location.href = d.url.replace('https://checkout.stripe.com/c/pay/', '/__sim/pago/');").replace('/^https:\\/\\/checkout\\.stripe\\.com\\//', '/\\/__sim\\/pago\\//'), 'text/javascript');
+  if (p === '/js/pagar.js') return enviar(200, fs.readFileSync(f, 'utf8').replace("location.href = d.url;", "location.href = d.url.replace('https://checkout.stripe.com/c/pay/', '/__sim/pago/');"), 'text/javascript');
   enviar(200, fs.readFileSync(f), tipos[ext] || 'application/octet-stream');
 }).listen(puerto, '127.0.0.1', () => console.log('Ensayo local en ' + aqui + '/'));

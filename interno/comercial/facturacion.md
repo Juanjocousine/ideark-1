@@ -12,11 +12,11 @@ Cada pago queda en Stripe con `negocio: ideark` y una referencia `IDK-…`. Los 
 Para encenderlo, en este orden:
 
 1. Usar la cuenta de Stripe «Ideark», no la de Multiservicios Sagunto. Así el extracto dice IDEARK.ES y los cobros y facturas van aparte. Con esta cuenta no hace falta publicar antes multiservicios #40.
-2. En Netlify, sitio de ideark.es, variables: `STRIPE_SECRET_KEY` de la cuenta Ideark (primero la de prueba), `IDEARK_PAGOS_SECRETO` (32 caracteres o más, inventada), `IDEARK_COBROS_CLAVE` (20 o más, inventada) e `IDEARK_PAGOS=1`. Las claves no se escriben en el repositorio ni en un chat.
-3. Con la clave de prueba, la página avisa «Modo de prueba». Hacer una reserva y un enlace con cuota.
-4. Cambiar a la clave real.
+2. Probar en local con la clave de prueba: doble clic en `scripts/candidata/probar-stripe.cmd` (ver `scripts/candidata/README.md`). No encender ideark.es con una clave de prueba: cualquier visitante podría completar un pago ficticio.
+3. En Netlify, sitio de ideark.es, solo en el contexto de producción: `STRIPE_SECRET_KEY` de la cuenta Ideark, `IDEARK_STRIPE_CUENTA` (identificador `acct_…` de esa cuenta; si la clave es de otra o Stripe no le permite cobrar, no se cobra), `IDEARK_PAGOS_SECRETO` (32 caracteres o más, inventada) e `IDEARK_COBROS_CLAVE` (20 o más, inventada). Las claves no se escriben en el repositorio ni en un chat.
+4. Encender con `IDEARK_PAGOS=enlaces` (solo enlaces de `/cobros`, sin botón de reserva) o `IDEARK_PAGOS=1` (también reserva directa) y volver a desplegar.
 
-Opcionales: `STRIPE_IVA_ID` (tipo de IVA del 21 % creado en Stripe como «no incluido», para que el recibo lo desglose) y `ATRIO_EVENTOS_CLAVE` (32 o más, para ver los cobros en Atrio).
+Opcionales: `STRIPE_IVA_ID` (tipo de IVA del 21 % creado en Stripe como «no incluido», para que el recibo lo desglose; si no es así, no se cobra) y `ATRIO_EVENTOS_CLAVE` (32 o más, para ver los cobros en Atrio).
 
 Para apagarlo: quitar `IDEARK_PAGOS`. El botón desaparece. Las cuotas ya activas se cancelan en Stripe.
 
